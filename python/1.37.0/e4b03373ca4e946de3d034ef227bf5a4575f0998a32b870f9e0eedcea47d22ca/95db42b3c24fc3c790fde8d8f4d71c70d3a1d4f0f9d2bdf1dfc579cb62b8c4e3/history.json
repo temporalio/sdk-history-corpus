@@ -1,0 +1,203 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T00:22:52.664406Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1053930",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23948-59f8-762e-8885-4706b53e815d",
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "originalExecutionRunId": "01a23948-59f8-762e-8885-4706b53e815d",
+        "parentInitiatedEventId": "9",
+        "parentWorkflowExecution": {
+          "runId": "01a23948-59be-7670-b9cf-2496cd29674e",
+          "workflowId": "parent-child-versioning-override-918d86a9-37b7-4d85-8204-33955a8f962d"
+        },
+        "parentWorkflowNamespace": "default",
+        "parentWorkflowNamespaceId": "01a23947-ce46-7d79-8f3c-5cfa2c3233db",
+        "priority": {},
+        "rootWorkflowExecution": {
+          "runId": "01a23948-59be-7670-b9cf-2496cd29674e",
+          "workflowId": "parent-child-versioning-override-918d86a9-37b7-4d85-8204-33955a8f962d"
+        },
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "54183a7a-3486-429d-b99b-b92ec27700d1"
+        },
+        "versioningOverride": {
+          "pinned": {
+            "behavior": "PINNED_OVERRIDE_BEHAVIOR_PINNED",
+            "version": {
+              "buildId": "2.0",
+              "deploymentName": "child-versioning-override-a585740b-ab75-4ede-9875-e91f91c20aaf"
+            }
+          }
+        },
+        "workflowId": "child-versioning-override-918d86a9-37b7-4d85-8204-33955a8f962d",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "ChildVersioningOverrideWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T00:22:52.665416Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1053947",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "54183a7a-3486-429d-b99b-b92ec27700d1"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T00:22:52.666961Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1053955",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "690",
+        "identity": "56486@Tims-MacBook-Pro.local",
+        "requestId": "35d63073-aa88-4256-8e36-4d901cbdb1e7",
+        "scheduledEventId": "2"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T00:22:52.710630Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1054005",
+      "workflowTaskCompletedEventAttributes": {
+        "deploymentVersion": {
+          "buildId": "2.0",
+          "deploymentName": "child-versioning-override-a585740b-ab75-4ede-9875-e91f91c20aaf"
+        },
+        "identity": "56486@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            2,
+            4,
+            3
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.37.0"
+        },
+        "startedEventId": "3",
+        "versioningBehavior": "VERSIONING_BEHAVIOR_AUTO_UPGRADE",
+        "workerDeploymentName": "child-versioning-override-a585740b-ab75-4ede-9875-e91f91c20aaf",
+        "workerVersion": {
+          "buildId": "2.0"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T00:22:52.710662Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_PROPERTIES_MODIFIED",
+      "taskId": "1054006",
+      "workflowPropertiesModifiedEventAttributes": {
+        "upsertedMemo": {
+          "fields": {
+            "initial_build_id": {
+              "data": "IjIuMCI=",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          }
+        },
+        "workflowTaskCompletedEventId": "4"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-03T00:22:52.866159Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "1054068",
+      "workflowExecutionSignaledEventAttributes": {
+        "identity": "56486@Tims-MacBook-Pro.local",
+        "requestId": "62d65a39-f064-431d-9f87-503b67181679",
+        "signalName": "do_finish"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-03T00:22:52.866170Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1054069",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "56486@Tims-MacBook-Pro.local-5d6728bb6f0547478c638e9de7632fa0",
+          "normalName": "54183a7a-3486-429d-b99b-b92ec27700d1"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T00:22:52.867110Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1054073",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "1358",
+        "identity": "56486@Tims-MacBook-Pro.local",
+        "requestId": "b823b5f4-6e8d-4d0d-a993-0477ffcf60e2",
+        "scheduledEventId": "7"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T00:22:52.872556Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1054077",
+      "workflowTaskCompletedEventAttributes": {
+        "deploymentVersion": {
+          "buildId": "2.0",
+          "deploymentName": "child-versioning-override-a585740b-ab75-4ede-9875-e91f91c20aaf"
+        },
+        "identity": "56486@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "7",
+        "sdkMetadata": {},
+        "startedEventId": "8",
+        "versioningBehavior": "VERSIONING_BEHAVIOR_AUTO_UPGRADE",
+        "workerDeploymentName": "child-versioning-override-a585740b-ab75-4ede-9875-e91f91c20aaf",
+        "workerVersion": {
+          "buildId": "2.0"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T00:22:52.872597Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1054078",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "data": "IjIuMCI=",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-02T21:33:05.839045Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1049894",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a238ac-e9af-70af-928b-167b6f37cf5f",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "33269@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "eyJ3aGVuIjoiMjAyMS0wMS0wMlQwMDowMDowMCswMDowMCJ9",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a238ac-e9af-70af-928b-167b6f37cf5f",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "7aa9aaae-4038-4e12-933a-32877b2d7a34"
+        },
+        "workflowId": "3d933c98-e8ce-4563-916d-6af70b64ee63",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "DatetimeDataclassWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-02T21:33:05.839095Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049895",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "7aa9aaae-4038-4e12-933a-32877b2d7a34"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-02T21:33:05.841554Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049900",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "398",
+        "identity": "33269@Tims-MacBook-Pro.local",
+        "requestId": "e8c166ca-216f-479d-8174-7c8c7a96d820",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "c77a2f6a9d59a0b320ae2173b00681a6"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-02T21:33:05.889761Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049904",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "33269@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.37.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "c77a2f6a9d59a0b320ae2173b00681a6"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-02T21:33:05.889786Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1049905",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "applicationFailureInfo": {
+            "type": "TypeError"
+          },
+          "cause": {
+            "applicationFailureInfo": {
+              "type": "TypeError"
+            },
+            "message": "Unserializable type during conversion: <class 'datetime.datetime'>",
+            "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/converter/_payload_converter.py\", line 1018, in value_to_type\n    converted = value_to_type(\n        field_hints[field.name], field_value, custom_converters\n    )\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/converter/_payload_converter.py\", line 1118, in value_to_type\n    raise TypeError(f\"Unserializable type during conversion: {hint}\")\n"
+          },
+          "message": "Failed converting field when on dataclass <class 'tests.worker.test_workflow_flags.DatetimeInput'>",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/worker/_workflow_instance.py\", line 546, in _activate\n    self._workflow_input = self._make_workflow_input(start_job)\n                           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/worker/_workflow_instance.py\", line 1289, in _make_workflow_input\n    args = self._convert_payloads(\n        init_job.arguments, arg_types, self._workflow_context_payload_converter\n    )\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/worker/_workflow_instance.py\", line 2486, in _convert_payloads\n    return payload_converter.from_payloads(payloads, type_hints=types)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/converter/_payload_converter.py\", line 637, in from_payloads\n    values = self._inner_payload_converter.from_payloads(\n        payloads, typing.cast(\"list[type]\", inner_type_hints)\n    )\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/converter/_payload_converter.py\", line 371, in from_payloads\n    values.append(converter.from_payload(payload, type_hint))\n                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/converter/_payload_converter.py\", line 795, in from_payload\n    obj = value_to_type(type_hint, obj, self._custom_type_converters)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/converter/_payload_converter.py\", line 1022, in value_to_type\n    raise TypeError(\n        f\"Failed converting field {field.name} on dataclass {hint}\"\n    ) from err\n"
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

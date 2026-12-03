@@ -1,0 +1,118 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-02T21:19:35.390243Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048883",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a238a0-8bde-73b1-8839-6e599b7dbc83",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "31072@Tims-MacBook-Pro.local",
+        "originalExecutionRunId": "01a238a0-8bde-73b1-8839-6e599b7dbc83",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "ab1f655a-f727-42cb-99cf-f75b14b0675f"
+        },
+        "workflowId": "workflow-7dcf86d5-9fd4-45e8-bd76-d510143288d7",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "SignalAndQueryErrorsWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-02T21:19:35.390301Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048884",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "ab1f655a-f727-42cb-99cf-f75b14b0675f"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-02T21:19:35.392621Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "1048889",
+      "workflowExecutionSignaledEventAttributes": {
+        "identity": "31072@Tims-MacBook-Pro.local",
+        "requestId": "0568abd8-33ba-4225-8888-7a3f313e146f",
+        "signalName": "bad_signal"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-02T21:19:35.392893Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048891",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "451",
+        "identity": "31072@Tims-MacBook-Pro.local",
+        "requestId": "786f2d18-db3d-4e0d-be33-26e101604670",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "bb7af72b9fef77143b7b372f8d0517a7"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-02T21:19:35.475926Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048895",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "31072@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            4,
+            1,
+            3
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.37.0"
+        },
+        "startedEventId": "4",
+        "workerVersion": {
+          "buildId": "bb7af72b9fef77143b7b372f8d0517a7"
+        }
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-02T21:19:35.475969Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1048896",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "applicationFailureInfo": {
+            "details": {
+              "payloads": [
+                {
+                  "data": "MTIz",
+                  "metadata": {
+                    "encoding": "anNvbi9wbGFpbg=="
+                  }
+                }
+              ]
+            }
+          },
+          "message": "signal fail",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/worker/_workflow_instance.py\", line 2921, in _run_top_level_workflow_function\n    await coro\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/worker/_workflow_instance.py\", line 2835, in run_signal\n    await self._inbound.handle_signal(input)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/testing/_workflow.py\", line 922, in handle_signal\n    return await super().handle_signal(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/worker/_interceptor.py\", line 443, in handle_signal\n    return await self.next.handle_signal(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/temporalio/worker/_workflow_instance.py\", line 3349, in handle_signal\n    handler(*input.args)\n    ~~~~~~~^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/tests/worker/test_workflow.py\", line 575, in bad_signal\n    raise ApplicationError(\"signal fail\", 123)\n"
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "5"
+      }
+    }
+  ]
+}
