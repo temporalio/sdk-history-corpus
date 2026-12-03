@@ -16,25 +16,19 @@ S3/GCS payload capture is not included.
 ## Replay
 
 Use a Python SDK checkout with the experimental `tests.history.replay` tool and
-its test dependencies installed. The Git bundle supplies the otherwise unpublished
-test-source commits referenced by the manifests.
+its test dependencies installed. That checkout must contain the SDK commits
+referenced by the manifests' `source_revision` fields; fetch the corresponding
+branches from `temporalio/sdk-python` before replaying.
 
 From a full `temporalio/sdk-python` clone:
 
 ```sh
-git fetch /path/to/sdk-history-corpus/python/sdk-test-sources.bundle \
-  'refs/corpus/python/*:refs/corpus/python/*'
 uv run python -m tests.history.replay /path/to/sdk-history-corpus/python --jobs 8
 ```
 
-Fetching the bundle does not switch branches or change the installed SDK.
 The runner loads the producing test sources from their recorded commits and
 replays using the SDK installed in the current environment. Replay executes
 those test sources; use a trusted corpus and isolated environment.
-
-The bundle is incremental and requires SDK commit
-`83f91fdfc1a08279f7298788ea15617374a43989`, included in release `1.37.0` ancestry.
-Run `git bundle verify /path/to/sdk-test-sources.bundle` to check prerequisites.
 
 ## Layout
 
