@@ -1,0 +1,132 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T20:11:53.642439Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "links": [
+        {
+          "workflowEvent": {
+            "eventRef": {
+              "eventId": "5",
+              "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED"
+            },
+            "namespace": "default",
+            "runId": "01a23d88-ed7a-7b46-a2d0-8be13ad47b6c",
+            "workflowId": "06565987-91e8-4dff-893c-99f5f6dc8362"
+          }
+        }
+      ],
+      "taskId": "1060218",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d88-edaa-76b2-89b1-0b7144f3cce0",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "18964@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "InJlc3VsdC0xIg==",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a23d88-edaa-76b2-89b1-0b7144f3cce0",
+        "priority": {},
+        "propagatedNexusSerializationContext": {
+          "endpoint": "nexus-endpoint-4c3562b8-a6a1-4332-9ac1-6d1350d75810",
+          "operation": "my_workflow_run_operation",
+          "service": "ServiceImplWithOperationsThatExecuteWorkflowBeforeStartingBackingWorkflow"
+        },
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "4c3562b8-a6a1-4332-9ac1-6d1350d75810"
+        },
+        "timeSkippingConfig": {
+          "enabled": true,
+          "maxSessionSkipCount": 200
+        },
+        "workflowId": "581889fd-baae-4408-ab21-ac83cf62ed53",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "EchoWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T20:11:53.642475Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1060219",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "4c3562b8-a6a1-4332-9ac1-6d1350d75810"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T20:11:53.643311Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1060224",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "623",
+        "identity": "18964@Tims-MacBook-Pro.local",
+        "requestId": "bcf8e30d-6215-4e86-bd85-54aad641ec23",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "5d556fffbc16e22dbe797f34936e8196"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T20:11:53.682429Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1060228",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "18964@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            4,
+            3,
+            1,
+            2
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.37.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "5d556fffbc16e22dbe797f34936e8196"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T20:11:53.682456Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1060229",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "data": "InJlc3VsdC0xIg==",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

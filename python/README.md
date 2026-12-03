@@ -6,26 +6,40 @@ This directory contains histories exported by the Python SDK test suite.
 
 | Producing SDK | Replay cases | Test definitions represented |
 |---|---:|---:|
-| 1.37.0 development | 967 | 552 |
+| 1.37.0 (released wheel) | 1,856 | 551 |
 | 1.36.1 | 797 | 489 |
 | 1.34.0 | 702 | 441 |
 | 1.30.0 | 633 | 381 |
-| **Total** | **3,099** | |
+| **Total** | **3,988** | |
 
 Older-version entries passed replay on both their producing SDK and the candidate
 SDK. They use the release's original test and workflow bodies, with collection
 plumbing and compatible replay factories backported. The sample targets tests
-represented in the development corpus; tests that did not exist in a release
+represented in the original development inventory; tests absent from a release
 cannot contribute histories.
 
-The initial development corpus contains 967 cases produced by SDK `1.37.0`:
-552 test definitions, 730 parametrized test IDs, and 353 workflow type names.
-There are 858 closed executions and 109 open prefixes; 33 cases include archived
-in-memory storage payloads. These cases accumulated across six test-source commits,
-rather than one full-suite run.
+The `1.37.0` corpus contains **1,856 histories generated with the published
+1.37.0 wheel on CPython 3.11**, not a development build:
 
-All 967 cases passed replay on the candidate SDK with eight processes.
-S3/GCS payload capture is not included.
+- 947 local-server histories and 909 time-skipping V2 histories.
+- 551 test definitions, 726 parametrized test IDs, and 351 workflow type names.
+- 1,634 closed executions and 222 open prefixes.
+- 64 cases with archived in-memory payloads; S3/GCS capture is not included.
+
+All 1,856 histories passed strict replay with their producing wheel. Collection
+ran the release's tests with collection tooling backported onto the `1.37.0` tag.
+The SDK implementation, dependency lock, and existing test/workflow bodies were
+not forward-ported from development.
+
+The source commit is `a3c4d6b5a54c679ba25ea105bcfe87e83ccc99cf`, available on
+`sdk-python` branch `history-corpus-sdk-1.37.0`. Fetch it before replay:
+
+```sh
+git fetch origin history-corpus-sdk-1.37.0
+```
+
+This replaces the earlier, unmerged development snapshot. Its original recordings
+remain in the preceding Git commits, rather than the active release corpus.
 
 ### Older-version limitations
 
@@ -52,7 +66,7 @@ its test dependencies installed. That checkout must contain the SDK commits
 referenced by the manifests' `source_revision` fields; fetch the corresponding
 branches from `temporalio/sdk-python` before replaying.
 
-The development sources are on `history-replay-corpus`. The release collection
+The 1.37.0 sources are on `history-corpus-sdk-1.37.0`. The older release collection
 overlays are on `history-corpus-sample-1.36.1`, `history-corpus-sample-1.34.0`, and
 `history-corpus-sample-1.30.0` in that repository. Their exact commit IDs are
 recorded in each case's manifest.
@@ -60,7 +74,7 @@ recorded in each case's manifest.
 From a full `temporalio/sdk-python` clone:
 
 ```sh
-git fetch origin history-replay-corpus history-corpus-sample-1.36.1 \
+git fetch origin history-corpus-sdk-1.37.0 history-corpus-sample-1.36.1 \
   history-corpus-sample-1.34.0 history-corpus-sample-1.30.0
 uv run python -m tests.history.replay /path/to/sdk-history-corpus/python --jobs 8
 ```
