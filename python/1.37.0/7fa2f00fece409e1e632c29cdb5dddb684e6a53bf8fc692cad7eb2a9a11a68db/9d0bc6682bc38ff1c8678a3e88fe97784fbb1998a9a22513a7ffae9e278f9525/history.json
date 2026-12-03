@@ -1,0 +1,243 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T20:13:37.784420Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1068617",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d8a-8478-7668-ae74-be94f9b84687",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "18965@Tims-MacBook-Pro.local",
+        "originalExecutionRunId": "01a23d8a-8478-7668-ae74-be94f9b84687",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "2bec47eb-fa65-40fc-b472-600ccfc50fab"
+        },
+        "timeSkippingConfig": {
+          "enabled": true,
+          "maxSessionSkipCount": 200
+        },
+        "workflowId": "df17396f-d333-4dba-9661-109c698cc6b3",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "ActivitiesWithRetryDelayWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T20:13:37.784472Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1068618",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "2bec47eb-fa65-40fc-b472-600ccfc50fab"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T20:13:37.786298Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1068623",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "347",
+        "identity": "18965@Tims-MacBook-Pro.local",
+        "requestId": "3cd91e08-ef92-4656-9981-cb001787a305",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "4b62451fe75e0642b5d680fa435de6a7"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T20:13:37.898947Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1068628",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "18965@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            4,
+            3,
+            1
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.37.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "4b62451fe75e0642b5d680fa435de6a7"
+        }
+      }
+    },
+    {
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "1",
+        "activityType": {
+          "name": "activity_with_retry_delay"
+        },
+        "header": {},
+        "heartbeatTimeout": "0s",
+        "priority": {},
+        "retryPolicy": {
+          "backoffCoefficient": 2.0,
+          "initialInterval": "1s",
+          "maximumAttempts": 2,
+          "maximumInterval": "100s"
+        },
+        "scheduleToCloseTimeout": "300s",
+        "scheduleToStartTimeout": "300s",
+        "startToCloseTimeout": "300s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "2bec47eb-fa65-40fc-b472-600ccfc50fab"
+        },
+        "useWorkflowBuildId": true,
+        "workflowTaskCompletedEventId": "4"
+      },
+      "eventId": "5",
+      "eventTime": "2026-12-03T20:13:37.898977Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "1068629"
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-03T20:13:37.901041Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_TIME_SKIPPING_TRANSITIONED",
+      "taskId": "1068633",
+      "workerMayIgnore": true,
+      "workflowExecutionTimeSkippingTransitionedEventAttributes": {
+        "targetTime": "2026-12-03T20:13:37.906033Z",
+        "wallClockTime": "2026-12-03T20:13:37.901042Z"
+      }
+    },
+    {
+      "activityTaskStartedEventAttributes": {
+        "attempt": 2,
+        "identity": "18965@Tims-MacBook-Pro.local",
+        "lastFailure": {
+          "applicationFailureInfo": {
+            "nextRetryDelay": "0.005s"
+          },
+          "message": "Deliberately failing with next_retry_delay set",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_activity.py\", line 407, in _handle_start_activity_task\n    result = await self._execute_activity(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_activity.py\", line 748, in _execute_activity\n    return await impl.execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_activity.py\", line 957, in execute_activity\n    return await input.fn(*input.args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/tests/worker/test_workflow.py\", line 8589, in activity_with_retry_delay\n    raise ApplicationError(\n"
+        },
+        "requestId": "63e9d235-3a2e-4e53-86ea-964e5155bc94",
+        "scheduledEventId": "5",
+        "workerVersion": {
+          "buildId": "4b62451fe75e0642b5d680fa435de6a7"
+        }
+      },
+      "eventId": "7",
+      "eventTime": "2026-12-03T20:13:38.907518Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "1068639"
+    },
+    {
+      "activityTaskFailedEventAttributes": {
+        "failure": {
+          "applicationFailureInfo": {
+            "nextRetryDelay": "0.005s"
+          },
+          "message": "Deliberately failing with next_retry_delay set",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_activity.py\", line 407, in _handle_start_activity_task\n    result = await self._execute_activity(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_activity.py\", line 748, in _execute_activity\n    return await impl.execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_activity.py\", line 957, in execute_activity\n    return await input.fn(*input.args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/tests/worker/test_workflow.py\", line 8589, in activity_with_retry_delay\n    raise ApplicationError(\n"
+        },
+        "identity": "18965@Tims-MacBook-Pro.local",
+        "retryState": "RETRY_STATE_MAXIMUM_ATTEMPTS_REACHED",
+        "scheduledEventId": "5",
+        "startedEventId": "7"
+      },
+      "eventId": "8",
+      "eventTime": "2026-12-03T20:13:38.909498Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_FAILED",
+      "taskId": "1068640"
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T20:13:38.909504Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1068641",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "18965@Tims-MacBook-Pro.local-4180002b05f14d7eb9643e8ace54f684",
+          "normalName": "2bec47eb-fa65-40fc-b472-600ccfc50fab"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T20:13:38.910115Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1068645",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "3306",
+        "identity": "18965@Tims-MacBook-Pro.local",
+        "requestId": "9dd48d25-65cc-4898-bb23-2e9fb4a3f0b2",
+        "scheduledEventId": "9",
+        "workerVersion": {
+          "buildId": "4b62451fe75e0642b5d680fa435de6a7"
+        }
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-03T20:13:38.911914Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1068649",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "18965@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "9",
+        "sdkMetadata": {},
+        "startedEventId": "10",
+        "workerVersion": {
+          "buildId": "4b62451fe75e0642b5d680fa435de6a7"
+        }
+      }
+    },
+    {
+      "eventId": "12",
+      "eventTime": "2026-12-03T20:13:38.911941Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1068650",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "activityFailureInfo": {
+            "activityId": "1",
+            "activityType": {
+              "name": "activity_with_retry_delay"
+            },
+            "identity": "18965@Tims-MacBook-Pro.local",
+            "retryState": "RETRY_STATE_MAXIMUM_ATTEMPTS_REACHED",
+            "scheduledEventId": "5",
+            "startedEventId": "7"
+          },
+          "cause": {
+            "applicationFailureInfo": {
+              "nextRetryDelay": "0.005s"
+            },
+            "message": "Deliberately failing with next_retry_delay set",
+            "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_activity.py\", line 407, in _handle_start_activity_task\n    result = await self._execute_activity(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_activity.py\", line 748, in _execute_activity\n    return await impl.execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_activity.py\", line 957, in execute_activity\n    return await input.fn(*input.args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/tests/worker/test_workflow.py\", line 8589, in activity_with_retry_delay\n    raise ApplicationError(\n"
+          },
+          "message": "Activity task failed"
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "11"
+      }
+    }
+  ]
+}

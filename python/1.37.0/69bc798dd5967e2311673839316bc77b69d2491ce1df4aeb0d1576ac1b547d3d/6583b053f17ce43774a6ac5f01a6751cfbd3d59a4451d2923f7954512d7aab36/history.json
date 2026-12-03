@@ -1,0 +1,289 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T20:11:09.120617Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1050985",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d88-3fc0-796a-a1f4-872ce643c8f0",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "18964@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "Mg==",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a23d88-3fc0-796a-a1f4-872ce643c8f0",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "0ef04092-311f-40b7-a626-932e98d90809"
+        },
+        "timeSkippingConfig": {
+          "enabled": true,
+          "maxSessionSkipCount": 200
+        },
+        "workflowId": "workflow-stream-trunc-oor-ae955931-412b-46c0-95d1-1d1771d0570e",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "TruncateWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T20:11:09.120664Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1050986",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "0ef04092-311f-40b7-a626-932e98d90809"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T20:11:09.122857Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1050991",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "386",
+        "identity": "18964@Tims-MacBook-Pro.local",
+        "requestId": "00308dda-a021-4b0b-bed3-a71ced270bc9",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "5d556fffbc16e22dbe797f34936e8196"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T20:11:09.231319Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1050995",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "18964@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.37.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "5d556fffbc16e22dbe797f34936e8196"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T20:11:09.231441Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_ACCEPTED",
+      "taskId": "1050996",
+      "workflowExecutionUpdateAcceptedEventAttributes": {
+        "acceptedRequest": {
+          "input": {
+            "args": {
+              "payloads": [
+                {
+                  "data": "NQ==",
+                  "metadata": {
+                    "encoding": "anNvbi9wbGFpbg=="
+                  }
+                }
+              ]
+            },
+            "name": "truncate"
+          },
+          "meta": {
+            "identity": "18964@Tims-MacBook-Pro.local",
+            "updateId": "1ef8e1d8-e98d-49cf-9753-78a8105e084d"
+          }
+        },
+        "acceptedRequestMessageId": "1ef8e1d8-e98d-49cf-9753-78a8105e084d/request",
+        "acceptedRequestSequencingEventId": "2",
+        "protocolInstanceId": "1ef8e1d8-e98d-49cf-9753-78a8105e084d"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-03T20:11:09.231466Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_COMPLETED",
+      "taskId": "1050997",
+      "workflowExecutionUpdateCompletedEventAttributes": {
+        "acceptedEventId": "5",
+        "meta": {
+          "identity": "18964@Tims-MacBook-Pro.local",
+          "updateId": "1ef8e1d8-e98d-49cf-9753-78a8105e084d"
+        },
+        "outcome": {
+          "failure": {
+            "applicationFailureInfo": {
+              "type": "TruncateOutOfRange"
+            },
+            "message": "Cannot truncate to offset 5: valid range is [0, 2)",
+            "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_workflow_instance.py\", line 799, in run_update\n    success = await self._inbound.handle_update_handler(handler_input)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_interceptor.py\", line 455, in handle_update_handler\n    return await self.next.handle_update_handler(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_workflow_instance.py\", line 3372, in handle_update_handler\n    return await handler(*input.args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/workflow/_handlers.py\", line 415, in with_object\n    return await fn(obj, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/tests/contrib/workflow_streams/test_workflow_streams.py\", line 2098, in truncate\n    self.stream.truncate(up_to_offset)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/contrib/workflow_streams/_stream.py\", line 359, in truncate\n    raise ApplicationError(\n"
+          }
+        }
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-03T20:11:09.232811Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1051004",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "18964@Tims-MacBook-Pro.local-09752709300c423e830013e9c3260db4",
+          "normalName": "0ef04092-311f-40b7-a626-932e98d90809"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T20:11:09.233194Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1051005",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "2677",
+        "identity": "18964@Tims-MacBook-Pro.local",
+        "requestId": "4fb77c8d-e34e-4e12-beec-42f19870bb45",
+        "scheduledEventId": "7",
+        "workerVersion": {
+          "buildId": "5d556fffbc16e22dbe797f34936e8196"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T20:11:09.234848Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1051006",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "18964@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "7",
+        "sdkMetadata": {},
+        "startedEventId": "8",
+        "workerVersion": {
+          "buildId": "5d556fffbc16e22dbe797f34936e8196"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T20:11:09.234885Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_ACCEPTED",
+      "taskId": "1051007",
+      "workflowExecutionUpdateAcceptedEventAttributes": {
+        "acceptedRequest": {
+          "input": {
+            "args": {
+              "payloads": [
+                {
+                  "data": "eyJmcm9tX29mZnNldCI6MCwidG9waWNzIjpbXX0=",
+                  "metadata": {
+                    "encoding": "anNvbi9wbGFpbg=="
+                  }
+                }
+              ]
+            },
+            "name": "__temporal_workflow_stream_poll"
+          },
+          "meta": {
+            "identity": "18964@Tims-MacBook-Pro.local",
+            "updateId": "aa2ee0f4-1462-4b3f-afce-18d2edc1deae"
+          }
+        },
+        "acceptedRequestMessageId": "aa2ee0f4-1462-4b3f-afce-18d2edc1deae/request",
+        "acceptedRequestSequencingEventId": "7",
+        "protocolInstanceId": "aa2ee0f4-1462-4b3f-afce-18d2edc1deae"
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-03T20:11:09.234899Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_COMPLETED",
+      "taskId": "1051008",
+      "workflowExecutionUpdateCompletedEventAttributes": {
+        "acceptedEventId": "10",
+        "meta": {
+          "identity": "18964@Tims-MacBook-Pro.local",
+          "updateId": "aa2ee0f4-1462-4b3f-afce-18d2edc1deae"
+        },
+        "outcome": {
+          "success": {
+            "payloads": [
+              {
+                "data": "eyJpdGVtcyI6W3siZGF0YSI6IkNoZ0tDR1Z1WTI5a2FXNW5FZ3hpYVc1aGNua3ZjR3hoYVc0U0JtbDBaVzB0TUE9PSIsIm9mZnNldCI6MCwidG9waWMiOiJldmVudHMifSx7ImRhdGEiOiJDaGdLQ0dWdVkyOWthVzVuRWd4aWFXNWhjbmt2Y0d4aGFXNFNCbWwwWlcwdE1RPT0iLCJvZmZzZXQiOjEsInRvcGljIjoiZXZlbnRzIn1dLCJtb3JlX3JlYWR5IjpmYWxzZSwibmV4dF9vZmZzZXQiOjJ9",
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg=="
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "eventId": "12",
+      "eventTime": "2026-12-03T20:11:09.235906Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "1051011",
+      "workflowExecutionSignaledEventAttributes": {
+        "identity": "18964@Tims-MacBook-Pro.local",
+        "requestId": "6c3000a6-7a20-4312-b239-e6378044be12",
+        "signalName": "close"
+      }
+    },
+    {
+      "eventId": "13",
+      "eventTime": "2026-12-03T20:11:09.235916Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1051012",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "18964@Tims-MacBook-Pro.local-09752709300c423e830013e9c3260db4",
+          "normalName": "0ef04092-311f-40b7-a626-932e98d90809"
+        }
+      }
+    },
+    {
+      "eventId": "14",
+      "eventTime": "2026-12-03T20:11:09.236569Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1051016",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "3925",
+        "identity": "18964@Tims-MacBook-Pro.local",
+        "requestId": "d43b2472-41c3-49ab-8a0b-258528deac28",
+        "scheduledEventId": "13",
+        "workerVersion": {
+          "buildId": "5d556fffbc16e22dbe797f34936e8196"
+        }
+      }
+    }
+  ]
+}
