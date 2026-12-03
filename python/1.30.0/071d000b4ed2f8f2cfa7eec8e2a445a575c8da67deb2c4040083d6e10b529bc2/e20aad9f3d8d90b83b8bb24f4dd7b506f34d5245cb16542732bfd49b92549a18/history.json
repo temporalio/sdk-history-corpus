@@ -1,0 +1,110 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T18:03:00.602661Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1049532",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d12-ee7a-7a16-bf9e-dda9564d638c",
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {
+          "fields": {
+            "_tracer-data": {
+              "data": "eyJ0cmFjZXBhcmVudCI6IjAwLTAwYzVkOTc0MTUyOTFlMDA5MDJlNmYwMjUwNjU3NjFjLTJlNjIxNTEzYTAxNzM5NmQtMDEifQ==",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          }
+        },
+        "identity": "85656@Tims-MacBook-Pro.local",
+        "originalExecutionRunId": "01a23d12-ee7a-7a16-bf9e-dda9564d638c",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "757f41fa-f4f9-4a6f-ace4-88a4d74bbe76"
+        },
+        "workflowExecutionExpirationTime": "2026-12-03T18:03:30.603Z",
+        "workflowExecutionTimeout": "30s",
+        "workflowId": "failing-workflow-6683b26a-51d3-441c-a412-61a2d600e859",
+        "workflowRunTimeout": "30s",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "FailingWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T18:03:00.602702Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049533",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "757f41fa-f4f9-4a6f-ace4-88a4d74bbe76"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T18:03:00.604489Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049539",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "482",
+        "identity": "85656@Tims-MacBook-Pro.local",
+        "requestId": "bf8e559a-44b9-45e4-872f-f45b6f2f21a9",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "258d4e457f7f8c82d143f1e9e7d132dc"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T18:03:00.647307Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049543",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "85656@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            3,
+            1
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.30.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "258d4e457f7f8c82d143f1e9e7d132dc"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T18:03:00.647330Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1049544",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "applicationFailureInfo": {
+            "nonRetryable": true
+          },
+          "message": "Intentional workflow failure",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 2570, in _run_top_level_workflow_function\n    await coro\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 1073, in run_workflow\n    result = await self._inbound.execute_workflow(input)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/env/lib/python3.12/site-packages/temporalio/testing/_workflow.py\", line 563, in execute_workflow\n    return await super().execute_workflow(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/env/lib/python3.12/site-packages/temporalio/worker/_interceptor.py\", line 398, in execute_workflow\n    return await self.next.execute_workflow(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/env/lib/python3.12/site-packages/temporalio/contrib/opentelemetry/_otel_interceptor.py\", line 454, in execute_workflow\n    return await super().execute_workflow(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/env/lib/python3.12/site-packages/temporalio/worker/_interceptor.py\", line 398, in execute_workflow\n    return await self.next.execute_workflow(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 2972, in execute_workflow\n    return await input.run_fn(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/source/tests/contrib/opentelemetry/test_opentelemetry_plugin.py\", line 549, in run\n    raise ApplicationError(\"Intentional workflow failure\", non_retryable=True)\n"
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T17:51:47.690328Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1061565",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d08-a9ea-7501-925d-10e659f32c49",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "eyJpZCI6IjQ2YjBkYjZjLWRhYzAtNDQ0MS05Y2I1LWU3MmU3M2YyYTM2YyIsInN0YXR1c19jb2RlX3ZhbHVlIjozLCJ0YXNrX3F1ZXVlIjoiOTQzNTY3N2MtNjNiMi00OTc3LWI1NWUtNjI3ZTEzNzY0MzIxIn0=",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a23d08-a9ea-7501-925d-10e659f32c49",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "9435677c-63b2-4977-b55e-627e13764321"
+        },
+        "workflowId": "fcb7b4ea-2fd0-41b8-a1b5-8c36e6e368b0",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "RPCErrorCallerWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T17:51:47.690384Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1061566",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "9435677c-63b2-4977-b55e-627e13764321"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T17:51:47.700728Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1061571",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "480",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "requestId": "0850b1c2-e56b-49f9-b6f7-1ba553386504",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T17:51:47.707505Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1061575",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            4,
+            1,
+            3
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.36.1"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T17:51:47.709127Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED",
+      "nexusOperationScheduledEventAttributes": {
+        "endpoint": "nexus-endpoint-9435677c-63b2-4977-b55e-627e13764321",
+        "endpointId": "0f8bd2bf-7d8a-4b22-b2dc-fd021aa850fd",
+        "input": {
+          "data": "eyJpZCI6IjQ2YjBkYjZjLWRhYzAtNDQ0MS05Y2I1LWU3MmU3M2YyYTM2YyIsInN0YXR1c19jb2RlX3ZhbHVlIjozLCJ0YXNrX3F1ZXVlIjoiOTQzNTY3N2MtNjNiMi00OTc3LWI1NWUtNjI3ZTEzNzY0MzIxIn0=",
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg=="
+          }
+        },
+        "operation": "raise_rpc_error",
+        "requestId": "ccb43f2c-81bd-44ee-a692-a6658a4b2b82",
+        "service": "ErrorTestService",
+        "workflowTaskCompletedEventId": "4"
+      },
+      "taskId": "1061576"
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-03T17:51:47.727018Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_FAILED",
+      "nexusOperationFailedEventAttributes": {
+        "failure": {
+          "cause": {
+            "cause": {
+              "applicationFailureInfo": {
+                "type": "RPCError"
+              },
+              "message": "Test error for INVALID_ARGUMENT",
+              "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 377, in _handle_start_operation_task\n    start_response = await self._start_operation(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 489, in _start_operation\n    result = await self._handler.start_operation(ctx, input)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/nexusrpc/handler/_core.py\", line 290, in start_operation\n    return await op_handler.start(ctx, deserialized_input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 810, in start\n    return await self._next_interceptor.execute_nexus_operation_start(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 832, in execute_nexus_operation_start\n    return await self._handler.start(input.ctx, input.input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/nexusrpc/handler/_core.py\", line 481, in start\n    return await self._executor.submit_to_event_loop(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/.local/share/uv/python/cpython-3.12.10-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 875, in wrapped\n    return ctx.run(fn, *a, **k)\n           ^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/nexusrpc/handler/_syncio.py\", line 51, in start\n    return StartOperationResultSync(self._start(ctx, input))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/nexusrpc/handler/_decorators.py\", line 263, in _start\n    return start(self, ctx, input)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/source/tests/nexus/test_workflow_caller_errors.py\", line 175, in raise_rpc_error\n    raise RPCError(\n"
+            },
+            "message": "Test error for INVALID_ARGUMENT",
+            "nexusHandlerFailureInfo": {
+              "type": "BAD_REQUEST"
+            }
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-9435677c-63b2-4977-b55e-627e13764321",
+            "operation": "raise_rpc_error",
+            "scheduledEventId": "5",
+            "service": "ErrorTestService"
+          }
+        },
+        "requestId": "ccb43f2c-81bd-44ee-a692-a6658a4b2b82",
+        "scheduledEventId": "5"
+      },
+      "taskId": "1061580"
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-03T17:51:47.727057Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1061581",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "82915@Tims-MacBook-Pro.local-f61441620ffd4f3db6ffef1d4e2ec010",
+          "normalName": "9435677c-63b2-4977-b55e-627e13764321"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T17:51:47.729473Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1061585",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "4792",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "requestId": "44538ba4-274b-4fd2-b64f-b8b209643e8a",
+        "scheduledEventId": "7",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T17:51:47.738208Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1061589",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "7",
+        "sdkMetadata": {},
+        "startedEventId": "8",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T17:51:47.738250Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1061590",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "cause": {
+            "cause": {
+              "applicationFailureInfo": {
+                "type": "RPCError"
+              },
+              "message": "Test error for INVALID_ARGUMENT",
+              "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 377, in _handle_start_operation_task\n    start_response = await self._start_operation(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 489, in _start_operation\n    result = await self._handler.start_operation(ctx, input)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/nexusrpc/handler/_core.py\", line 290, in start_operation\n    return await op_handler.start(ctx, deserialized_input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 810, in start\n    return await self._next_interceptor.execute_nexus_operation_start(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 832, in execute_nexus_operation_start\n    return await self._handler.start(input.ctx, input.input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/nexusrpc/handler/_core.py\", line 481, in start\n    return await self._executor.submit_to_event_loop(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/.local/share/uv/python/cpython-3.12.10-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 875, in wrapped\n    return ctx.run(fn, *a, **k)\n           ^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/nexusrpc/handler/_syncio.py\", line 51, in start\n    return StartOperationResultSync(self._start(ctx, input))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/nexusrpc/handler/_decorators.py\", line 263, in _start\n    return start(self, ctx, input)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/source/tests/nexus/test_workflow_caller_errors.py\", line 175, in raise_rpc_error\n    raise RPCError(\n"
+            },
+            "message": "Test error for INVALID_ARGUMENT",
+            "nexusHandlerFailureInfo": {
+              "type": "BAD_REQUEST"
+            }
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-9435677c-63b2-4977-b55e-627e13764321",
+            "operation": "raise_rpc_error",
+            "scheduledEventId": "5",
+            "service": "ErrorTestService"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

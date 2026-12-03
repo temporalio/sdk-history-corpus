@@ -1,0 +1,207 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T17:51:39.845321Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1061135",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d08-8b45-74de-8550-d82d940c7e86",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "ImV4cGVjdF90aW1lb3V0X2NhbmNlbGxhdGlvbl9zeW5jIg==",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a23d08-8b45-74de-8550-d82d940c7e86",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "58636bea-1cfb-4762-91d5-6cbd5b3a317e"
+        },
+        "workflowId": "89399963-8439-462d-a763-8e10c7953bc0",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "StartTimeoutTestCallerWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T17:51:39.845489Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1061136",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "58636bea-1cfb-4762-91d5-6cbd5b3a317e"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T17:51:39.850259Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1061141",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "401",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "requestId": "f39a0b48-6d4e-4efc-b39a-02c5849acb63",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T17:51:39.975475Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1061145",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            3,
+            1,
+            2,
+            4
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.36.1"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T17:51:39.976108Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED",
+      "nexusOperationScheduledEventAttributes": {
+        "endpoint": "nexus-endpoint-58636bea-1cfb-4762-91d5-6cbd5b3a317e",
+        "endpointId": "5bd72540-1390-4596-b1bd-3b9d61a03e02",
+        "input": {
+          "metadata": {
+            "encoding": "YmluYXJ5L251bGw="
+          }
+        },
+        "operation": "expect_timeout_cancellation_sync",
+        "requestId": "185bc423-9d6d-4613-b0b2-d27cd799c0bc",
+        "scheduleToCloseTimeout": "2s",
+        "service": "StartTimeoutTestService",
+        "workflowTaskCompletedEventId": "4"
+      },
+      "taskId": "1061146"
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-03T17:51:40.982649Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_TIMED_OUT",
+      "nexusOperationTimedOutEventAttributes": {
+        "failure": {
+          "cause": {
+            "message": "operation timed out",
+            "timeoutFailureInfo": {
+              "timeoutType": "TIMEOUT_TYPE_SCHEDULE_TO_CLOSE"
+            }
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-58636bea-1cfb-4762-91d5-6cbd5b3a317e",
+            "operation": "expect_timeout_cancellation_sync",
+            "scheduledEventId": "5",
+            "service": "StartTimeoutTestService"
+          }
+        },
+        "requestId": "185bc423-9d6d-4613-b0b2-d27cd799c0bc",
+        "scheduledEventId": "5"
+      },
+      "taskId": "1061157"
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-03T17:51:40.982717Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1061158",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "82915@Tims-MacBook-Pro.local-901b05cc89a145ec91024743768e4c10",
+          "normalName": "58636bea-1cfb-4762-91d5-6cbd5b3a317e"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T17:51:40.985789Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1061162",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "1314",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "requestId": "d4960518-a31d-4acc-9381-368894e73c50",
+        "scheduledEventId": "7",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T17:51:40.993068Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1061166",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "7",
+        "sdkMetadata": {},
+        "startedEventId": "8",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T17:51:40.993118Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1061167",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "cause": {
+            "message": "operation timed out",
+            "timeoutFailureInfo": {
+              "timeoutType": "TIMEOUT_TYPE_SCHEDULE_TO_CLOSE"
+            }
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-58636bea-1cfb-4762-91d5-6cbd5b3a317e",
+            "operation": "expect_timeout_cancellation_sync",
+            "scheduledEventId": "5",
+            "service": "StartTimeoutTestService"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

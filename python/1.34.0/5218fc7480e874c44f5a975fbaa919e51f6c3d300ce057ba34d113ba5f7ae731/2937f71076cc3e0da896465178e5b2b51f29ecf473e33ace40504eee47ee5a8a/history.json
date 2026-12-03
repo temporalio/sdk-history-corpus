@@ -1,0 +1,224 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T17:58:35.516759Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1059518",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d0e-e2fc-7b90-b81e-d0a76bd23925",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "eyJpZCI6Ijg0Zjg5Mzk2LTFmY2YtNGM1Mi05YTE2LTc0N2ViNDllYjQ2NyIsIm9wZXJhdGlvbl9uYW1lIjoic3VjY2VlZCIsInNlcnZpY2VfbmFtZSI6IkRhdGFDb252ZXJ0ZXJUZXN0U2VydmljZSIsInRhc2tfcXVldWUiOiIwYjUwYTQ4Yy1iNzRlLTRkZTItYmIxZC1kMDY3NGViODQyNzgifQ==",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a23d0e-e2fc-7b90-b81e-d0a76bd23925",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "0b50a48c-b74e-4de2-bb1d-d0674eb84278"
+        },
+        "workflowId": "debaa0bb-1ae9-4cab-8e21-f7f172334276",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "CallerWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T17:58:35.516798Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1059519",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "0b50a48c-b74e-4de2-bb1d-d0674eb84278"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T17:58:35.518708Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1059524",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "520",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "8ff834e8-f664-4c43-8ac6-1c6dd9bb881f",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T17:58:35.521546Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1059528",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            2,
+            3
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.34.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T17:58:35.522132Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED",
+      "nexusOperationScheduledEventAttributes": {
+        "endpoint": "nexus-endpoint-0b50a48c-b74e-4de2-bb1d-d0674eb84278",
+        "endpointId": "76ccf2a9-9f19-47ca-89de-c27985113345",
+        "input": {
+          "data": "eyJpZCI6Ijg0Zjg5Mzk2LTFmY2YtNGM1Mi05YTE2LTc0N2ViNDllYjQ2NyIsIm9wZXJhdGlvbl9uYW1lIjoic3VjY2VlZCIsInNlcnZpY2VfbmFtZSI6IkRhdGFDb252ZXJ0ZXJUZXN0U2VydmljZSIsInRhc2tfcXVldWUiOiIwYjUwYTQ4Yy1iNzRlLTRkZTItYmIxZC1kMDY3NGViODQyNzgifQ==",
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg=="
+          }
+        },
+        "operation": "succeed",
+        "requestId": "cb1979de-add3-45d4-8803-88a632990c61",
+        "service": "DataConverterTestService",
+        "workflowTaskCompletedEventId": "4"
+      },
+      "taskId": "1059529"
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-03T17:58:35.526213Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_FAILED",
+      "nexusOperationFailedEventAttributes": {
+        "failure": {
+          "cause": {
+            "cause": {
+              "applicationFailureInfo": {
+                "type": "RuntimeError"
+              },
+              "message": "Intentional payload converter failure",
+              "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 612, in deserialize\n    [input] = payload_converter.from_payloads(\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_payload_converter.py\", line 649, in from_payloads\n    values = self._inner_payload_converter.from_payloads(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/source/tests/nexus/test_workflow_caller_errors.py\", line 791, in from_payloads\n    raise RuntimeError(\"Intentional payload converter failure\")\n"
+            },
+            "message": "Payload converter failed to decode Nexus operation input",
+            "nexusHandlerFailureInfo": {
+              "retryBehavior": "NEXUS_HANDLER_ERROR_RETRY_BEHAVIOR_NON_RETRYABLE",
+              "type": "BAD_REQUEST"
+            },
+            "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 360, in _handle_start_operation_task\n    start_response = await self._start_operation(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 461, in _start_operation\n    result = await self._handler.start_operation(ctx, input)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/handler/_core.py\", line 289, in start_operation\n    deserialized_input = await input.consume(as_type=op_defn.input_type)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/_serializer.py\", line 117, in consume\n    return await self.serializer.deserialize(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 627, in deserialize\n    raise nexusrpc.HandlerError(\n"
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-0b50a48c-b74e-4de2-bb1d-d0674eb84278",
+            "operation": "succeed",
+            "scheduledEventId": "5",
+            "service": "DataConverterTestService"
+          }
+        },
+        "requestId": "cb1979de-add3-45d4-8803-88a632990c61",
+        "scheduledEventId": "5"
+      },
+      "taskId": "1059533"
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-03T17:58:35.526228Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1059534",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "84180@Tims-MacBook-Pro.local-bd78eee78f6a47af95b918ce87d6349e",
+          "normalName": "0b50a48c-b74e-4de2-bb1d-d0674eb84278"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T17:58:35.526907Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1059538",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "4069",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "a1d2261b-8e80-45a1-84ff-34f46a70bc77",
+        "scheduledEventId": "7",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T17:58:35.528906Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1059542",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "7",
+        "sdkMetadata": {},
+        "startedEventId": "8",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T17:58:35.528926Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1059543",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "cause": {
+            "cause": {
+              "applicationFailureInfo": {
+                "type": "RuntimeError"
+              },
+              "message": "Intentional payload converter failure",
+              "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 612, in deserialize\n    [input] = payload_converter.from_payloads(\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_payload_converter.py\", line 649, in from_payloads\n    values = self._inner_payload_converter.from_payloads(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/source/tests/nexus/test_workflow_caller_errors.py\", line 791, in from_payloads\n    raise RuntimeError(\"Intentional payload converter failure\")\n"
+            },
+            "message": "Payload converter failed to decode Nexus operation input",
+            "nexusHandlerFailureInfo": {
+              "retryBehavior": "NEXUS_HANDLER_ERROR_RETRY_BEHAVIOR_NON_RETRYABLE",
+              "type": "BAD_REQUEST"
+            },
+            "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 360, in _handle_start_operation_task\n    start_response = await self._start_operation(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 461, in _start_operation\n    result = await self._handler.start_operation(ctx, input)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/handler/_core.py\", line 289, in start_operation\n    deserialized_input = await input.consume(as_type=op_defn.input_type)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/_serializer.py\", line 117, in consume\n    return await self.serializer.deserialize(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 627, in deserialize\n    raise nexusrpc.HandlerError(\n"
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-0b50a48c-b74e-4de2-bb1d-d0674eb84278",
+            "operation": "succeed",
+            "scheduledEventId": "5",
+            "service": "DataConverterTestService"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

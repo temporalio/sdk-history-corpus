@@ -1,0 +1,230 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T17:58:35.428092Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1059437",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d0e-e2a4-7167-9150-91d52728236c",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "eyJpZCI6ImY3YWM3NjdmLTc0M2ItNGEzMS04OGE2LTc4OTBlNGFiNTdhMSIsIm9wZXJhdGlvbl9uYW1lIjoiZmFpbHNfZHVlX3RvX3dvcmtmbG93X2FscmVhZHlfc3RhcnRlZCIsInNlcnZpY2VfbmFtZSI6IkVycm9yVGVzdFNlcnZpY2UiLCJ0YXNrX3F1ZXVlIjoiZjg4NjZkMzAtZGU0NS00MDUyLWI3Y2ItNjdmMzI2NGM3YjdmIn0=",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a23d0e-e2a4-7167-9150-91d52728236c",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "f8866d30-de45-4052-b7cb-67f3264c7b7f"
+        },
+        "workflowId": "19fba0bd-c336-48f7-a107-676da1d28663",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "CallerWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T17:58:35.428130Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1059438",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "f8866d30-de45-4052-b7cb-67f3264c7b7f"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T17:58:35.430127Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1059443",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "542",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "8a7c06ee-b1f7-401b-aded-b680cc50f3df",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T17:58:35.433029Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1059447",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            1,
+            3
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.34.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T17:58:35.433528Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED",
+      "nexusOperationScheduledEventAttributes": {
+        "endpoint": "nexus-endpoint-f8866d30-de45-4052-b7cb-67f3264c7b7f",
+        "endpointId": "aafa9784-7b5d-4cc5-84b1-8e65f5a974e7",
+        "input": {
+          "data": "eyJpZCI6ImY3YWM3NjdmLTc0M2ItNGEzMS04OGE2LTc4OTBlNGFiNTdhMSIsIm9wZXJhdGlvbl9uYW1lIjoiZmFpbHNfZHVlX3RvX3dvcmtmbG93X2FscmVhZHlfc3RhcnRlZCIsInNlcnZpY2VfbmFtZSI6IkVycm9yVGVzdFNlcnZpY2UiLCJ0YXNrX3F1ZXVlIjoiZjg4NjZkMzAtZGU0NS00MDUyLWI3Y2ItNjdmMzI2NGM3YjdmIn0=",
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg=="
+          }
+        },
+        "operation": "fails_due_to_workflow_already_started",
+        "requestId": "732b22cb-81eb-40da-9380-529ecb0031ff",
+        "service": "ErrorTestService",
+        "workflowTaskCompletedEventId": "4"
+      },
+      "taskId": "1059448"
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-03T17:58:35.442257Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_FAILED",
+      "nexusOperationFailedEventAttributes": {
+        "failure": {
+          "cause": {
+            "cause": {
+              "cause": {
+                "applicationFailureInfo": {
+                  "type": "RPCError"
+                },
+                "message": "Workflow execution is already running. WorkflowId: second-start-request-will-fail, RunId: 01a23d0e-e2ac-77db-bf2e-f2778a526b1d.",
+                "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/client/_impl.py\", line 183, in start_workflow\n    resp = await self._client.workflow_service.start_workflow_execution(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/bridge/services_generated.py\", line 1856, in start_workflow_execution\n    return await self._client._rpc_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/source/tests/history/plugin.py\", line 271, in collect_rpc\n    response = await rpc_call(client, rpc, req, *args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/service.py\", line 490, in _rpc_call\n    raise RPCError(message, RPCStatusCode(status), details)\n"
+              },
+              "message": "Workflow execution already started",
+              "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 360, in _handle_start_operation_task\n    start_response = await self._start_operation(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 461, in _start_operation\n    result = await self._handler.start_operation(ctx, input)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/handler/_core.py\", line 290, in start_operation\n    return await op_handler.start(ctx, deserialized_input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 761, in start\n    return await self._next_interceptor.execute_nexus_operation_start(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 783, in execute_nexus_operation_start\n    return await self._handler.start(input.ctx, input.input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/handler/_core.py\", line 478, in start\n    return await self._op_handler.start(ctx, input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/handler/_operation_handler.py\", line 95, in start\n    return StartOperationResultSync(await self._start(ctx, input))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/handler/_decorators.py\", line 254, in asyncio_start\n    return await start(self, ctx, input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/source/tests/nexus/test_workflow_caller_errors.py\", line 163, in fails_due_to_workflow_already_started\n    await nexus.client().start_workflow(\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/client/_client.py\", line 627, in start_workflow\n    return await self._impl.start_workflow(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/client/_impl.py\", line 197, in start_workflow\n    raise temporalio.exceptions.WorkflowAlreadyStartedError(\n"
+            },
+            "message": "Workflow execution already started",
+            "nexusHandlerFailureInfo": {
+              "retryBehavior": "NEXUS_HANDLER_ERROR_RETRY_BEHAVIOR_NON_RETRYABLE",
+              "type": "INTERNAL"
+            }
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-f8866d30-de45-4052-b7cb-67f3264c7b7f",
+            "operation": "fails_due_to_workflow_already_started",
+            "scheduledEventId": "5",
+            "service": "ErrorTestService"
+          }
+        },
+        "requestId": "732b22cb-81eb-40da-9380-529ecb0031ff",
+        "scheduledEventId": "5"
+      },
+      "taskId": "1059467"
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-03T17:58:35.442272Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1059468",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "84180@Tims-MacBook-Pro.local-92d69c1ce60d44dd81404dddaa6f7974",
+          "normalName": "f8866d30-de45-4052-b7cb-67f3264c7b7f"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T17:58:35.443036Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1059472",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "6460",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "a5328da9-9ac7-462b-9b6e-1dcebbf7e713",
+        "scheduledEventId": "7",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T17:58:35.444924Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1059482",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "7",
+        "sdkMetadata": {},
+        "startedEventId": "8",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T17:58:35.444940Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1059483",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "cause": {
+            "cause": {
+              "cause": {
+                "applicationFailureInfo": {
+                  "type": "RPCError"
+                },
+                "message": "Workflow execution is already running. WorkflowId: second-start-request-will-fail, RunId: 01a23d0e-e2ac-77db-bf2e-f2778a526b1d.",
+                "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/client/_impl.py\", line 183, in start_workflow\n    resp = await self._client.workflow_service.start_workflow_execution(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/bridge/services_generated.py\", line 1856, in start_workflow_execution\n    return await self._client._rpc_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/source/tests/history/plugin.py\", line 271, in collect_rpc\n    response = await rpc_call(client, rpc, req, *args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/service.py\", line 490, in _rpc_call\n    raise RPCError(message, RPCStatusCode(status), details)\n"
+              },
+              "message": "Workflow execution already started",
+              "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 360, in _handle_start_operation_task\n    start_response = await self._start_operation(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 461, in _start_operation\n    result = await self._handler.start_operation(ctx, input)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/handler/_core.py\", line 290, in start_operation\n    return await op_handler.start(ctx, deserialized_input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 761, in start\n    return await self._next_interceptor.execute_nexus_operation_start(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 783, in execute_nexus_operation_start\n    return await self._handler.start(input.ctx, input.input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/handler/_core.py\", line 478, in start\n    return await self._op_handler.start(ctx, input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/handler/_operation_handler.py\", line 95, in start\n    return StartOperationResultSync(await self._start(ctx, input))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/nexusrpc/handler/_decorators.py\", line 254, in asyncio_start\n    return await start(self, ctx, input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/source/tests/nexus/test_workflow_caller_errors.py\", line 163, in fails_due_to_workflow_already_started\n    await nexus.client().start_workflow(\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/client/_client.py\", line 627, in start_workflow\n    return await self._impl.start_workflow(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/client/_impl.py\", line 197, in start_workflow\n    raise temporalio.exceptions.WorkflowAlreadyStartedError(\n"
+            },
+            "message": "Workflow execution already started",
+            "nexusHandlerFailureInfo": {
+              "retryBehavior": "NEXUS_HANDLER_ERROR_RETRY_BEHAVIOR_NON_RETRYABLE",
+              "type": "INTERNAL"
+            }
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-f8866d30-de45-4052-b7cb-67f3264c7b7f",
+            "operation": "fails_due_to_workflow_already_started",
+            "scheduledEventId": "5",
+            "service": "ErrorTestService"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

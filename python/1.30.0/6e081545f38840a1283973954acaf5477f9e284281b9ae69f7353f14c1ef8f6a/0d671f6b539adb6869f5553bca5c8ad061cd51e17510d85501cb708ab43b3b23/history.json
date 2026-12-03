@@ -1,0 +1,218 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T18:04:14.570489Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1060376",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d14-0f6a-7776-8b41-119a90a69823",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "85656@Tims-MacBook-Pro.local",
+        "originalExecutionRunId": "01a23d14-0f6a-7776-8b41-119a90a69823",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "0200bf6f-fd80-4c2f-8739-08519015bba3"
+        },
+        "workflowId": "1c5fc4f5-1bc7-4b3f-b549-0f5af897cbda",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "HeartbeatDetailsSerializationContextTestWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T18:04:14.570525Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1060377",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "0200bf6f-fd80-4c2f-8739-08519015bba3"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T18:04:14.581326Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1060382",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "355",
+        "identity": "85656@Tims-MacBook-Pro.local",
+        "requestId": "bd8ffb22-e2d2-4433-83c0-299ffb8095f8",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "258d4e457f7f8c82d143f1e9e7d132dc"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T18:04:14.583573Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1060386",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "85656@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            3,
+            1,
+            2
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.30.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "258d4e457f7f8c82d143f1e9e7d132dc"
+        }
+      }
+    },
+    {
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "activity-id",
+        "activityType": {
+          "name": "activity_with_heartbeat_details"
+        },
+        "header": {},
+        "heartbeatTimeout": "0s",
+        "priority": {},
+        "retryPolicy": {
+          "backoffCoefficient": 2.0,
+          "initialInterval": "0.100s",
+          "maximumAttempts": 2,
+          "maximumInterval": "10s"
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "0200bf6f-fd80-4c2f-8739-08519015bba3"
+        },
+        "useWorkflowBuildId": true,
+        "workflowTaskCompletedEventId": "4"
+      },
+      "eventId": "5",
+      "eventTime": "2026-12-03T18:04:14.583598Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "1060387"
+    },
+    {
+      "activityTaskStartedEventAttributes": {
+        "attempt": 2,
+        "identity": "85656@Tims-MacBook-Pro.local",
+        "lastFailure": {
+          "applicationFailureInfo": {
+            "type": "Exception"
+          },
+          "message": "Intentional error to force retry",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/env/lib/python3.12/site-packages/temporalio/worker/_activity.py\", line 359, in _handle_start_activity_task\n    result = await self._execute_activity(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/env/lib/python3.12/site-packages/temporalio/worker/_activity.py\", line 714, in _execute_activity\n    return await impl.execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/env/lib/python3.12/site-packages/temporalio/worker/_activity.py\", line 909, in execute_activity\n    return await input.fn(*input.args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.30.0/source/tests/test_serialization_context.py\", line 355, in activity_with_heartbeat_details\n    raise Exception(\"Intentional error to force retry\")\n"
+        },
+        "requestId": "ac809c64-7928-437a-9f78-e400db7e9bfb",
+        "scheduledEventId": "5",
+        "workerVersion": {
+          "buildId": "258d4e457f7f8c82d143f1e9e7d132dc"
+        }
+      },
+      "eventId": "6",
+      "eventTime": "2026-12-03T18:04:15.586561Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "1060403"
+    },
+    {
+      "activityTaskCompletedEventAttributes": {
+        "identity": "85656@Tims-MacBook-Pro.local",
+        "result": {
+          "payloads": [
+            {
+              "data": "eyJpdGVtcyI6W3siY29udGV4dCI6eyJhY3Rpdml0eV9pZCI6ImFjdGl2aXR5LWlkIiwiYWN0aXZpdHlfdGFza19xdWV1ZSI6IjAyMDBiZjZmLWZkODAtNGMyZi04NzM5LTA4NTE5MDE1YmJhMyIsImFjdGl2aXR5X3R5cGUiOiJhY3Rpdml0eV93aXRoX2hlYXJ0YmVhdF9kZXRhaWxzIiwiaXNfbG9jYWwiOmZhbHNlLCJuYW1lc3BhY2UiOiJkZWZhdWx0Iiwid29ya2Zsb3dfaWQiOiIxYzVmYzRmNS0xYmM3LTRiM2YtYjU0OS0wZjVhZjg5N2NiZGEiLCJ3b3JrZmxvd190eXBlIjoiSGVhcnRiZWF0RGV0YWlsc1NlcmlhbGl6YXRpb25Db250ZXh0VGVzdFdvcmtmbG93In0sIm1ldGhvZCI6InRvX3BheWxvYWQifSx7ImNvbnRleHQiOnsiYWN0aXZpdHlfaWQiOiJhY3Rpdml0eS1pZCIsImFjdGl2aXR5X3Rhc2tfcXVldWUiOiIwMjAwYmY2Zi1mZDgwLTRjMmYtODczOS0wODUxOTAxNWJiYTMiLCJhY3Rpdml0eV90eXBlIjoiYWN0aXZpdHlfd2l0aF9oZWFydGJlYXRfZGV0YWlscyIsImlzX2xvY2FsIjpmYWxzZSwibmFtZXNwYWNlIjoiZGVmYXVsdCIsIndvcmtmbG93X2lkIjoiMWM1ZmM0ZjUtMWJjNy00YjNmLWI1NDktMGY1YWY4OTdjYmRhIiwid29ya2Zsb3dfdHlwZSI6IkhlYXJ0YmVhdERldGFpbHNTZXJpYWxpemF0aW9uQ29udGV4dFRlc3RXb3JrZmxvdyJ9LCJtZXRob2QiOiJmcm9tX3BheWxvYWQifSx7ImNvbnRleHQiOnsiYWN0aXZpdHlfaWQiOiJhY3Rpdml0eS1pZCIsImFjdGl2aXR5X3Rhc2tfcXVldWUiOiIwMjAwYmY2Zi1mZDgwLTRjMmYtODczOS0wODUxOTAxNWJiYTMiLCJhY3Rpdml0eV90eXBlIjoiYWN0aXZpdHlfd2l0aF9oZWFydGJlYXRfZGV0YWlscyIsImlzX2xvY2FsIjpmYWxzZSwibmFtZXNwYWNlIjoiZGVmYXVsdCIsIndvcmtmbG93X2lkIjoiMWM1ZmM0ZjUtMWJjNy00YjNmLWI1NDktMGY1YWY4OTdjYmRhIiwid29ya2Zsb3dfdHlwZSI6IkhlYXJ0YmVhdERldGFpbHNTZXJpYWxpemF0aW9uQ29udGV4dFRlc3RXb3JrZmxvdyJ9LCJtZXRob2QiOiJ0b19wYXlsb2FkIn1dfQ==",
+              "metadata": {
+                "encoding": "dGVzdC1zZXJpYWxpemF0aW9uLWNvbnRleHQ="
+              }
+            }
+          ]
+        },
+        "scheduledEventId": "5",
+        "startedEventId": "6"
+      },
+      "eventId": "7",
+      "eventTime": "2026-12-03T18:04:15.593217Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "1060404"
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T18:04:15.593228Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1060405",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "85656@Tims-MacBook-Pro.local-535e4a5d1b6741738d00f19e43f3e3d6",
+          "normalName": "0200bf6f-fd80-4c2f-8739-08519015bba3"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T18:04:15.595712Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1060409",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "3394",
+        "identity": "85656@Tims-MacBook-Pro.local",
+        "requestId": "23e563d6-96f5-4b69-b02f-4e398673d246",
+        "scheduledEventId": "8",
+        "workerVersion": {
+          "buildId": "258d4e457f7f8c82d143f1e9e7d132dc"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T18:04:15.602593Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1060413",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "85656@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "8",
+        "sdkMetadata": {},
+        "startedEventId": "9",
+        "workerVersion": {
+          "buildId": "258d4e457f7f8c82d143f1e9e7d132dc"
+        }
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-03T18:04:15.602684Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1060414",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "data": "eyJpdGVtcyI6W3siY29udGV4dCI6eyJhY3Rpdml0eV9pZCI6ImFjdGl2aXR5LWlkIiwiYWN0aXZpdHlfdGFza19xdWV1ZSI6IjAyMDBiZjZmLWZkODAtNGMyZi04NzM5LTA4NTE5MDE1YmJhMyIsImFjdGl2aXR5X3R5cGUiOiJhY3Rpdml0eV93aXRoX2hlYXJ0YmVhdF9kZXRhaWxzIiwiaXNfbG9jYWwiOmZhbHNlLCJuYW1lc3BhY2UiOiJkZWZhdWx0Iiwid29ya2Zsb3dfaWQiOiIxYzVmYzRmNS0xYmM3LTRiM2YtYjU0OS0wZjVhZjg5N2NiZGEiLCJ3b3JrZmxvd190eXBlIjoiSGVhcnRiZWF0RGV0YWlsc1NlcmlhbGl6YXRpb25Db250ZXh0VGVzdFdvcmtmbG93In0sIm1ldGhvZCI6InRvX3BheWxvYWQifSx7ImNvbnRleHQiOnsiYWN0aXZpdHlfaWQiOiJhY3Rpdml0eS1pZCIsImFjdGl2aXR5X3Rhc2tfcXVldWUiOiIwMjAwYmY2Zi1mZDgwLTRjMmYtODczOS0wODUxOTAxNWJiYTMiLCJhY3Rpdml0eV90eXBlIjoiYWN0aXZpdHlfd2l0aF9oZWFydGJlYXRfZGV0YWlscyIsImlzX2xvY2FsIjpmYWxzZSwibmFtZXNwYWNlIjoiZGVmYXVsdCIsIndvcmtmbG93X2lkIjoiMWM1ZmM0ZjUtMWJjNy00YjNmLWI1NDktMGY1YWY4OTdjYmRhIiwid29ya2Zsb3dfdHlwZSI6IkhlYXJ0YmVhdERldGFpbHNTZXJpYWxpemF0aW9uQ29udGV4dFRlc3RXb3JrZmxvdyJ9LCJtZXRob2QiOiJmcm9tX3BheWxvYWQifSx7ImNvbnRleHQiOnsiYWN0aXZpdHlfaWQiOiJhY3Rpdml0eS1pZCIsImFjdGl2aXR5X3Rhc2tfcXVldWUiOiIwMjAwYmY2Zi1mZDgwLTRjMmYtODczOS0wODUxOTAxNWJiYTMiLCJhY3Rpdml0eV90eXBlIjoiYWN0aXZpdHlfd2l0aF9oZWFydGJlYXRfZGV0YWlscyIsImlzX2xvY2FsIjpmYWxzZSwibmFtZXNwYWNlIjoiZGVmYXVsdCIsIndvcmtmbG93X2lkIjoiMWM1ZmM0ZjUtMWJjNy00YjNmLWI1NDktMGY1YWY4OTdjYmRhIiwid29ya2Zsb3dfdHlwZSI6IkhlYXJ0YmVhdERldGFpbHNTZXJpYWxpemF0aW9uQ29udGV4dFRlc3RXb3JrZmxvdyJ9LCJtZXRob2QiOiJ0b19wYXlsb2FkIn0seyJjb250ZXh0Ijp7ImFjdGl2aXR5X2lkIjoiYWN0aXZpdHktaWQiLCJhY3Rpdml0eV90YXNrX3F1ZXVlIjoiMDIwMGJmNmYtZmQ4MC00YzJmLTg3MzktMDg1MTkwMTViYmEzIiwiYWN0aXZpdHlfdHlwZSI6ImFjdGl2aXR5X3dpdGhfaGVhcnRiZWF0X2RldGFpbHMiLCJpc19sb2NhbCI6ZmFsc2UsIm5hbWVzcGFjZSI6ImRlZmF1bHQiLCJ3b3JrZmxvd19pZCI6IjFjNWZjNGY1LTFiYzctNGIzZi1iNTQ5LTBmNWFmODk3Y2JkYSIsIndvcmtmbG93X3R5cGUiOiJIZWFydGJlYXREZXRhaWxzU2VyaWFsaXphdGlvbkNvbnRleHRUZXN0V29ya2Zsb3cifSwibWV0aG9kIjoiZnJvbV9wYXlsb2FkIn0seyJjb250ZXh0Ijp7Im5hbWVzcGFjZSI6ImRlZmF1bHQiLCJ3b3JrZmxvd19pZCI6IjFjNWZjNGY1LTFiYzctNGIzZi1iNTQ5LTBmNWFmODk3Y2JkYSJ9LCJtZXRob2QiOiJ0b19wYXlsb2FkIn1dfQ==",
+              "metadata": {
+                "encoding": "dGVzdC1zZXJpYWxpemF0aW9uLWNvbnRleHQ="
+              }
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "10"
+      }
+    }
+  ]
+}
