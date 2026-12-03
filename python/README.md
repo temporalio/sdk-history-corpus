@@ -6,11 +6,11 @@ This directory contains histories exported by the Python SDK test suite.
 
 | Producing SDK | Replay cases | Test definitions represented |
 |---|---:|---:|
-| 1.37.0 (released wheel) | 1,856 | 551 |
+| 1.37.0 (released wheel) | 947 | 548 |
 | 1.36.1 | 797 | 489 |
 | 1.34.0 | 702 | 441 |
 | 1.30.0 | 633 | 381 |
-| **Total** | **3,988** | |
+| **Total** | **3,079** | |
 
 Older-version entries passed replay on both their producing SDK and the candidate
 SDK. They use the release's original test and workflow bodies, with collection
@@ -18,15 +18,15 @@ plumbing and compatible replay factories backported. The sample targets tests
 represented in the original development inventory; tests absent from a release
 cannot contribute histories.
 
-The `1.37.0` corpus contains **1,856 histories generated with the published
+The `1.37.0` corpus contains **947 histories generated with the published
 1.37.0 wheel on CPython 3.11**, not a development build:
 
-- 947 local-server histories and 909 time-skipping V2 histories.
-- 551 test definitions, 726 parametrized test IDs, and 351 workflow type names.
-- 1,634 closed executions and 222 open prefixes.
-- 64 cases with archived in-memory payloads; S3/GCS capture is not included.
+- Local-server histories only; time-skipping histories are not retained.
+- 548 test definitions, 723 parametrized test IDs, and 350 workflow type names.
+- 837 closed executions and 110 open prefixes.
+- 33 cases with archived in-memory payloads; S3/GCS capture is not included.
 
-All 1,856 histories passed strict replay with their producing wheel. Collection
+All 947 histories passed strict replay with their producing wheel. Collection
 ran the release's tests with collection tooling backported onto the `1.37.0` tag.
 The SDK implementation, dependency lock, and existing test/workflow bodies were
 not forward-ported from development.
