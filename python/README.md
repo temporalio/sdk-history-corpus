@@ -6,7 +6,7 @@ This directory contains histories exported by the Python SDK test suite.
 
 | Producing SDK | Replay cases | Test definitions represented |
 |---|---:|---:|
-| 1.37.0 (released wheel) | 947 | 548 |
+| 1.37.0 | 947 | 548 |
 | 1.36.1 | 797 | 489 |
 | 1.34.0 | 702 | 441 |
 | 1.30.0 | 633 | 381 |
