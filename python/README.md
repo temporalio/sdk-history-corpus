@@ -11,8 +11,7 @@ in-memory storage payloads. These cases accumulated across six test-source commi
 rather than one full-suite run.
 
 All 967 cases passed replay on the candidate SDK with eight processes.
-[Collection and validation metadata](reports/development.json) records the source
-commits and results. S3/GCS payload capture is not included.
+S3/GCS payload capture is not included.
 
 ## Replay
 
