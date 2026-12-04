@@ -1,0 +1,279 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T17:56:18.960624Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1086873",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d0c-cd90-7981-9477-535dca93fb10",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "originalExecutionRunId": "01a23d0c-cd90-7981-9477-535dca93fb10",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "f9f78048-9bd4-4791-9598-32980ac23ddc"
+        },
+        "workflowId": "workflow-4e52cfb6-d7f1-4154-858f-7110e5304038",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "ChildAlreadyStartedWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T17:56:18.960677Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1086874",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "f9f78048-9bd4-4791-9598-32980ac23ddc"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T17:56:18.962721Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1086879",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "343",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "requestId": "9d4a8595-488a-4755-8722-bdf0fa918b81",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T17:56:19.033934Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1086883",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            4,
+            1,
+            3
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.36.1"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T17:56:19.034149Z",
+      "eventType": "EVENT_TYPE_START_CHILD_WORKFLOW_EXECUTION_INITIATED",
+      "startChildWorkflowExecutionInitiatedEventAttributes": {
+        "header": {},
+        "inheritBuildId": true,
+        "namespace": "default",
+        "namespaceId": "01a23d07-63e0-769b-8199-8e42804662f1",
+        "parentClosePolicy": "PARENT_CLOSE_POLICY_TERMINATE",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "f9f78048-9bd4-4791-9598-32980ac23ddc"
+        },
+        "workflowId": "workflow-4e52cfb6-d7f1-4154-858f-7110e5304038_child",
+        "workflowIdReusePolicy": "WORKFLOW_ID_REUSE_POLICY_ALLOW_DUPLICATE",
+        "workflowRunTimeout": "0s",
+        "workflowTaskCompletedEventId": "4",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "LongSleepWorkflow"
+        }
+      },
+      "taskId": "1086884"
+    },
+    {
+      "childWorkflowExecutionStartedEventAttributes": {
+        "header": {},
+        "initiatedEventId": "5",
+        "namespace": "default",
+        "namespaceId": "01a23d07-63e0-769b-8199-8e42804662f1",
+        "workflowExecution": {
+          "runId": "01a23d0c-cdda-7b7d-ab00-6600f4e7e099",
+          "workflowId": "workflow-4e52cfb6-d7f1-4154-858f-7110e5304038_child"
+        },
+        "workflowType": {
+          "name": "LongSleepWorkflow"
+        }
+      },
+      "eventId": "6",
+      "eventTime": "2026-12-03T17:56:19.035903Z",
+      "eventType": "EVENT_TYPE_CHILD_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1086892"
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-03T17:56:19.035910Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1086893",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "82915@Tims-MacBook-Pro.local-8dedc1ec0417449eb487620828494e2b",
+          "normalName": "f9f78048-9bd4-4791-9598-32980ac23ddc"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T17:56:19.044895Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1086901",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "1152",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "requestId": "b9190d6e-7ed2-485a-b8dd-77d5fc1d36b5",
+        "scheduledEventId": "7",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T17:56:19.055710Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1086909",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "7",
+        "sdkMetadata": {},
+        "startedEventId": "8",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T17:56:19.056174Z",
+      "eventType": "EVENT_TYPE_START_CHILD_WORKFLOW_EXECUTION_INITIATED",
+      "startChildWorkflowExecutionInitiatedEventAttributes": {
+        "header": {},
+        "inheritBuildId": true,
+        "namespace": "default",
+        "namespaceId": "01a23d07-63e0-769b-8199-8e42804662f1",
+        "parentClosePolicy": "PARENT_CLOSE_POLICY_TERMINATE",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "f9f78048-9bd4-4791-9598-32980ac23ddc"
+        },
+        "workflowId": "workflow-4e52cfb6-d7f1-4154-858f-7110e5304038_child",
+        "workflowIdReusePolicy": "WORKFLOW_ID_REUSE_POLICY_ALLOW_DUPLICATE",
+        "workflowRunTimeout": "0s",
+        "workflowTaskCompletedEventId": "9",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "LongSleepWorkflow"
+        }
+      },
+      "taskId": "1086910"
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-03T17:56:19.059643Z",
+      "eventType": "EVENT_TYPE_START_CHILD_WORKFLOW_EXECUTION_FAILED",
+      "startChildWorkflowExecutionFailedEventAttributes": {
+        "cause": "START_CHILD_WORKFLOW_EXECUTION_FAILED_CAUSE_WORKFLOW_ALREADY_EXISTS",
+        "initiatedEventId": "10",
+        "namespace": "default",
+        "namespaceId": "01a23d07-63e0-769b-8199-8e42804662f1",
+        "workflowId": "workflow-4e52cfb6-d7f1-4154-858f-7110e5304038_child",
+        "workflowType": {
+          "name": "LongSleepWorkflow"
+        }
+      },
+      "taskId": "1086916"
+    },
+    {
+      "eventId": "12",
+      "eventTime": "2026-12-03T17:56:19.059949Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1086917",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "82915@Tims-MacBook-Pro.local-8dedc1ec0417449eb487620828494e2b",
+          "normalName": "f9f78048-9bd4-4791-9598-32980ac23ddc"
+        }
+      }
+    },
+    {
+      "eventId": "13",
+      "eventTime": "2026-12-03T17:56:19.061677Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1086921",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "1887",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "requestId": "5ab595bf-a025-4939-984b-9d8ee7b3f285",
+        "scheduledEventId": "12",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "14",
+      "eventTime": "2026-12-03T17:56:19.159468Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1086930",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "12",
+        "sdkMetadata": {},
+        "startedEventId": "13",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "15",
+      "eventTime": "2026-12-03T17:56:19.159488Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1086931",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "applicationFailureInfo": {},
+          "cause": {
+            "message": "Workflow execution already started",
+            "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/source/tests/worker/test_workflow.py\", line 3726, in run\n    await workflow.start_child_workflow(LongSleepWorkflow.run, id=id)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/workflow/_workflow_ops.py\", line 389, in start_child_workflow\n    return await _Runtime.current().workflow_start_child_workflow(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 1735, in workflow_start_child_workflow\n    return await self._outbound.start_child_workflow(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 3396, in start_child_workflow\n    return await self._instance._outbound_start_child_workflow(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 2267, in _outbound_start_child_workflow\n    await self._await_temporal_operation(\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 2416, in _await_temporal_operation\n    return await _shield_await(fut)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 106, in _shield_await\n    return fut.result()\n           ^^^^^^^^^^^^\n"
+          },
+          "message": "Already started",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 2906, in _run_top_level_workflow_function\n    await coro\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 1220, in run_workflow\n    result = await self._inbound.execute_workflow(input)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/testing/_workflow.py\", line 918, in execute_workflow\n    return await super().execute_workflow(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_interceptor.py\", line 439, in execute_workflow\n    return await self.next.execute_workflow(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 3317, in execute_workflow\n    return await input.run_fn(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/source/tests/worker/test_workflow.py\", line 3728, in run\n    raise ApplicationError(\"Already started\")\n"
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "14"
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T17:51:05.298805Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1055799",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d08-0452-7c44-989f-9141ebc98727",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "IjM5ODEzZThhLTIxM2MtNDdjMy1iYzc1LWY4MWZmODBiNDljYSI=",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a23d08-0452-7c44-989f-9141ebc98727",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "39813e8a-213c-47c3-bc75-f81ff80b49ca"
+        },
+        "workflowExecutionExpirationTime": "2026-12-03T17:51:35.299Z",
+        "workflowExecutionTimeout": "30s",
+        "workflowId": "37b90793-9e2d-41f2-84af-ad7a55622b0c",
+        "workflowRunTimeout": "30s",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "BigResultOpCallerWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T17:51:05.298845Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1055800",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "39813e8a-213c-47c3-bc75-f81ff80b49ca"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T17:51:05.300782Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1055806",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "423",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "requestId": "ee5ebe34-443c-497a-bd83-0a7e0c9708ae",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T17:51:05.303120Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1055810",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            4,
+            3,
+            1
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.36.1"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T17:51:05.303365Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED",
+      "nexusOperationScheduledEventAttributes": {
+        "endpoint": "nexus-endpoint-39813e8a-213c-47c3-bc75-f81ff80b49ca",
+        "endpointId": "98b5bad2-9ff6-4e19-a968-a8ce88434e1c",
+        "input": {
+          "data": "NDA5Ng==",
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg=="
+          }
+        },
+        "operation": "big_result_op",
+        "requestId": "b9f2d34b-e7a4-4997-b51b-4c04506456fb",
+        "scheduleToCloseTimeout": "30s",
+        "service": "ExtStoreNexusService",
+        "workflowTaskCompletedEventId": "4"
+      },
+      "taskId": "1055811"
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-03T17:51:05.306876Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_FAILED",
+      "nexusOperationFailedEventAttributes": {
+        "failure": {
+          "cause": {
+            "cause": {
+              "applicationFailureInfo": {
+                "nonRetryable": true
+              },
+              "message": "external storage store failed",
+              "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 391, in _handle_start_operation_task\n    await self._encode_completion(completion, data_converter)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 244, in _encode_completion\n    await PayloadVisitor(skip_search_attributes=True).visit(\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 49, in visit\n    await method(fs, root)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 621, in _visit_coresdk_nexus_NexusTaskCompletion\n    await self._visit_temporal_api_nexus_v1_Response(fs, o.completed)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 607, in _visit_temporal_api_nexus_v1_Response\n    await self._visit_temporal_api_nexus_v1_StartOperationResponse(\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 595, in _visit_temporal_api_nexus_v1_StartOperationResponse\n    await self._visit_temporal_api_nexus_v1_StartOperationResponse_Sync(\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 579, in _visit_temporal_api_nexus_v1_StartOperationResponse_Sync\n    await self._visit_temporal_api_common_v1_Payload(fs, o.payload)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 74, in _visit_temporal_api_common_v1_Payload\n    await fs.visit_payload(payload)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 552, in visit_payload\n    new_payload = (await self._f([payload]))[0]\n                   ^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/converter/_data_converter.py\", line 347, in _external_store_payload_sequence\n    stored_payloads = await self.external_storage._store_payload_sequence(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/converter/_extstore.py\", line 466, in _store_payload_sequence\n    return [await self._store_payload(payloads[0])]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/converter/_extstore.py\", line 434, in _store_payload\n    claims = await driver.store(self._store_context, [payload])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/source/tests/nexus/test_temporal_extstore.py\", line 351, in store\n    raise ApplicationError(_STORE_FAILURE_MESSAGE, non_retryable=True)\n"
+            },
+            "message": "Handler failed with non-retryable application error",
+            "nexusHandlerFailureInfo": {
+              "retryBehavior": "NEXUS_HANDLER_ERROR_RETRY_BEHAVIOR_NON_RETRYABLE",
+              "type": "INTERNAL"
+            }
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-39813e8a-213c-47c3-bc75-f81ff80b49ca",
+            "operation": "big_result_op",
+            "scheduledEventId": "5",
+            "service": "ExtStoreNexusService"
+          }
+        },
+        "requestId": "b9f2d34b-e7a4-4997-b51b-4c04506456fb",
+        "scheduledEventId": "5"
+      },
+      "taskId": "1055816"
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-03T17:51:05.306906Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1055817",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "82915@Tims-MacBook-Pro.local-d05a64becad94dd9a6f93b05d6ef7f59",
+          "normalName": "39813e8a-213c-47c3-bc75-f81ff80b49ca"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T17:51:05.307584Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1055821",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "5249",
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "requestId": "e20e194c-ca82-44e7-85ea-9a181967a4ec",
+        "scheduledEventId": "7",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T17:51:05.309913Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1055825",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "82915@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "7",
+        "sdkMetadata": {},
+        "startedEventId": "8",
+        "workerVersion": {
+          "buildId": "fdbc5387b7510a5dff612cd1b35787c5"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T17:51:05.309931Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1055826",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "cause": {
+            "cause": {
+              "applicationFailureInfo": {
+                "nonRetryable": true
+              },
+              "message": "external storage store failed",
+              "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 391, in _handle_start_operation_task\n    await self._encode_completion(completion, data_converter)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 244, in _encode_completion\n    await PayloadVisitor(skip_search_attributes=True).visit(\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 49, in visit\n    await method(fs, root)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 621, in _visit_coresdk_nexus_NexusTaskCompletion\n    await self._visit_temporal_api_nexus_v1_Response(fs, o.completed)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 607, in _visit_temporal_api_nexus_v1_Response\n    await self._visit_temporal_api_nexus_v1_StartOperationResponse(\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 595, in _visit_temporal_api_nexus_v1_StartOperationResponse\n    await self._visit_temporal_api_nexus_v1_StartOperationResponse_Sync(\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 579, in _visit_temporal_api_nexus_v1_StartOperationResponse_Sync\n    await self._visit_temporal_api_common_v1_Payload(fs, o.payload)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/bridge/_visitor.py\", line 74, in _visit_temporal_api_common_v1_Payload\n    await fs.visit_payload(payload)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/worker/_nexus.py\", line 552, in visit_payload\n    new_payload = (await self._f([payload]))[0]\n                   ^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/converter/_data_converter.py\", line 347, in _external_store_payload_sequence\n    stored_payloads = await self.external_storage._store_payload_sequence(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/converter/_extstore.py\", line 466, in _store_payload_sequence\n    return [await self._store_payload(payloads[0])]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/env/lib/python3.12/site-packages/temporalio/converter/_extstore.py\", line 434, in _store_payload\n    claims = await driver.store(self._store_context, [payload])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.36.1/source/tests/nexus/test_temporal_extstore.py\", line 351, in store\n    raise ApplicationError(_STORE_FAILURE_MESSAGE, non_retryable=True)\n"
+            },
+            "message": "Handler failed with non-retryable application error",
+            "nexusHandlerFailureInfo": {
+              "retryBehavior": "NEXUS_HANDLER_ERROR_RETRY_BEHAVIOR_NON_RETRYABLE",
+              "type": "INTERNAL"
+            }
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-39813e8a-213c-47c3-bc75-f81ff80b49ca",
+            "operation": "big_result_op",
+            "scheduledEventId": "5",
+            "service": "ExtStoreNexusService"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

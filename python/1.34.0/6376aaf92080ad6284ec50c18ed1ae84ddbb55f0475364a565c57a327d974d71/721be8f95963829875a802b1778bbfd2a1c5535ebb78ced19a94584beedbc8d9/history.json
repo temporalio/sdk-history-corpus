@@ -1,0 +1,240 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T18:00:10.147665Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1066169",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d10-54a3-7a21-9480-cdb313c16ee4",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "eyJhY3Rpdml0eV9pbnB1dF9zaXplIjoxMCwiYWN0aXZpdHlfb3V0cHV0X3NpemUiOjEwMDAsImlucHV0X2RhdGEiOiJ3b3JrZmxvdyBpbnB1dCIsIm1heF9hY3Rpdml0eV9hdHRlbXB0cyI6MSwib3V0cHV0X3NpemUiOjEwfQ==",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a23d10-54a3-7a21-9480-cdb313c16ee4",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "da759cce-7412-43de-896b-bc180405a4ec"
+        },
+        "workflowId": "workflow-38f28ef7-ea9f-41b2-99f0-1ce9b5d75666",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "ExtStoreWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T18:00:10.147701Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1066170",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "da759cce-7412-43de-896b-bc180405a4ec"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T18:00:10.150075Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1066175",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "489",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "4eb1913b-748e-440a-8e54-e23521d25b77",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T18:00:10.192297Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1066180",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            3,
+            2,
+            1
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.34.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "1",
+        "activityType": {
+          "name": "ext_store_activity"
+        },
+        "header": {},
+        "heartbeatTimeout": "0s",
+        "input": {
+          "payloads": [
+            {
+              "data": "eyJpbnB1dF9kYXRhIjoiYWlhaWFpYWlhaSIsIm91dHB1dF9zaXplIjoxMDAwfQ==",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "priority": {},
+        "retryPolicy": {
+          "backoffCoefficient": 2.0,
+          "initialInterval": "1s",
+          "maximumAttempts": 1,
+          "maximumInterval": "100s"
+        },
+        "scheduleToCloseTimeout": "3s",
+        "scheduleToStartTimeout": "3s",
+        "startToCloseTimeout": "3s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "da759cce-7412-43de-896b-bc180405a4ec"
+        },
+        "useWorkflowBuildId": true,
+        "workflowTaskCompletedEventId": "4"
+      },
+      "eventId": "5",
+      "eventTime": "2026-12-03T18:00:10.192327Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "1066181"
+    },
+    {
+      "activityTaskStartedEventAttributes": {
+        "attempt": 1,
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "8df17715-0c1f-4e8e-993f-5209fc821fe4",
+        "scheduledEventId": "5",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      },
+      "eventId": "6",
+      "eventTime": "2026-12-03T18:00:10.192346Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "1066185"
+    },
+    {
+      "activityTaskFailedEventAttributes": {
+        "failure": {
+          "applicationFailureInfo": {
+            "type": "ValueError"
+          },
+          "message": "Driver 'bad-driver' returned 0 claims, expected 1",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_activity.py\", line 354, in _handle_start_activity_task\n    [payload] = await data_converter.encode([result])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_data_converter.py\", line 126, in encode\n    payloads = await self._external_store_payload_sequence(payloads)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_data_converter.py\", line 331, in _external_store_payload_sequence\n    stored_payloads = await self.external_storage._store_payload_sequence(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_extstore.py\", line 448, in _store_payload_sequence\n    return [await self._store_payload(payloads[0])]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_extstore.py\", line 420, in _store_payload\n    self._validate_claim_length(claims, expected=1, driver=driver)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_extstore.py\", line 629, in _validate_claim_length\n    raise ValueError(\n"
+        },
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "retryState": "RETRY_STATE_MAXIMUM_ATTEMPTS_REACHED",
+        "scheduledEventId": "5",
+        "startedEventId": "6"
+      },
+      "eventId": "7",
+      "eventTime": "2026-12-03T18:00:10.194669Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_FAILED",
+      "taskId": "1066186"
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T18:00:10.194680Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1066187",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "84180@Tims-MacBook-Pro.local-2a9af67d6c6d4d5582202da5ad0171f8",
+          "normalName": "da759cce-7412-43de-896b-bc180405a4ec"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T18:00:10.195637Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1066191",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "3275",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "02890c5f-1b5a-439c-ba16-60d3cb73467b",
+        "scheduledEventId": "8",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T18:00:10.197976Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1066195",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "8",
+        "sdkMetadata": {},
+        "startedEventId": "9",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-03T18:00:10.198Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1066196",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "activityFailureInfo": {
+            "activityId": "1",
+            "activityType": {
+              "name": "ext_store_activity"
+            },
+            "identity": "84180@Tims-MacBook-Pro.local",
+            "retryState": "RETRY_STATE_MAXIMUM_ATTEMPTS_REACHED",
+            "scheduledEventId": "5",
+            "startedEventId": "6"
+          },
+          "cause": {
+            "applicationFailureInfo": {
+              "type": "ValueError"
+            },
+            "message": "Driver 'bad-driver' returned 0 claims, expected 1",
+            "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_activity.py\", line 354, in _handle_start_activity_task\n    [payload] = await data_converter.encode([result])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_data_converter.py\", line 126, in encode\n    payloads = await self._external_store_payload_sequence(payloads)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_data_converter.py\", line 331, in _external_store_payload_sequence\n    stored_payloads = await self.external_storage._store_payload_sequence(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_extstore.py\", line 448, in _store_payload_sequence\n    return [await self._store_payload(payloads[0])]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_extstore.py\", line 420, in _store_payload\n    self._validate_claim_length(claims, expected=1, driver=driver)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/converter/_extstore.py\", line 629, in _validate_claim_length\n    raise ValueError(\n"
+          },
+          "message": "Activity task failed"
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "10"
+      }
+    }
+  ]
+}

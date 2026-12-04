@@ -1,0 +1,165 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T17:59:07.693612Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1061828",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d0f-60ad-7952-977e-e295338909cd",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "dHJ1ZQ==",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a23d0f-60ad-7952-977e-e295338909cd",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "df23fd3b-7ca7-4232-9496-77e88cad3f99"
+        },
+        "workflowId": "workflow-a99bcbde-6614-41e3-8325-38054f519873",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "AssertFailWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T17:59:07.693640Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1061829",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "df23fd3b-7ca7-4232-9496-77e88cad3f99"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T17:59:07.694501Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1061834",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "368",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "abfd2025-b233-444c-94f4-19af3ecad091",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T17:59:07.732947Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1061839",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            2,
+            3
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.34.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T17:59:07.694781Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "1061840",
+      "workflowExecutionSignaledEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "da9eb3b9-e93c-4b94-83f6-62e7df82fec4",
+        "signalName": "some_signal"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-03T17:59:07.732978Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1061841",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "84180@Tims-MacBook-Pro.local-90decdb4b2cc4513a5e298e9c9864387",
+          "normalName": "df23fd3b-7ca7-4232-9496-77e88cad3f99"
+        }
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-03T17:59:07.732983Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1061842",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "504",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "request-from-RespondWorkflowTaskCompleted",
+        "scheduledEventId": "6",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T17:59:07.735411Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1061846",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "6",
+        "sdkMetadata": {},
+        "startedEventId": "7",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T17:59:07.735432Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1061847",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "applicationFailureInfo": {
+            "nonRetryable": true,
+            "type": "AssertionError"
+          },
+          "message": "assert 'foo' == 'bar'",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 2822, in _run_top_level_workflow_function\n    await coro\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 2753, in run_signal\n    await self._inbound.handle_signal(input)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/testing/_workflow.py\", line 587, in handle_signal\n    with self.assert_error_as_app_error():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/.local/share/uv/python/cpython-3.12.10-macos-aarch64-none/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/testing/_workflow.py\", line 599, in assert_error_as_app_error\n    raise app_err from None\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/testing/_workflow.py\", line 593, in assert_error_as_app_error\n    yield None\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/testing/_workflow.py\", line 588, in handle_signal\n    return await super().handle_signal(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_interceptor.py\", line 437, in handle_signal\n    return await self.next.handle_signal(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/env/lib/python3.12/site-packages/temporalio/worker/_workflow_instance.py\", line 3242, in handle_signal\n    handler(*input.args)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-sampling/1.34.0/source/tests/testing/test_workflow.py\", line 197, in some_signal\n    assert \"foo\" == \"bar\"\n"
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "8"
+      }
+    }
+  ]
+}

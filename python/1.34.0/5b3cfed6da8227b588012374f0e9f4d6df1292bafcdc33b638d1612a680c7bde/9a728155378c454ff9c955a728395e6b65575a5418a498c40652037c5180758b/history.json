@@ -1,0 +1,184 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T18:01:34.237020Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1079320",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d11-9d1d-704a-a9f3-9c4d240296da",
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "originalExecutionRunId": "01a23d11-9d1d-704a-a9f3-9c4d240296da",
+        "parentInitiatedEventId": "9",
+        "parentWorkflowExecution": {
+          "runId": "01a23d11-9cd7-79c0-9996-7aa670c917d4",
+          "workflowId": "workflow-a7e66212-fc66-4cca-bd60-e70b0eb3a320"
+        },
+        "parentWorkflowNamespace": "default",
+        "parentWorkflowNamespaceId": "01a23d0d-e4f1-771c-8fa9-d39a4a95abf7",
+        "priority": {},
+        "rootWorkflowExecution": {
+          "runId": "01a23d11-9cd7-79c0-9996-7aa670c917d4",
+          "workflowId": "workflow-a7e66212-fc66-4cca-bd60-e70b0eb3a320"
+        },
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "614a4252-6fc7-4e3a-aec8-52e90d264782"
+        },
+        "workflowId": "child-workflow-a7e66212-fc66-4cca-bd60-e70b0eb3a320",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "LongSleepWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T18:01:34.237876Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1079330",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "614a4252-6fc7-4e3a-aec8-52e90d264782"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T18:01:34.239530Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1079337",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "537",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "95ddce5d-dc2a-45dc-a305-a612baa708d2",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T18:01:34.305571Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1079343",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            3,
+            1
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.34.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T18:01:34.305595Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "1079344",
+      "timerStartedEventAttributes": {
+        "startToFireTimeout": "1000s",
+        "timerId": "1",
+        "workflowTaskCompletedEventId": "4"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-03T18:01:35.181581Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_CANCEL_REQUESTED",
+      "taskId": "1079366",
+      "workflowExecutionCancelRequestedEventAttributes": {
+        "externalInitiatedEventId": "21",
+        "externalWorkflowExecution": {
+          "runId": "01a23d11-9cd7-79c0-9996-7aa670c917d4",
+          "workflowId": "workflow-a7e66212-fc66-4cca-bd60-e70b0eb3a320"
+        },
+        "identity": "history-service"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-03T18:01:35.181596Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1079367",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "84180@Tims-MacBook-Pro.local-ea5f8ab278fc41fca4da06bf957303c8",
+          "normalName": "614a4252-6fc7-4e3a-aec8-52e90d264782"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-03T18:01:35.183701Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1079376",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "1110",
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "requestId": "d6c453fb-1641-48f6-9802-ed3593fb46e5",
+        "scheduledEventId": "7",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-03T18:01:35.189883Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1079386",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "7",
+        "sdkMetadata": {},
+        "startedEventId": "8",
+        "workerVersion": {
+          "buildId": "157270a5909a62996d331e52be073208"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-03T18:01:35.189916Z",
+      "eventType": "EVENT_TYPE_TIMER_CANCELED",
+      "taskId": "1079387",
+      "timerCanceledEventAttributes": {
+        "identity": "84180@Tims-MacBook-Pro.local",
+        "startedEventId": "5",
+        "timerId": "1",
+        "workflowTaskCompletedEventId": "9"
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-03T18:01:35.189923Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_CANCELED",
+      "taskId": "1079388",
+      "workflowExecutionCanceledEventAttributes": {
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

@@ -4,6 +4,20 @@ This directory contains histories exported by the Python SDK test suite.
 
 ## Contents
 
+| Producing SDK | Replay cases | Test definitions represented |
+|---|---:|---:|
+| 1.37.0 | 947 | 548 |
+| 1.36.1 | 797 | 489 |
+| 1.34.0 | 702 | 441 |
+| 1.30.0 | 633 | 381 |
+| **Total** | **3,079** | |
+
+Older-version entries passed replay on both their producing SDK and the candidate
+SDK. They use the release's original test and workflow bodies, with collection
+plumbing and compatible replay factories backported. The sample targets tests
+represented in the original development inventory; tests absent from a release
+cannot contribute histories.
+
 The `1.37.0` corpus contains **947 histories generated with the published
 1.37.0 wheel on CPython 3.11**, not a development build:
 
@@ -27,6 +41,24 @@ git fetch origin history-corpus-sdk-1.37.0
 This replaces the earlier, unmerged development snapshot. Its original recordings
 remain in the preceding Git commits, rather than the active release corpus.
 
+### Older-version limitations
+
+The collection runs completed 686 passing cases and one skip on 1.36.1,
+570 passing cases on 1.34.0, and 503 passing cases on 1.30.0.
+Only histories that subsequently passed both replay checks are retained:
+
+- The old `test_temporal_operation` module references
+  `temporalio.nexus.TemporalStartOperationContext`, which the candidate SDK no
+  longer exposes. This prevents loading 92, 36, and 25 histories respectively.
+- One sandbox test per release deliberately calls `asyncio.as_completed`, which
+  the candidate SDK now rejects.
+- Backported factory registration gaps exclude one additional history on 1.34.0
+  and two on 1.30.0.
+
+Parameter-specific configurations and other incompatible factory symbols were
+not backported in this sample. Sampling of 1.20.0 and 1.10.0 was stopped after
+encountering older test/dependency and shutdown issues; neither is included.
+
 ## Replay
 
 Use a Python SDK checkout with the experimental `tests.history.replay` tool and
@@ -34,9 +66,16 @@ its test dependencies installed. That checkout must contain the SDK commits
 referenced by the manifests' `source_revision` fields; fetch the corresponding
 branches from `temporalio/sdk-python` before replaying.
 
+The 1.37.0 sources are on `history-corpus-sdk-1.37.0`. The older release collection
+overlays are on `history-corpus-sample-1.36.1`, `history-corpus-sample-1.34.0`, and
+`history-corpus-sample-1.30.0` in that repository. Their exact commit IDs are
+recorded in each case's manifest.
+
 From a full `temporalio/sdk-python` clone:
 
 ```sh
+git fetch origin history-corpus-sdk-1.37.0 history-corpus-sample-1.36.1 \
+  history-corpus-sample-1.34.0 history-corpus-sample-1.30.0
 uv run python -m tests.history.replay /path/to/sdk-history-corpus/python --jobs 8
 ```
 
