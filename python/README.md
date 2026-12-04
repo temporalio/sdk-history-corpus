@@ -1,6 +1,13 @@
 # Python replay corpus
 
-This directory contains histories exported by the Python SDK test suite.
+This directory contains Temporal workflow histories exported by the Python SDK
+test suite. Replaying them with another SDK version checks that the SDK can
+still execute the recorded workflows without nondeterminism.
+
+Each case contains an original history and a manifest identifying the workflow
+test sources and replay configuration needed to interpret it. Some cases also
+contain external-storage payloads. A history may describe a completed execution
+or an open execution prefix; replay checks only the recorded portion.
 
 ## Contents
 
@@ -12,81 +19,37 @@ This directory contains histories exported by the Python SDK test suite.
 | 1.30.0 | 591 | 357 |
 | **Total** | **2,450** | |
 
-Older-version entries passed replay on both their producing SDK and the candidate
-SDK. They use the release's original test and workflow bodies, with collection
-plumbing and compatible replay factories backported. The sample targets tests
-represented in the original development inventory; tests absent from a release
-cannot contribute histories.
+Counts describe retained cases and their producing SDKs, not every test run or
+SDK version that can produce an equivalent history.
 
-The original `1.37.0` collection produced **947 histories generated with the
-published 1.37.0 wheel on CPython 3.11**, not a development build:
-
-- Local-server histories only; time-skipping histories are not retained.
-- 548 test definitions, 723 parametrized test IDs, and 350 workflow type names.
-- 837 closed executions and 110 open prefixes.
-- 33 cases with archived in-memory payloads; S3/GCS capture is not included.
-
-All 947 histories passed strict replay with their producing wheel. Collection
-ran the release's tests with collection tooling backported onto the `1.37.0` tag.
-The SDK implementation, dependency lock, and existing test/workflow bodies were
-not forward-ported from development.
-
-The source commit is `a3c4d6b5a54c679ba25ea105bcfe87e83ccc99cf`, available on
-`sdk-python` branch `history-corpus-sdk-1.37.0`. Fetch it before replay:
-
-```sh
-git fetch origin history-corpus-sdk-1.37.0
-```
-
-This replaces the earlier, unmerged development snapshot. Its original recordings
-remain in the preceding Git commits, rather than the active release corpus.
+- Histories come from local-server test runs; time-skipping histories are not
+  retained.
+- The 1.37.0 cases were generated with the published SDK wheel on CPython 3.11.
+- Each release uses its own test and workflow implementations, with collection
+  tooling and compatible replay factories backported as needed.
+- External-storage capture supports the tests' in-memory drivers, not S3 or GCS.
 
 ### Deduplication
 
-The initial 3,079-case collection was pruned to 2,450 cases, keeping the oldest
-producing SDK for equivalent cases (then the lexicographically first case path).
-Of the 629 removed cases, 625 were redundant under the SDK collector's structural
-equivalence policy. Four additional cases were redundant after treating three
-inspected, otherwise identical plugin replay factories as equivalent despite
-their different function names.
+Keep one representative when workflow code and its test-code dependencies,
+replay configuration dependencies, and normalized history structure match.
+The same equivalence rule applies within and across producing SDK versions;
+version, source commit, and test name alone do not justify separate cases.
 
-Equivalence requires matching workflow code and its test-code dependencies,
-replay configuration dependencies, and normalized history structure. Application
-payload values and incidental SDK/build metadata do not distinguish cases;
-payload formats, SDK flags, control markers, and storage representation do.
-Unresolved dependencies and meaningful factory/configuration differences retain
-separate cases. The same rule applies within and across producing versions.
+Application payload values and incidental SDK/build metadata do not distinguish
+cases. Payload formats, SDK flags, control markers, and storage representation
+do. Preserve the representative's original history, payload bytes, and provenance;
+normalization is for comparison, not rewriting recordings.
 
-Every removed history passed cross-replay using its retained representative's
-source revision and factory with the candidate SDK on CPython 3.13. Retained
-files are byte-for-byte unchanged; removed recordings remain available in Git
-history. The counts above describe retained provenance, not the full set of tests
-originally collected.
+The SDK collector conservatively compares factory source and dependencies.
+Unresolved dependencies and meaningful configuration differences retain separate
+cases. Factory refactoring can prevent an automatic match even if its behavior
+is unchanged; do not assume differently named factories are equivalent without
+reviewing their implementations and checking replay.
 
-All retained cases passed replay in at least one of two environments: 2,442
-passed with the published 1.37.0 wheel on CPython 3.11, and the remaining eight
-passed with the candidate SDK on CPython 3.13. Neither environment passed the
-entire corpus alone: older timing-sensitive recordings differ on CPython 3.11,
-while the candidate SDK has released Nexus source-import incompatibilities and
-CPython 3.13 differs from some 3.11 recordings.
-
-### Older-version limitations
-
-The collection runs completed 686 passing cases and one skip on 1.36.1,
-570 passing cases on 1.34.0, and 503 passing cases on 1.30.0.
-Only histories that subsequently passed both replay checks are retained:
-
-- The old `test_temporal_operation` module references
-  `temporalio.nexus.TemporalStartOperationContext`, which the candidate SDK no
-  longer exposes. This prevents loading 92, 36, and 25 histories respectively.
-- One sandbox test per release deliberately calls `asyncio.as_completed`, which
-  the candidate SDK now rejects.
-- Backported factory registration gaps exclude one additional history on 1.34.0
-  and two on 1.30.0.
-
-Parameter-specific configurations and other incompatible factory symbols were
-not backported in this sample. Sampling of 1.20.0 and 1.10.0 was stopped after
-encountering older test/dependency and shutdown issues; neither is included.
+When consolidating existing equivalents, prefer the oldest producing SDK, then
+the lexicographically first case path. New collection runs should keep an existing
+representative rather than replace it with a newer recording.
 
 ## Replay
 
@@ -112,6 +75,19 @@ The runner loads the producing test sources from their recorded commits and
 replays using the SDK installed in the current environment. Replay executes
 those test sources; use a trusted corpus and isolated environment.
 
+### Compatibility and failures
+
+Replay compatibility depends on both the installed SDK and the Python runtime.
+Timing-sensitive histories can replay differently across Python versions, and
+older test sources can import APIs removed from newer SDKs, such as
+`temporalio.nexus.TemporalStartOperationContext`. Sandbox restrictions may also
+change, including restrictions on `asyncio.as_completed`.
+
+Distinguish source-loading failures from workflow nondeterminism when diagnosing
+a run. Not every case passes on every SDK/Python combination. Keep any known
+failure exceptions explicit and scoped to the case, runtime, and expected error;
+do not silently skip failures.
+
 ## Layout
 
 ```text
@@ -132,3 +108,16 @@ configured in-memory drivers under the original keys before each case.
 
 Keep published cases immutable. Append new cases and keep collection reports
 separate from their manifests.
+
+## Adding cases
+
+Use the SDK's history-export tooling to collect histories with the producing SDK
+and that release's workflow/test implementations. Validate new histories by replay,
+then compare them against this corpus using the SDK's structural deduplication
+tooling before publication.
+
+Retain a new case when it adds a distinct implementation, replay configuration,
+or history structure, or when equivalence cannot be resolved confidently. Do not
+modify an existing case's manifest to attribute it to a newer SDK. Keep collection
+counts, pruning statistics, and one-off validation results in PR descriptions or
+CI artifacts rather than in case manifests.
