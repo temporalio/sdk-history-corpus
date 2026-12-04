@@ -1,0 +1,118 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-03T20:08:05.483871Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1052974",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a23d85-726b-7d4a-9274-7645e7699d3b",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "17337@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "eyJjbGFpbURhdGEiOnsia2V5IjoicGF5bG9hZC0wIn0sImRyaXZlck5hbWUiOiJiYWQtZHJpdmVyIn0=",
+              "externalPayloads": [
+                {
+                  "sizeBytes": "1165"
+                }
+              ],
+              "metadata": {
+                "encoding": "anNvbi9wcm90b2J1Zg==",
+                "messageType": "dGVtcG9yYWwuYXBpLnNkay52MS5FeHRlcm5hbFN0b3JhZ2VSZWZlcmVuY2U="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a23d85-726b-7d4a-9274-7645e7699d3b",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "f3f50218-16e8-4cb0-bc5f-29318327975b"
+        },
+        "workflowExecutionExpirationTime": "2026-12-03T20:08:15.484Z",
+        "workflowExecutionTimeout": "10s",
+        "workflowId": "workflow-17b1f1f9-1dc6-4687-8a81-b193ffda2a43",
+        "workflowRunTimeout": "10s",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "ExtStoreWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-03T20:08:05.483916Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1052975",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "f3f50218-16e8-4cb0-bc5f-29318327975b"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-03T20:08:05.485294Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1052981",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "515",
+        "identity": "17337@Tims-MacBook-Pro.local",
+        "requestId": "ac921cbc-ed9e-4845-8b5d-fa884e6d22ac",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "deef85bd1465f5559cc194e52d667acc"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-03T20:08:05.492530Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1052985",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "17337@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.37.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "deef85bd1465f5559cc194e52d667acc"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-03T20:08:05.492557Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1052986",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "applicationFailureInfo": {
+            "nonRetryable": true,
+            "type": "BucketNotFoundError"
+          },
+          "message": "Payload not found because the bucket does not exist.",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/worker/_workflow.py\", line 431, in _handle_activation\n    download_metrics = await temporalio.bridge.worker.decode_activation(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/bridge/worker.py\", line 325, in decode_activation\n    await CommandAwarePayloadVisitor(\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/bridge/_visitor.py\", line 56, in visit\n    await bounded.drain()\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/bridge/_visitor_functions.py\", line 106, in drain\n    await self._drain_tasks(self._tasks)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/bridge/_visitor_functions.py\", line 113, in _drain_tasks\n    await asyncio.gather(*tasks)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/bridge/_visitor_functions.py\", line 69, in _run\n    await self._inner.visit_payloads(payloads)\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/bridge/worker.py\", line 300, in visit_payloads\n    new_payloads = await self._f(payloads)\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/converter/_data_converter.py\", line 407, in _external_retrieve_payload_sequence\n    retrieved_payloads = await self.external_storage._retrieve_payload_sequence(\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/converter/_extstore.py\", line 600, in _retrieve_payload_sequence\n    return [await self._retrieve_payload(payloads[0])]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/build/release137/env/lib/python3.11/site-packages/temporalio/converter/_extstore.py\", line 578, in _retrieve_payload\n    stored_payloads = await driver.retrieve(context, [claim])\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/wfsbv7dtncgv/sdk-python/tests/worker/test_extstore.py\", line 302, in retrieve\n    raise ApplicationError(\n"
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}
