@@ -85,9 +85,10 @@ older test sources can import APIs removed from newer SDKs. Sandbox restrictions
 may also change.
 
 Distinguish source-loading failures from workflow nondeterminism when diagnosing
-a run. Not every case passes on every SDK/Python combination. Keep any known
-failure exceptions explicit and scoped to the case, runtime, and expected error;
-do not silently skip failures.
+a run. Not every case passes on every SDK/Python combination. Keep known failure
+exceptions explicit and scoped to the case and expected error. Add Python version
+constraints only when the failure depends on the Python version; do not silently
+skip failures.
 Runs using an expected-failure policy can exit successfully with `XFAIL` results.
 An expected loading failure is not a replay-validated case; inspect the reported
 passes and expected failures separately.
