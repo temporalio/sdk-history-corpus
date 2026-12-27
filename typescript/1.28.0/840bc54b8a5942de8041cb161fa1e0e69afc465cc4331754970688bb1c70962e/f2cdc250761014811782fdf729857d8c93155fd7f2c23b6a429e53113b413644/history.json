@@ -1,0 +1,107 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:23:13.881519Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048590",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "WorkflowWillFail"
+        },
+        "taskQueue": {
+          "name": "workflowinfo-.lastfailure-contains-last-run-s-failure-on-workflow-failure",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {},
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b518-3b59-77e7-b212-43517e8ae919",
+        "identity": "72120@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "01a2b518-3b59-77e7-b212-43517e8ae919",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s",
+          "maximumAttempts": 2
+        },
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "06a9dc09-a84a-4eab-a6d1-34fd2fe22586"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:23:13.881544Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048591",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "workflowinfo-.lastfailure-contains-last-run-s-failure-on-workflow-failure",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:23:13.890212Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048647",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "72120@Tims-MacBook-Pro.local",
+        "requestId": "6f47e028-75ba-46e9-938a-94af7fc1f480",
+        "historySizeBytes": "421",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+576a5d0a3ccb4bf7395c220d6e07ed74af29971e23f55f3eb9eea47d9b601f46"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:23:13.997312Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048721",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "72120@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+576a5d0a3ccb4bf7395c220d6e07ed74af29971e23f55f3eb9eea47d9b601f46"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            3,
+            2,
+            1,
+            4
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:23:13.997347Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1048722",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "WorkflowWillFail",
+          "source": "TypeScriptSDK",
+          "stackTrace": "ApplicationFailure: WorkflowWillFail\n    at ApplicationFailure.retryable (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/common/src/failure.ts:240:11)\n    at WorkflowWillFail (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/integration-workflows-common.ts:467:27)",
+          "applicationFailureInfo": {
+            "type": "WorkflowWillFail"
+          }
+        },
+        "retryState": "RETRY_STATE_IN_PROGRESS",
+        "workflowTaskCompletedEventId": "4",
+        "newExecutionRunId": "49246256-aefd-486b-ba90-dccd728e2909"
+      }
+    }
+  ]
+}
