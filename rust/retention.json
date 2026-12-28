@@ -4,5 +4,19 @@
   "retained_histories": 376,
   "exact_byte_overlaps": [],
   "omitted_enrolled_definitions": [],
+  "failed_capture_attempts": [
+    {
+      "capture_report_sha256": "168c2c555a0dc497003606a9d47b0da3c0f307244e37abd045bde3d5b1a8e579",
+      "failed_instance": "integ_tests::worker_heartbeat_tests::worker_heartbeat_multiple_workers",
+      "passing_instances": [
+        "integ_tests::worker_heartbeat_tests::worker_heartbeat_sticky_cache_miss"
+      ],
+      "unfinalized_history_sha256": [
+        "16e04c80c62f5843630fe99255506b89adb29dc5477b086016876415d568a697",
+        "7bd5f4ec4195613c4e879f545df1f1b1531ff05f3fb4a313928b10ca709f2926"
+      ],
+      "reason": "The command aborted when the next fixture's local server failed its original startup timeout. Two raw histories from the passing first fixture remain private and unchanged, but this failed capture command finalized no manifests or replay-eligible cases. They are not treated as duplicates or assigned semantic equivalence. A separate successful retry covered all four original heartbeat definitions; its six finalized histories passed both strict replays and are included."
+    }
+  ],
   "policy": "Retain every distinct eligible original case with strict passes on both runtimes; no normalization or payload rewriting."
 }
