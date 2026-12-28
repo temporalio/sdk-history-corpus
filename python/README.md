@@ -11,13 +11,16 @@ or an open execution prefix; replay checks only the recorded portion.
 
 ## Contents
 
-| Producing SDK | Replay cases | Test definitions represented |
-|---|---:|---:|
-| 1.37.0 | 633 | 326 |
-| 1.36.1 | 737 | 460 |
-| 1.34.0 | 489 | 296 |
-| 1.30.0 | 591 | 357 |
-| **Total** | **2,450** | |
+This snapshot contains 2,450 retained local-server replay cases from four
+released Python SDK versions.
+
+| Producing SDK | Replay cases |
+|---|---:|
+| 1.37.0 | 633 |
+| 1.36.1 | 737 |
+| 1.34.0 | 489 |
+| 1.30.0 | 591 |
+| **Total** | **2,450** |
 
 Counts describe retained cases and their producing SDKs, not every test run or
 SDK version that can produce an equivalent history.
@@ -33,23 +36,22 @@ SDK version that can produce an equivalent history.
 
 Keep one representative when workflow code and its test-code dependencies,
 replay configuration dependencies, and normalized history structure match.
-The same equivalence rule applies within and across producing SDK versions;
-version, source commit, and test name alone do not justify separate cases.
+Version, source commit, and test name alone do not justify separate cases.
 
 Application payload values and incidental SDK/build metadata do not distinguish
 cases. Payload formats, SDK flags, control markers, and storage representation
 do. Preserve the representative's original history, payload bytes, and provenance;
 normalization is for comparison, not rewriting recordings.
 
-The SDK collector conservatively compares factory source and dependencies.
-Unresolved dependencies and meaningful configuration differences retain separate
-cases. Factory refactoring can prevent an automatic match even if its behavior
-is unchanged; do not assume differently named factories are equivalent without
-reviewing their implementations and checking replay.
+The SDK's publication planner conservatively compares factory source and
+dependencies. Unresolved dependencies and meaningful configuration differences
+retain separate cases. Factory refactoring can prevent an automatic match even
+if its behavior is unchanged; do not assume differently named factories are
+equivalent without reviewing their implementations and checking replay.
 
-When consolidating existing equivalents, prefer the oldest producing SDK, then
-the lexicographically first case path. New collection runs should keep an existing
-representative rather than replace it with a newer recording.
+After fresh cases pass replay, publication keeps any existing equivalent
+representative and appends cases that are distinct or whose equivalence cannot
+be resolved. Published cases are not rewritten or automatically removed.
 
 ## Replay
 
@@ -58,10 +60,10 @@ its test dependencies installed. That checkout must contain the SDK commits
 referenced by the manifests' `source_revision` fields; fetch the corresponding
 branches from `temporalio/sdk-python` before replaying.
 
-The 1.37.0 sources are on `history-corpus-sdk-1.37.0`. The older release collection
-overlays are on `history-corpus-sample-1.36.1`, `history-corpus-sample-1.34.0`, and
-`history-corpus-sample-1.30.0` in that repository. Their exact commit IDs are
-recorded in each case's manifest.
+The branches containing the recorded test sources are
+`history-corpus-sdk-1.37.0`, `history-corpus-sample-1.36.1`,
+`history-corpus-sample-1.34.0`, and `history-corpus-sample-1.30.0` in that
+repository. Their exact commit IDs are recorded in each case's manifest.
 
 From a full `temporalio/sdk-python` clone:
 
@@ -79,14 +81,17 @@ those test sources; use a trusted corpus and isolated environment.
 
 Replay compatibility depends on both the installed SDK and the Python runtime.
 Timing-sensitive histories can replay differently across Python versions, and
-older test sources can import APIs removed from newer SDKs, such as
-`temporalio.nexus.TemporalStartOperationContext`. Sandbox restrictions may also
-change, including restrictions on `asyncio.as_completed`.
+older test sources can import APIs removed from newer SDKs. Sandbox restrictions
+may also change.
 
 Distinguish source-loading failures from workflow nondeterminism when diagnosing
-a run. Not every case passes on every SDK/Python combination. Keep any known
-failure exceptions explicit and scoped to the case, runtime, and expected error;
-do not silently skip failures.
+a run. Not every case passes on every SDK/Python combination. Keep known failure
+exceptions explicit and scoped to the case and expected error. Add Python version
+constraints only when the failure depends on the Python version; do not silently
+skip failures.
+Runs using an expected-failure policy can exit successfully with `XFAIL` results.
+An expected loading failure is not a replay-validated case; inspect the reported
+passes and expected failures separately.
 
 ## Layout
 
