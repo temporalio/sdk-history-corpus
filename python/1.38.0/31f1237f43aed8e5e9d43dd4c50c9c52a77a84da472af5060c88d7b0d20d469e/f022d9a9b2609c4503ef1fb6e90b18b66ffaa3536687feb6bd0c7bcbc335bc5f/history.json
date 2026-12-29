@@ -1,0 +1,108 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T02:06:43.304288Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1089552",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a2b540-0c68-7461-850d-b2898b13657b",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "MTIz",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a2b540-0c68-7461-850d-b2898b13657b",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "91c5789c-64f5-4307-9837-185837ba9676"
+        },
+        "workflowId": "wf-0501ba2d-86ab-487f-983c-6cca2887dd26",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "FailOnBadInputWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T02:06:43.304461Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1089553",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "91c5789c-64f5-4307-9837-185837ba9676"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T02:06:43.306526Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1089558",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "365",
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "requestId": "24f8a42c-333d-40c0-a84c-d737a0796368",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "e3c81add1facc3980e96bf7ceb6705aa"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T02:06:43.713028Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1089562",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.38.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "e3c81add1facc3980e96bf7ceb6705aa"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T02:06:43.713056Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1089563",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "applicationFailureInfo": {
+            "type": "TypeError"
+          },
+          "message": "Expected value to be str, was <class 'int'>",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_workflow_instance.py\", line 546, in _activate\n    self._workflow_input = self._make_workflow_input(start_job)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_workflow_instance.py\", line 1289, in _make_workflow_input\n    args = self._convert_payloads(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_workflow_instance.py\", line 2486, in _convert_payloads\n    return payload_converter.from_payloads(payloads, type_hints=types)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/converter/_payload_converter.py\", line 637, in from_payloads\n    values = self._inner_payload_converter.from_payloads(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/converter/_payload_converter.py\", line 371, in from_payloads\n    values.append(converter.from_payload(payload, type_hint))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/converter/_payload_converter.py\", line 795, in from_payload\n    obj = value_to_type(type_hint, obj, self._custom_type_converters)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/converter/_payload_converter.py\", line 877, in value_to_type\n    raise TypeError(f\"Expected value to be str, was {type(value)}\")\n"
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

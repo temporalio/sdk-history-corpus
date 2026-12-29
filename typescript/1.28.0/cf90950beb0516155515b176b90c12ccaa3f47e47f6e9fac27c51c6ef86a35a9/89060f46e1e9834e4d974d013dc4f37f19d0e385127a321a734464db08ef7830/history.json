@@ -1,0 +1,128 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:22:09.167472Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1049673",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "failSignalWorkflow"
+        },
+        "taskQueue": {
+          "name": "fail-signal",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {},
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b517-3e8f-7733-bf21-4827b312f7b7",
+        "identity": "69243@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "01a2b517-3e8f-7733-bf21-4827b312f7b7",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "0cdd64ae-f150-4fd0-8ee5-3c18c03326d6"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:22:09.167517Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049674",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "fail-signal",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:22:09.169047Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "1049679",
+      "workflowExecutionSignaledEventAttributes": {
+        "signalName": "fail",
+        "input": {},
+        "identity": "69243@Tims-MacBook-Pro.local",
+        "header": {},
+        "requestId": "840c031f-a7a8-4ac4-8259-627644dcfb80"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:22:09.170980Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049681",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "69243@Tims-MacBook-Pro.local",
+        "requestId": "f793fe3e-f55e-4017-b5ad-93c304a2b3ad",
+        "historySizeBytes": "379",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+a87e0f9d30b6914bafd0dca7538b996f7716bc41a402aee7fbf529fa6127167a"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:22:09.230414Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049685",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "4",
+        "identity": "69243@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+a87e0f9d30b6914bafd0dca7538b996f7716bc41a402aee7fbf529fa6127167a"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "langUsedFlags": [
+            2
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T01:22:09.230440Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "1049686",
+      "timerStartedEventAttributes": {
+        "timerId": "1",
+        "startToFireTimeout": "100s",
+        "workflowTaskCompletedEventId": "5"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T01:22:09.230468Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1049687",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "Signal failed",
+          "source": "TypeScriptSDK",
+          "stackTrace": "ApplicationFailure: Signal failed\n    at ApplicationFailure.nonRetryable (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/common/src/failure.ts:254:11)\n    at /sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/workflows/fail-signal.ts:6:29",
+          "applicationFailureInfo": {
+            "type": "Error",
+            "nonRetryable": true
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "5"
+      }
+    }
+  ]
+}
