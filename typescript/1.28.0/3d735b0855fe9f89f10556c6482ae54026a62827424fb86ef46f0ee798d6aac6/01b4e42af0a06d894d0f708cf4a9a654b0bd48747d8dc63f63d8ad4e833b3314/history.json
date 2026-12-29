@@ -1,0 +1,109 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:24:40.483289Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048882",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "parentWorkflowChildDefinitionInvalidCallSiteTypeInfo"
+        },
+        "taskQueue": {
+          "name": "child-workflow-rejects-call-site-typeinfo-for-a-workflow-definition-at-runtime",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJpZCI6Im9yZGVyLTEiLCJ0b3RhbENlbnRzIjoiMTIzNDUiLCJyZW1haW5pbmdSdW5zIjowfQ=="
+            }
+          ]
+        },
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b519-8da3-7468-85c0-7ecc8ad2750d",
+        "identity": "73886@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "01a2b519-8da3-7468-85c0-7ecc8ad2750d",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "wf-caa36336-ff6a-46e4-8657-a27e98053ff2"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:24:40.483329Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048883",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "child-workflow-rejects-call-site-typeinfo-for-a-workflow-definition-at-runtime",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:24:40.497092Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049000",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "73886@Tims-MacBook-Pro.local",
+        "requestId": "a2e39eac-c9b8-4270-a4e2-dc9ca47cc7af",
+        "historySizeBytes": "531",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+862509f7f3adacc0d9ad565c8a95e279c7f02250bbd230d8d5527dfac2786698"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:24:40.540312Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049150",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "73886@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+862509f7f3adacc0d9ad565c8a95e279c7f02250bbd230d8d5527dfac2786698"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            4,
+            2,
+            3
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:24:40.540361Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1049151",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "Workflow type information cannot be supplied at the call site when using a workflow function. Use defineWorkflowOptions(..., { staticOptions: { typeInfo } }) on the workflow function instead, or pass the workflow type as a string.",
+          "source": "TypeScriptSDK",
+          "stackTrace": "TypeError: Workflow type information cannot be supplied at the call site when using a workflow function. Use defineWorkflowOptions(..., { staticOptions: { typeInfo } }) on the workflow function instead, or pass the workflow type as a string.\n    at extractWorkflowTypeAndConfig (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/common/src/workflow-options.ts:275:12)\n    at executeChild (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/workflow/src/workflow.ts:1133:4)\n    at parentWorkflowChildDefinitionInvalidCallSiteTypeInfo (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/workflows/type-info/workflows.ts:62:8)",
+          "applicationFailureInfo": {
+            "type": "TypeError"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

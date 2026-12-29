@@ -2,7 +2,9 @@
 
 Recorded Temporal workflow histories for SDK replay regression testing.
 
+- [Go corpus and replay instructions](go/README.md)
 - [Python corpus and replay instructions](python/README.md)
+- [Ruby corpus and replay instructions](ruby/README.md)
 - [Rust corpus and replay instructions](rust/README.md)
 
 Each language directory groups cases by the SDK version that produced them.

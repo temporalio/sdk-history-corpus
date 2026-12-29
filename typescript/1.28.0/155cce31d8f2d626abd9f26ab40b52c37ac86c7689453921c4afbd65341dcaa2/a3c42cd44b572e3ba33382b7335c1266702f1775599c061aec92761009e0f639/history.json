@@ -1,0 +1,214 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:22:55.821902Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048701",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "handlerRaisesException"
+        },
+        "taskQueue": {
+          "name": "update:-applicationfailure-in-handler-rejects-the-update",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {},
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b517-f4cd-7dc3-b2c5-6ccfdc864347",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "01a2b517-f4cd-7dc3-b2c5-6ccfdc864347",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "b9e85214-6357-403d-ace9-5780665b51c0"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:22:55.821924Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048702",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "update:-applicationfailure-in-handler-rejects-the-update",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:22:55.847330Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048790",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "requestId": "313f9b55-9c0b-4f78-bb96-642bef45c524",
+        "historySizeBytes": "371",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+07e3695bbfeb777644c8d215eaf0d9b5a4a6090dd5f4d7b86c5edcdac7b450c8"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:22:56.103135Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049003",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+07e3695bbfeb777644c8d215eaf0d9b5a4a6090dd5f4d7b86c5edcdac7b450c8"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            3,
+            4,
+            1
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:22:56.103183Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_ACCEPTED",
+      "taskId": "1049004",
+      "workflowExecutionUpdateAcceptedEventAttributes": {
+        "protocolInstanceId": "15eb1b68-d07d-4291-90d5-d5af92c0fbef",
+        "acceptedRequestMessageId": "15eb1b68-d07d-4291-90d5-d5af92c0fbef/request",
+        "acceptedRequestSequencingEventId": "2",
+        "acceptedRequest": {
+          "meta": {
+            "updateId": "15eb1b68-d07d-4291-90d5-d5af92c0fbef",
+            "identity": "70655@Tims-MacBook-Pro.local"
+          },
+          "input": {
+            "header": {},
+            "name": "sync",
+            "args": {}
+          }
+        }
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T01:22:56.103408Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_COMPLETED",
+      "taskId": "1049005",
+      "workflowExecutionUpdateCompletedEventAttributes": {
+        "meta": {
+          "updateId": "15eb1b68-d07d-4291-90d5-d5af92c0fbef",
+          "identity": "70655@Tims-MacBook-Pro.local"
+        },
+        "acceptedEventId": "5",
+        "outcome": {
+          "failure": {
+            "message": "Deliberate ApplicationFailure in handler",
+            "source": "TypeScriptSDK",
+            "stackTrace": "ApplicationFailure: Deliberate ApplicationFailure in handler\n    at /sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/test-integration-update.ts:528:10",
+            "applicationFailureInfo": {}
+          }
+        }
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T01:22:56.124033Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049164",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "70655@Tims-MacBook-Pro.local-98a772cdbd6044bf98983d2faa6c6fd6",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "update:-applicationfailure-in-handler-rejects-the-update"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-27T01:22:56.124452Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049165",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "7",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "requestId": "4a59cbe9-4cf1-4f19-afa3-61346ddcb3ff",
+        "historySizeBytes": "1357",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+07e3695bbfeb777644c8d215eaf0d9b5a4a6090dd5f4d7b86c5edcdac7b450c8"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-27T01:22:56.154849Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049166",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "7",
+        "startedEventId": "8",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+07e3695bbfeb777644c8d215eaf0d9b5a4a6090dd5f4d7b86c5edcdac7b450c8"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-27T01:22:56.154869Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_ACCEPTED",
+      "taskId": "1049167",
+      "workflowExecutionUpdateAcceptedEventAttributes": {
+        "protocolInstanceId": "011ae91d-12ce-47bf-a60d-b08213e9a1c2",
+        "acceptedRequestMessageId": "011ae91d-12ce-47bf-a60d-b08213e9a1c2/request",
+        "acceptedRequestSequencingEventId": "7",
+        "acceptedRequest": {
+          "meta": {
+            "updateId": "011ae91d-12ce-47bf-a60d-b08213e9a1c2",
+            "identity": "70655@Tims-MacBook-Pro.local"
+          },
+          "input": {
+            "header": {},
+            "name": "async",
+            "args": {}
+          }
+        }
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-27T01:22:56.154880Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_COMPLETED",
+      "taskId": "1049168",
+      "workflowExecutionUpdateCompletedEventAttributes": {
+        "meta": {
+          "updateId": "011ae91d-12ce-47bf-a60d-b08213e9a1c2",
+          "identity": "70655@Tims-MacBook-Pro.local"
+        },
+        "acceptedEventId": "10",
+        "outcome": {
+          "failure": {
+            "message": "Deliberate ApplicationFailure in handler",
+            "source": "TypeScriptSDK",
+            "stackTrace": "ApplicationFailure: Deliberate ApplicationFailure in handler\n    at /sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/test-integration-update.ts:531:10",
+            "applicationFailureInfo": {}
+          }
+        }
+      }
+    }
+  ]
+}

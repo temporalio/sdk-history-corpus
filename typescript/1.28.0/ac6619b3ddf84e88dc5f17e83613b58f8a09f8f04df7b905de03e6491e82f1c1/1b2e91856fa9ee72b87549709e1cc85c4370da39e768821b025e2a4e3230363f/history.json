@@ -1,0 +1,128 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:23:23.946884Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048601",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "runUnfinishedHandlersWorkflowTerminationTypeWorkflow"
+        },
+        "taskQueue": {
+          "name": "unfinished-signal-handler-with-workflow-failure",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "ImZhaWx1cmUi"
+            },
+            {
+              "metadata": {
+                "encoding": "YmluYXJ5L251bGw="
+              }
+            }
+          ]
+        },
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b518-62aa-7d79-9c70-871df40b632f",
+        "identity": "72319@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "01a2b518-62aa-7d79-9c70-871df40b632f",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "c49d81e0-6c2b-4bbc-b397-a0682dd20d2c"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:23:23.946902Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048602",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "unfinished-signal-handler-with-workflow-failure",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:23:23.956849Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "1048660",
+      "workflowExecutionSignaledEventAttributes": {
+        "signalName": "unfinishedHandlersWorkflowTerminationTypeSignal",
+        "input": {},
+        "identity": "72319@Tims-MacBook-Pro.local",
+        "header": {},
+        "requestId": "da161be2-0413-4884-b6f6-21771937dfcd"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:23:24.380055Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048691",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "72319@Tims-MacBook-Pro.local",
+        "requestId": "09365bb8-244d-4fd2-b972-e6caea172934",
+        "historySizeBytes": "596",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+62650346bee6e980d7685c358a1db4e48de3886e5457ffe82b2b6874962c6941"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:23:24.722148Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048772",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "4",
+        "identity": "72319@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+62650346bee6e980d7685c358a1db4e48de3886e5457ffe82b2b6874962c6941"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            3,
+            2,
+            4,
+            1
+          ],
+          "langUsedFlags": [
+            2
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T01:23:24.728446Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1048773",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "Deliberately failing workflow with an unfinished handler",
+          "source": "TypeScriptSDK",
+          "stackTrace": "ApplicationFailure: Deliberately failing workflow with an unfinished handler\n    at runUnfinishedHandlersWorkflowTerminationTypeWorkflow (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/test-integration-workflows-with-recorded-logs.ts:245:12)",
+          "applicationFailureInfo": {}
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:22:09.443436Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1049688",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "asyncFailSignalWorkflow"
+        },
+        "taskQueue": {
+          "name": "async-fail-signal",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {},
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b517-3fa3-76a7-a7a1-654bcc6e4a18",
+        "identity": "69243@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "01a2b517-3fa3-76a7-a7a1-654bcc6e4a18",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "9b217703-81f4-498b-bb11-6517819634df"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:22:09.443483Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049689",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "async-fail-signal",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:22:09.444886Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "1049694",
+      "workflowExecutionSignaledEventAttributes": {
+        "signalName": "fail",
+        "input": {},
+        "identity": "69243@Tims-MacBook-Pro.local",
+        "header": {},
+        "requestId": "2d6aa329-6bbb-4b18-9fcf-e0f9e7cf3ed8"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:22:09.447882Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049696",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "69243@Tims-MacBook-Pro.local",
+        "requestId": "9b997e77-9c20-4cdb-a0d5-288a58895893",
+        "historySizeBytes": "399",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+a87e0f9d30b6914bafd0dca7538b996f7716bc41a402aee7fbf529fa6127167a"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:22:09.503942Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049702",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "4",
+        "identity": "69243@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+a87e0f9d30b6914bafd0dca7538b996f7716bc41a402aee7fbf529fa6127167a"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            4,
+            1,
+            3,
+            2
+          ],
+          "langUsedFlags": [
+            2
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T01:22:09.503967Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "1049703",
+      "eventGroupMarkers": [
+        {
+          "inboundEvent": {
+            "inboundEventId": "3"
+          }
+        }
+      ],
+      "timerStartedEventAttributes": {
+        "timerId": "1",
+        "startToFireTimeout": "0.100s",
+        "workflowTaskCompletedEventId": "5"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T01:22:09.503971Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "1049704",
+      "timerStartedEventAttributes": {
+        "timerId": "2",
+        "startToFireTimeout": "100s",
+        "workflowTaskCompletedEventId": "5"
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-27T01:22:10.485424Z",
+      "eventType": "EVENT_TYPE_TIMER_FIRED",
+      "taskId": "1049708",
+      "timerFiredEventAttributes": {
+        "timerId": "1",
+        "startedEventId": "6"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-27T01:22:10.485470Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049709",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "69243@Tims-MacBook-Pro.local-055e27e06ae24819b027f1b3d3a79f0b",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "async-fail-signal"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-27T01:22:10.486529Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049714",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "9",
+        "identity": "69243@Tims-MacBook-Pro.local",
+        "requestId": "96d690a3-289a-457c-b97b-99c7076c0fa3",
+        "historySizeBytes": "1024",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+a87e0f9d30b6914bafd0dca7538b996f7716bc41a402aee7fbf529fa6127167a"
+        }
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-27T01:22:10.492124Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049718",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "9",
+        "startedEventId": "10",
+        "identity": "69243@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+a87e0f9d30b6914bafd0dca7538b996f7716bc41a402aee7fbf529fa6127167a"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "12",
+      "eventTime": "2026-12-27T01:22:10.492241Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1049719",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "Signal failed",
+          "source": "TypeScriptSDK",
+          "stackTrace": "ApplicationFailure: Signal failed\n    at ApplicationFailure.nonRetryable (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/common/src/failure.ts:254:11)\n    at /sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/workflows/async-fail-signal.ts:7:29",
+          "applicationFailureInfo": {
+            "type": "Error",
+            "nonRetryable": true
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "11"
+      }
+    }
+  ]
+}

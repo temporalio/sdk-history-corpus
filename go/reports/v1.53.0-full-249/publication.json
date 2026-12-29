@@ -1,0 +1,166 @@
+{
+  "input_raw_histories": 507,
+  "retained_histories": 504,
+  "raw_strict_replay_each_sdk": {
+    "pass": 504,
+    "fail": 3,
+    "aggregate_exit": 1
+  },
+  "not_published": [
+    {
+      "case_id": "3bd32356c7ded26e4266212dc7275ff8dd6f7bc6e68ed9749924c2f06da553e9",
+      "test_id": "TestIntegrationSuite/TestWorkflowTypedSearchAttributes",
+      "run_id": "01a2b8c1-8df5-73d4-af41-5601531fae3e",
+      "history_sha256": "fc4b76d4111b2a07dd2c564bff8949926d70a0671f0592c6bbfced1c76c4a28a",
+      "producing": "fail",
+      "current": "fail",
+      "decision": "held-for-replay-investigation",
+      "publication_status": "investigating-replay-mismatch-not-excluded",
+      "reason": "Exact no-sleep original execution fails both strict replay sides with the missing upsert command."
+    },
+    {
+      "case_id": "93a59e78db31972d927e208376c81061bc2f4e7155637f3a9907b782e813f800",
+      "test_id": "TestIntegrationSuite/TestSignalWithStartWorkflowTypedSearchAttributes",
+      "run_id": "00f68f83-6b9e-4679-aa00-9cbafe764e0f",
+      "history_sha256": "9754f44550ffdd9abc425f91f7343f4231d6d28ac49d164d0ec03827247a936d",
+      "producing": "fail",
+      "current": "fail",
+      "decision": "held-for-replay-investigation",
+      "publication_status": "investigating-replay-mismatch-not-excluded",
+      "reason": "Exact no-sleep original execution fails both strict replay sides with the missing upsert command."
+    },
+    {
+      "case_id": "ea3a44a35433267877c1070feb7680c5bf7fcf8099c1018a2d1638c6db34086b",
+      "test_id": "TestIntegrationSuite/TestCancelTimerViaDeferAfterWFTFailure",
+      "run_id": "01a2b8bd-5759-7743-a7e5-e3beea97f2d3",
+      "history_sha256": "0eb7196ca23225a22b6b1cf928bd9da91bf8577ae2a224035c807cb656c04c83",
+      "producing": "fail",
+      "current": "fail",
+      "decision": "blocked-not-publishable",
+      "publication_status": "approved-exact-case-exclusion",
+      "reason": "Exact original intentional WFT-panic execution fails both strict replay sides; original package-global behavior was not seeded or repaired."
+    }
+  ],
+  "approved_case_exclusions": 1,
+  "search_attribute_mismatches_held_not_excluded": 2,
+  "validated_sleep_variants_retained": 2,
+  "structural_variants_removed": 0,
+  "public_prefixes": {
+    "recorded-sdk-source": "/sdk-source/v1.53.0",
+    "go-module-cache": "/go/pkg/mod"
+  },
+  "transformations": [
+    {
+      "test_id": "TestIntegrationSuite/TestPanicActivityWorkflow",
+      "run_id": "01a2b8bf-ea63-7315-ab85-138548724698",
+      "original_history_sha256": "39e6035a092b6176e9320b831160d7acbebee540ce155294fd3b9172ada068b0",
+      "publication_history_sha256": "7c149a494ae11bdc21f16b8271ed6fe26f44360fca547ea441ebc638fe3926ac",
+      "changed_json_fields": [
+        [
+          "events",
+          5,
+          "activityTaskStartedEventAttributes",
+          "lastFailure",
+          "cause",
+          "stackTrace"
+        ],
+        [
+          "events",
+          6,
+          "activityTaskFailedEventAttributes",
+          "failure",
+          "stackTrace"
+        ],
+        [
+          "events",
+          10,
+          "markerRecordedEventAttributes",
+          "failure",
+          "stackTrace"
+        ]
+      ],
+      "replacement_categories": {
+        "recorded-sdk-source": 30,
+        "go-module-cache": 8
+      },
+      "all_other_history_fields_identical": true,
+      "all_application_payload_bytes_unchanged": true
+    },
+    {
+      "test_id": "TestIntegrationSuite/TestNonDeterminismFailureCauseCommandNotFound",
+      "run_id": "01a2b8bf-dd7e-74e2-ba8f-df1e8a98f837",
+      "original_history_sha256": "d34512945218568f06d77c3c056789efa1acb540605cd085a9ff7cc525a9306b",
+      "publication_history_sha256": "af8969737bb306862e6697128f29b2a378460a264d69df0dc5277550f79b74ff",
+      "changed_json_fields": [
+        [
+          "events",
+          11,
+          "workflowExecutionFailedEventAttributes",
+          "failure",
+          "cause",
+          "stackTrace"
+        ]
+      ],
+      "replacement_categories": {
+        "recorded-sdk-source": 9,
+        "go-module-cache": 2
+      },
+      "all_other_history_fields_identical": true,
+      "all_application_payload_bytes_unchanged": true
+    },
+    {
+      "test_id": "TestIntegrationSuite/TestNonDeterminismFailureCauseBadStateMachine",
+      "run_id": "01a2b8bf-dc90-7075-be47-ce8d7b017379",
+      "original_history_sha256": "2f76e1e3d8bfe586ddd1a118353f387bd6a0c071a1462d5873324be92c8d1755",
+      "publication_history_sha256": "3195460993aee6a5b9a803c69fe035e9683f0a1542eb6e59496e0a00e404f354",
+      "changed_json_fields": [
+        [
+          "events",
+          17,
+          "workflowTaskFailedEventAttributes",
+          "failure",
+          "stackTrace"
+        ]
+      ],
+      "replacement_categories": {
+        "recorded-sdk-source": 8,
+        "go-module-cache": 2
+      },
+      "all_other_history_fields_identical": true,
+      "all_application_payload_bytes_unchanged": true
+    }
+  ],
+  "original_raw_and_prior_staged_bytes_preserved": true,
+  "local_diagnostic_reports_omitted": true,
+  "strict_publication_validation": [
+    {
+      "role": "producing",
+      "cases": 504,
+      "outcomes": {
+        "pass": 504,
+        "skip": 0,
+        "fail": 0
+      },
+      "compiled_sdk_version": "v1.53.0",
+      "source_revision": "5c881a4c9b5e729968ff4a6229a47860f4409ad0",
+      "factory_revision": "47faf5865c22e39df35630bf5d9bce32df094ba1",
+      "source_archive_sha256": "2cf777688e2e1a7e4f1b7cd2837b0ea60a1092f96c1d96fa124f6076df383ced",
+      "sdk_revision": "5c881a4c9b5e729968ff4a6229a47860f4409ad0"
+    },
+    {
+      "role": "current",
+      "cases": 504,
+      "outcomes": {
+        "pass": 504,
+        "skip": 0,
+        "fail": 0
+      },
+      "compiled_sdk_version": "1.53.0",
+      "source_revision": "5c881a4c9b5e729968ff4a6229a47860f4409ad0",
+      "factory_revision": "47faf5865c22e39df35630bf5d9bce32df094ba1",
+      "source_archive_sha256": "2cf777688e2e1a7e4f1b7cd2837b0ea60a1092f96c1d96fa124f6076df383ced",
+      "sdk_revision": "dc60520a84a015a6e6e9b6dfe6b29e8a12d7f963"
+    }
+  ],
+  "validated_publication_index_sha256": "0aef9f4e34e86c1d6d434db50e27f73db67655446b9c6b7032424aa29c601e43"
+}
