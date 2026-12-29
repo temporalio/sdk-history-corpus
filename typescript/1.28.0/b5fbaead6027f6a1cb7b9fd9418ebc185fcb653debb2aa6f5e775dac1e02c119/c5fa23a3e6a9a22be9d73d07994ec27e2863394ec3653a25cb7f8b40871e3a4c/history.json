@@ -1,0 +1,117 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:22:44.652325Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1049260",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "throwAsync"
+        },
+        "taskQueue": {
+          "name": "handle-from-workflowclient.signalwithstart-follows-only-own-execution-chain",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {},
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "ca03f9c4-ca17-4b2a-9321-bdb4f34a757b",
+        "identity": "70052@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "ca03f9c4-ca17-4b2a-9321-bdb4f34a757b",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "a830e6ba-37db-44c2-8281-65b9cfe1065e"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:22:44.652364Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "1049261",
+      "workflowExecutionSignaledEventAttributes": {
+        "signalName": "unblock",
+        "input": {},
+        "identity": "70052@Tims-MacBook-Pro.local",
+        "header": {},
+        "requestId": "1446139a-fecd-4dea-a903-3f75fc349fc7"
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:22:44.652367Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049262",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "handle-from-workflowclient.signalwithstart-follows-only-own-execution-chain",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:22:44.654620Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049266",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "3",
+        "identity": "70052@Tims-MacBook-Pro.local",
+        "requestId": "33ad3890-76cd-4eb9-9448-f5826ad55314",
+        "historySizeBytes": "505",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+fe6f2c5a85c8d4485f3ede6af148f2be262b6f0a27650d3259d59ffa23272dd0"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:22:44.714556Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049270",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "3",
+        "startedEventId": "4",
+        "identity": "70052@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+fe6f2c5a85c8d4485f3ede6af148f2be262b6f0a27650d3259d59ffa23272dd0"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            4,
+            1,
+            3
+          ],
+          "langUsedFlags": [
+            2
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T01:22:44.714580Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1049271",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "failure",
+          "source": "TypeScriptSDK",
+          "stackTrace": "ApplicationFailure: failure\n    at ApplicationFailure.nonRetryable (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/common/src/failure.ts:254:11)\n    at throwAsync (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/workflows/throw-async.ts:4:36)",
+          "applicationFailureInfo": {
+            "type": "Error",
+            "nonRetryable": true
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "5"
+      }
+    }
+  ]
+}

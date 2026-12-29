@@ -1,0 +1,323 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:22:55.822504Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048709",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "workflowWithUpdates"
+        },
+        "taskQueue": {
+          "name": "interruption-of-update-by-server-long-poll-timeout-is-invisible-to-client",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {},
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b517-f4ce-77b0-87f1-2ed8ca4593cf",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "01a2b517-f4ce-77b0-87f1-2ed8ca4593cf",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "1f6cc5af-285f-4da5-9808-14db3399b0b0"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:22:55.822519Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048710",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "interruption-of-update-by-server-long-poll-timeout-is-invisible-to-client",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:22:55.850194Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048802",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "requestId": "326ea34b-2355-44f4-9d6a-67ff58c0c981",
+        "historySizeBytes": "402",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+07e3695bbfeb777644c8d215eaf0d9b5a4a6090dd5f4d7b86c5edcdac7b450c8"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:22:56.103182Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048995",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+07e3695bbfeb777644c8d215eaf0d9b5a4a6090dd5f4d7b86c5edcdac7b450c8"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            4,
+            3,
+            1,
+            2
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:22:56.103220Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_ACCEPTED",
+      "taskId": "1048996",
+      "workflowExecutionUpdateAcceptedEventAttributes": {
+        "protocolInstanceId": "79db78d5-3e93-42a7-98ac-151eb781c1e1",
+        "acceptedRequestMessageId": "79db78d5-3e93-42a7-98ac-151eb781c1e1/request",
+        "acceptedRequestSequencingEventId": "2",
+        "acceptedRequest": {
+          "meta": {
+            "updateId": "79db78d5-3e93-42a7-98ac-151eb781c1e1",
+            "identity": "70655@Tims-MacBook-Pro.local"
+          },
+          "input": {
+            "header": {},
+            "name": "update",
+            "args": {
+              "payloads": [
+                {
+                  "metadata": {
+                    "encoding": "anNvbi9wbGFpbg=="
+                  },
+                  "data": "IndhaXQtZm9yLWxvbmdlci10aGFuLXNlcnZlci1sb25nLXBvbGwtdGltZW91dCI="
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T01:22:56.103230Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "1048997",
+      "eventGroupMarkers": [
+        {
+          "inboundUpdate": {
+            "inboundUpdateId": "79db78d5-3e93-42a7-98ac-151eb781c1e1"
+          }
+        }
+      ],
+      "timerStartedEventAttributes": {
+        "timerId": "1",
+        "startToFireTimeout": "7.500s",
+        "workflowTaskCompletedEventId": "4"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T01:23:03.605553Z",
+      "eventType": "EVENT_TYPE_TIMER_FIRED",
+      "taskId": "1049347",
+      "timerFiredEventAttributes": {
+        "timerId": "1",
+        "startedEventId": "6"
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-27T01:23:03.605565Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049348",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "70655@Tims-MacBook-Pro.local-df1fe7ca5ca24f7aa21c8b1a70fc91c7",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "interruption-of-update-by-server-long-poll-timeout-is-invisible-to-client"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-27T01:23:03.606884Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049352",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "8",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "requestId": "5f96b08b-c422-4442-b9b3-9a0c5ef4ef4e",
+        "historySizeBytes": "1360",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+07e3695bbfeb777644c8d215eaf0d9b5a4a6090dd5f4d7b86c5edcdac7b450c8"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-27T01:23:03.614800Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049356",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "8",
+        "startedEventId": "9",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+07e3695bbfeb777644c8d215eaf0d9b5a4a6090dd5f4d7b86c5edcdac7b450c8"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-27T01:23:03.614869Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_COMPLETED",
+      "taskId": "1049357",
+      "workflowExecutionUpdateCompletedEventAttributes": {
+        "meta": {
+          "updateId": "79db78d5-3e93-42a7-98ac-151eb781c1e1",
+          "identity": "70655@Tims-MacBook-Pro.local"
+        },
+        "acceptedEventId": "5",
+        "outcome": {
+          "success": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg=="
+                },
+                "data": "WyJ3YWl0LWZvci1sb25nZXItdGhhbi1zZXJ2ZXItbG9uZy1wb2xsLXRpbWVvdXQiXQ=="
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "eventId": "12",
+      "eventTime": "2026-12-27T01:23:03.619237Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049363",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "70655@Tims-MacBook-Pro.local-df1fe7ca5ca24f7aa21c8b1a70fc91c7",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "interruption-of-update-by-server-long-poll-timeout-is-invisible-to-client"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "13",
+      "eventTime": "2026-12-27T01:23:03.619800Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049364",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "12",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "requestId": "f262abfb-cc57-4976-88ed-857089b4c358",
+        "historySizeBytes": "1897",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+07e3695bbfeb777644c8d215eaf0d9b5a4a6090dd5f4d7b86c5edcdac7b450c8"
+        }
+      }
+    },
+    {
+      "eventId": "14",
+      "eventTime": "2026-12-27T01:23:03.626457Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049365",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "12",
+        "startedEventId": "13",
+        "identity": "70655@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+07e3695bbfeb777644c8d215eaf0d9b5a4a6090dd5f4d7b86c5edcdac7b450c8"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "15",
+      "eventTime": "2026-12-27T01:23:03.626511Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_ACCEPTED",
+      "taskId": "1049366",
+      "workflowExecutionUpdateAcceptedEventAttributes": {
+        "protocolInstanceId": "7dd49bb0-d118-46cb-8a39-420c6b1e0a05",
+        "acceptedRequestMessageId": "7dd49bb0-d118-46cb-8a39-420c6b1e0a05/request",
+        "acceptedRequestSequencingEventId": "12",
+        "acceptedRequest": {
+          "meta": {
+            "updateId": "7dd49bb0-d118-46cb-8a39-420c6b1e0a05",
+            "identity": "70655@Tims-MacBook-Pro.local"
+          },
+          "input": {
+            "header": {},
+            "name": "done-update",
+            "args": {}
+          }
+        }
+      }
+    },
+    {
+      "eventId": "16",
+      "eventTime": "2026-12-27T01:23:03.626541Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_COMPLETED",
+      "taskId": "1049367",
+      "workflowExecutionUpdateCompletedEventAttributes": {
+        "meta": {
+          "updateId": "7dd49bb0-d118-46cb-8a39-420c6b1e0a05",
+          "identity": "70655@Tims-MacBook-Pro.local"
+        },
+        "acceptedEventId": "15",
+        "outcome": {
+          "success": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "YmluYXJ5L251bGw="
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "eventId": "17",
+      "eventTime": "2026-12-27T01:23:03.626560Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1049368",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "WyJ3YWl0LWZvci1sb25nZXItdGhhbi1zZXJ2ZXItbG9uZy1wb2xsLXRpbWVvdXQiLCJkb25lIiwiJCJd"
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "14"
+      }
+    }
+  ]
+}

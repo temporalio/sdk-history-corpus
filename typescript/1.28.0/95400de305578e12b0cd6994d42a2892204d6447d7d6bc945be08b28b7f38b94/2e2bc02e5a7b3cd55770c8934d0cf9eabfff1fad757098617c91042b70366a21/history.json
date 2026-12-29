@@ -1,0 +1,125 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:22:37.545642Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048887",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "interruptableWorkflow"
+        },
+        "taskQueue": {
+          "name": "signalwithstart-works-as-intended-and-returns-correct-runid",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {},
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "9a9ae12a-46ce-4233-956e-d6b5979d0f8a",
+        "identity": "70052@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "9a9ae12a-46ce-4233-956e-d6b5979d0f8a",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "ec33ba1c-c4b7-45a6-9282-e9cbf5aaa2e8"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:22:37.545685Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "1048888",
+      "workflowExecutionSignaledEventAttributes": {
+        "signalName": "interrupt",
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "ImludGVycnVwdGVkIGZyb20gc2lnbmFsV2l0aFN0YXJ0Ig=="
+            }
+          ]
+        },
+        "identity": "70052@Tims-MacBook-Pro.local",
+        "header": {},
+        "requestId": "6029effc-afc5-4825-acf6-f5aa85a42239"
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:22:37.545687Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048889",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "signalwithstart-works-as-intended-and-returns-correct-runid",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:22:37.548522Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048893",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "3",
+        "identity": "70052@Tims-MacBook-Pro.local",
+        "requestId": "f9ffacd2-31cb-436e-97b5-52f3863caa59",
+        "historySizeBytes": "550",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+fe6f2c5a85c8d4485f3ede6af148f2be262b6f0a27650d3259d59ffa23272dd0"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:22:37.604601Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048897",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "3",
+        "startedEventId": "4",
+        "identity": "70052@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+fe6f2c5a85c8d4485f3ede6af148f2be262b6f0a27650d3259d59ffa23272dd0"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            3,
+            4,
+            2,
+            1
+          ],
+          "langUsedFlags": [
+            2
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T01:22:37.604644Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1048898",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "interrupted from signalWithStart",
+          "source": "TypeScriptSDK",
+          "stackTrace": "ApplicationFailure: interrupted from signalWithStart\n    at ApplicationFailure.retryable (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/common/src/failure.ts:240:11)\n    at /sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/workflows/interrupt-signal.ts:8:70",
+          "applicationFailureInfo": {
+            "type": "Error"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "5"
+      }
+    }
+  ]
+}

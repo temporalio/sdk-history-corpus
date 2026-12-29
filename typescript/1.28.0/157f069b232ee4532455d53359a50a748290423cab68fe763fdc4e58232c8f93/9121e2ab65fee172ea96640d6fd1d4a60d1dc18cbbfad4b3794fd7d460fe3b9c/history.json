@@ -1,0 +1,228 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:24:30.710589Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048594",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "temporalBlockingActivityOpCaller"
+        },
+        "taskQueue": {
+          "name": "temporaloperationhandler-activity-conflict-failure-is-non-retryable",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "InRlbXBvcmFsb3BlcmF0aW9uaGFuZGxlci1hY3Rpdml0eS1jb25mbGljdC1mYWlsdXJlLWlzLW5vbi1yZXRyeWFibGUi"
+            },
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "ImNhOTQyMjg2LTUzYmItNDhlYi1hZDVlLTUwZDlmMjNmM2EyYyI="
+            }
+          ]
+        },
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b519-6776-78fc-849e-f28773153b42",
+        "identity": "73683@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "01a2b519-6776-78fc-849e-f28773153b42",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "a7729ecb-001e-433f-8c58-c8a438d4b8f5"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:24:30.710636Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048595",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "temporaloperationhandler-activity-conflict-failure-is-non-retryable",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:24:30.711931Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048600",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "73683@Tims-MacBook-Pro.local",
+        "requestId": "a0fd464c-88b4-45f2-999d-d072e14620be",
+        "historySizeBytes": "567",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+1e8c54555f9d75e477179d52442b8c13b130045779251df5b4cab3153b6e2609"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:24:30.773367Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048604",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "73683@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+1e8c54555f9d75e477179d52442b8c13b130045779251df5b4cab3153b6e2609"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            3,
+            4,
+            2
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:24:30.773692Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED",
+      "taskId": "1048605",
+      "nexusOperationScheduledEventAttributes": {
+        "endpoint": "temporaloperationhandler-activity-conflict-failure-is-non-retryable",
+        "service": "temporalOperationService",
+        "operation": "blockingActivity",
+        "input": {
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg=="
+          },
+          "data": "ImNhOTQyMjg2LTUzYmItNDhlYi1hZDVlLTUwZDlmMjNmM2EyYyI="
+        },
+        "scheduleToCloseTimeout": "10s",
+        "workflowTaskCompletedEventId": "4",
+        "requestId": "3e079692-073a-42fa-a35a-9a73ffc41512",
+        "endpointId": "bcf15681-1eb8-4d32-aa7b-5ab24ef95afd"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T01:24:30.789372Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_FAILED",
+      "taskId": "1048614",
+      "nexusOperationFailedEventAttributes": {
+        "scheduledEventId": "5",
+        "failure": {
+          "message": "nexus operation completed unsuccessfully",
+          "cause": {
+            "message": "Handler error: INTERNAL",
+            "stackTrace": "HandlerError: Handler error: INTERNAL\n    at coerceToHandlerError (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/nexus/conversions.ts:177:12)\n    at NexusHandler.startOperation (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/nexus/index.ts:178:84)\n    at async NexusHandler.execute (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/nexus/index.ts:281:16)\n    at async <anonymous> (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/nexus/index.ts:319:14)\n    at async NativeConnection.withAbortSignal (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/connection.ts:218:12)\n    at async Client.withAbortSignal (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/client/src/base-client.ts:126:12)\n    at async NexusHandler.run (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/nexus/index.ts:318:12)\n    at async Worker.handleNexusRunTask (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/worker.ts:1555:16)\n    at async <anonymous> (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/worker.ts:1463:22)",
+            "cause": {
+              "message": "Activity execution already started",
+              "source": "TypeScriptSDK",
+              "stackTrace": "ActivityExecutionAlreadyStartedError: Activity execution already started\n    at ActivityClient.startHandler (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/client/src/activity-client.ts:380:19)\n    at async startActivity (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/nexus/src/workflow-helpers.ts:471:18)\n    at async <anonymous> (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/nexus/src/workflow-helpers.ts:752:22)\n    at async TemporalNexusClientImpl.withAsyncOperationStartReservation (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/nexus/src/workflow-helpers.ts:656:14)\n    at async TemporalNexusClientImpl.startActivity (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/nexus/src/workflow-helpers.ts:751:12)\n    at async TemporalOperationHandler.start (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/test-nexus-temporal-operation.cloud-unavailable.ts:567:20)\n    at async TemporalOperationHandler.start (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/nexus/src/workflow-helpers.ts:970:20)"
+            },
+            "nexusHandlerFailureInfo": {
+              "type": "INTERNAL",
+              "retryBehavior": "NEXUS_HANDLER_ERROR_RETRY_BEHAVIOR_NON_RETRYABLE"
+            }
+          },
+          "nexusOperationExecutionFailureInfo": {
+            "scheduledEventId": "5",
+            "endpoint": "temporaloperationhandler-activity-conflict-failure-is-non-retryable",
+            "service": "temporalOperationService",
+            "operation": "blockingActivity"
+          }
+        },
+        "requestId": "3e079692-073a-42fa-a35a-9a73ffc41512"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T01:24:30.789399Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048615",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "73683@Tims-MacBook-Pro.local-88ca5b9970f848c88eebdca66b9c6fcb",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "temporaloperationhandler-activity-conflict-failure-is-non-retryable"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-27T01:24:30.790183Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048619",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "7",
+        "identity": "73683@Tims-MacBook-Pro.local",
+        "requestId": "6826f8ec-70b3-4c55-8568-0edc3ba586f1",
+        "historySizeBytes": "5007",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+1e8c54555f9d75e477179d52442b8c13b130045779251df5b4cab3153b6e2609"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-27T01:24:30.796149Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048623",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "7",
+        "startedEventId": "8",
+        "identity": "73683@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+1e8c54555f9d75e477179d52442b8c13b130045779251df5b4cab3153b6e2609"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-27T01:24:30.796196Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1048624",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "nexus operation completed unsuccessfully",
+          "cause": {
+            "message": "Handler error: INTERNAL",
+            "stackTrace": "HandlerError: Handler error: INTERNAL\n    at coerceToHandlerError (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/nexus/conversions.ts:177:12)\n    at NexusHandler.startOperation (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/nexus/index.ts:178:84)\n    at async NexusHandler.execute (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/nexus/index.ts:281:16)\n    at async <anonymous> (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/nexus/index.ts:319:14)\n    at async NativeConnection.withAbortSignal (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/connection.ts:218:12)\n    at async Client.withAbortSignal (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/client/src/base-client.ts:126:12)\n    at async NexusHandler.run (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/nexus/index.ts:318:12)\n    at async Worker.handleNexusRunTask (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/worker.ts:1555:16)\n    at async <anonymous> (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/worker/src/worker.ts:1463:22)",
+            "cause": {
+              "message": "Activity execution already started",
+              "source": "TypeScriptSDK",
+              "stackTrace": "ActivityExecutionAlreadyStartedError: Activity execution already started\n    at ActivityClient.startHandler (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/client/src/activity-client.ts:380:19)\n    at async startActivity (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/nexus/src/workflow-helpers.ts:471:18)\n    at async <anonymous> (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/nexus/src/workflow-helpers.ts:752:22)\n    at async TemporalNexusClientImpl.withAsyncOperationStartReservation (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/nexus/src/workflow-helpers.ts:656:14)\n    at async TemporalNexusClientImpl.startActivity (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/nexus/src/workflow-helpers.ts:751:12)\n    at async TemporalOperationHandler.start (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/test-nexus-temporal-operation.cloud-unavailable.ts:567:20)\n    at async TemporalOperationHandler.start (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/nexus/src/workflow-helpers.ts:970:20)"
+            },
+            "nexusHandlerFailureInfo": {
+              "type": "INTERNAL",
+              "retryBehavior": "NEXUS_HANDLER_ERROR_RETRY_BEHAVIOR_NON_RETRYABLE"
+            }
+          },
+          "nexusOperationExecutionFailureInfo": {
+            "scheduledEventId": "5",
+            "endpoint": "temporaloperationhandler-activity-conflict-failure-is-non-retryable",
+            "service": "temporalOperationService",
+            "operation": "blockingActivity"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

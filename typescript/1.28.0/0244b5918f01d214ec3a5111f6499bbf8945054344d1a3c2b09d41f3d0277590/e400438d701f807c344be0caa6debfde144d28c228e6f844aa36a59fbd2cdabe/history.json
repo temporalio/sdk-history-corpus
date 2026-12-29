@@ -1,0 +1,128 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:23:13.997377Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048724",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "WorkflowWillFail"
+        },
+        "taskQueue": {
+          "name": "workflowinfo-.lastfailure-contains-last-run-s-failure-on-workflow-failure",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {},
+        "workflowTaskTimeout": "10s",
+        "continuedExecutionRunId": "01a2b518-3b59-77e7-b212-43517e8ae919",
+        "initiator": "CONTINUE_AS_NEW_INITIATOR_RETRY",
+        "continuedFailure": {
+          "message": "WorkflowWillFail",
+          "source": "TypeScriptSDK",
+          "stackTrace": "ApplicationFailure: WorkflowWillFail\n    at ApplicationFailure.retryable (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/common/src/failure.ts:240:11)\n    at WorkflowWillFail (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/integration-workflows-common.ts:467:27)",
+          "applicationFailureInfo": {
+            "type": "WorkflowWillFail"
+          }
+        },
+        "originalExecutionRunId": "49246256-aefd-486b-ba90-dccd728e2909",
+        "firstExecutionRunId": "01a2b518-3b59-77e7-b212-43517e8ae919",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s",
+          "maximumAttempts": 2
+        },
+        "attempt": 2,
+        "firstWorkflowTaskBackoff": "1s",
+        "prevAutoResetPoints": {
+          "points": [
+            {
+              "buildId": "@temporalio/worker@1.28.0+576a5d0a3ccb4bf7395c220d6e07ed74af29971e23f55f3eb9eea47d9b601f46",
+              "runId": "01a2b518-3b59-77e7-b212-43517e8ae919",
+              "firstWorkflowTaskCompletedId": "4",
+              "createTime": "2026-12-27T01:23:13.997313Z",
+              "expireTime": "2026-12-28T01:23:13.997377Z",
+              "resettable": true
+            }
+          ]
+        },
+        "header": {},
+        "workflowId": "06a9dc09-a84a-4eab-a6d1-34fd2fe22586"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:23:15.000138Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049861",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "workflowinfo-.lastfailure-contains-last-run-s-failure-on-workflow-failure",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:23:15.001275Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049869",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "72120@Tims-MacBook-Pro.local",
+        "requestId": "3f7087d2-05d1-4d96-9e9c-b566dcbf33c3",
+        "historySizeBytes": "1078",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+576a5d0a3ccb4bf7395c220d6e07ed74af29971e23f55f3eb9eea47d9b601f46"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:23:15.026730Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049880",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "72120@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+576a5d0a3ccb4bf7395c220d6e07ed74af29971e23f55f3eb9eea47d9b601f46"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            4,
+            1,
+            3
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:23:15.026756Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1049881",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "IldvcmtmbG93V2lsbEZhaWwi"
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}
