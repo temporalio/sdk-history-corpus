@@ -1,0 +1,143 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:58:17.623909Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1054013",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "completionCallbacks": [
+          {
+            "links": [
+              {
+                "nexusOperation": {
+                  "namespace": "default",
+                  "operationId": "ebdbdc79-6fa3-4cd2-8fd4-ea1710711fd0",
+                  "runId": "01a2b538-5512-7897-ae67-df12febd45fb"
+                }
+              }
+            ],
+            "nexus": {
+              "header": {
+                "nexus-operation-token": "eyJ0IjoxLCJucyI6ImRlZmF1bHQiLCJ3aWQiOiI1NGUzNTc4Ny0yNjkxLTRiMTAtODcxYS02MDE4OGFmNzg1MzMifQ",
+                "temporal-callback-token": "{\"v\":1,\"d\":\"KiRkZGJlYTY3YS04YTE2LTQ4ZDYtYjE4Yi1iMjlkMTg2M2YyOWEyewokMDFhMmI1MzctODUxZi03YzE1LWI5MzEtZGEzYzk3ZDI0ZjA1EiRlYmRiZGM3OS02ZmEzLTRjZDItOGZkNC1lYTE3MTA3MTFmZDAaJDAxYTJiNTM4LTU1MTItNzg5Ny1hZTY3LWRmMTJmZWJkNDVmYiDjoek-KgIQAQ==\"}"
+              },
+              "url": "temporal://system"
+            }
+          }
+        ],
+        "firstExecutionRunId": "01a2b538-5517-7dda-885b-f70074099bb1",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "eyJ2YWx1ZSI6ImNhbGxiYWNrIHRlc3QgZmFpbHVyZSJ9",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a2b538-5517-7dda-885b-f70074099bb1",
+        "priority": {},
+        "propagatedNexusSerializationContext": {
+          "endpoint": "nexus-endpoint-3211ed04-32fd-427d-af27-1eec0d21ea15",
+          "operation": "fail_async",
+          "service": "CallbackTestService"
+        },
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "3211ed04-32fd-427d-af27-1eec0d21ea15"
+        },
+        "workflowId": "54e35787-2691-4b10-871a-60188af78533",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "FailingHandlerWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:58:17.623961Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1054014",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "3211ed04-32fd-427d-af27-1eec0d21ea15"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:58:17.624971Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1054019",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "979",
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "requestId": "a85c8695-7224-44eb-9cb9-b125f0d9d615",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "e3c81add1facc3980e96bf7ceb6705aa"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:58:17.790716Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1054024",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.38.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "e3c81add1facc3980e96bf7ceb6705aa"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:58:17.790744Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1054025",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "applicationFailureInfo": {
+            "details": {
+              "payloads": [
+                {
+                  "data": "ImRldGFpbCI=",
+                  "metadata": {
+                    "encoding": "anNvbi9wbGFpbg=="
+                  }
+                }
+              ]
+            },
+            "nonRetryable": true
+          },
+          "message": "callback test failure",
+          "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_workflow_instance.py\", line 2921, in _run_top_level_workflow_function\n    await coro\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_workflow_instance.py\", line 1238, in run_workflow\n    result = await self._inbound.execute_workflow(input)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/testing/_workflow.py\", line 1121, in execute_workflow\n    return await super().execute_workflow(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_interceptor.py\", line 439, in execute_workflow\n    return await self.next.execute_workflow(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_workflow_instance.py\", line 3338, in execute_workflow\n    return await input.run_fn(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-parity-1.38.0/pr-stack-source/tests/nexus/test_nexus_handler_callbacks.py\", line 506, in run\n    raise ApplicationError(input.value, \"detail\", non_retryable=True)\n"
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}
