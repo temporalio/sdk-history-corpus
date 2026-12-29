@@ -1,0 +1,221 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T16:02:00.903061Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1054246",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestWorkflow1"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-handlerExceptionKeepsItsErrorType-c1a2c948-54b6-4097-9e07-501aabda6b00",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "ImhhbmRsZXItZXhjZXB0aW9uIg\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "200s",
+        "workflowTaskTimeout": "5s",
+        "originalExecutionRunId": "01a2bd63-2447-70ee-b2e6-d3bd1cd86ae7",
+        "identity": "36660@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd63-2447-70ee-b2e6-d3bd1cd86ae7",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "dc47e0c9-5034-44fc-8f68-943d54abe7a0"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T16:02:00.903110Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1054247",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-handlerExceptionKeepsItsErrorType-c1a2c948-54b6-4097-9e07-501aabda6b00",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T16:02:00.906923Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1054253",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "36660@capture-host-001.invalid",
+        "requestId": "a8c8b6ad-a562-4419-a276-8e256c6e2493",
+        "historySizeBytes": "470"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T16:02:00.923135Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1054257",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "36660@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T16:02:00.923350Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED",
+      "taskId": "1054258",
+      "nexusOperationScheduledEventAttributes": {
+        "endpoint": "WorkflowTestNexusEndpoint-733901a0-a222-4b0e-bc92-ffecf8f76a0b",
+        "service": "PoisonInputService",
+        "operation": "operation",
+        "input": {
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+          },
+          "data": "eyJtb2RlIjoiaGFuZGxlci1leGNlcHRpb24ifQ\u003d\u003d"
+        },
+        "scheduleToCloseTimeout": "5s",
+        "workflowTaskCompletedEventId": "4",
+        "requestId": "c74ba06c-802d-4849-8166-8c79ae89f4bd",
+        "endpointId": "96a8aca4-13cb-4648-b3fa-f0f9793e949e",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "0s"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-28T16:02:00.927314Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_FAILED",
+      "taskId": "1054263",
+      "nexusOperationFailedEventAttributes": {
+        "scheduledEventId": "5",
+        "failure": {
+          "message": "nexus operation completed unsuccessfully",
+          "cause": {
+            "message": "handler error: intentional failure",
+            "stackTrace": "io.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.failureFor(OperationInputDeserializationErrorPropagationTest.java:297)\nio.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.fromPayload(OperationInputDeserializationErrorPropagationTest.java:271)\nio.temporal.internal.common.converter.TemporalTransferTypeDataConverter.fromPayload(TemporalTransferTypeDataConverter.java:82)\nio.temporal.internal.nexus.PayloadSerializer.deserialize(PayloadSerializer.java:82)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:90)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+            "cause": {
+              "message": "intentional failure",
+              "source": "JavaSDK",
+              "stackTrace": "io.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.failureFor(OperationInputDeserializationErrorPropagationTest.java:297)\nio.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.fromPayload(OperationInputDeserializationErrorPropagationTest.java:271)\nio.temporal.internal.common.converter.TemporalTransferTypeDataConverter.fromPayload(TemporalTransferTypeDataConverter.java:82)\nio.temporal.internal.nexus.PayloadSerializer.deserialize(PayloadSerializer.java:82)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:90)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+              "applicationFailureInfo": {
+                "type": "java.lang.RuntimeException"
+              }
+            },
+            "nexusHandlerFailureInfo": {
+              "type": "NOT_FOUND"
+            }
+          },
+          "nexusOperationExecutionFailureInfo": {
+            "scheduledEventId": "5",
+            "endpoint": "WorkflowTestNexusEndpoint-733901a0-a222-4b0e-bc92-ffecf8f76a0b",
+            "service": "PoisonInputService",
+            "operation": "operation"
+          }
+        },
+        "requestId": "c74ba06c-802d-4849-8166-8c79ae89f4bd"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-28T16:02:00.927332Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1054264",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "36660@capture-host-001.invalid:92c57ed9-a6c9-4d79-8284-5ebb31c007da",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-handlerExceptionKeepsItsErrorType-c1a2c948-54b6-4097-9e07-501aabda6b00"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-28T16:02:00.928178Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1054268",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "7",
+        "identity": "36660@capture-host-001.invalid",
+        "requestId": "8c0dc40c-b585-470d-b628-6caf5c617d1d",
+        "historySizeBytes": "4437"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-28T16:02:00.932319Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1054272",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "7",
+        "startedEventId": "8",
+        "identity": "36660@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-28T16:02:00.932352Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1054273",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "nexus operation completed unsuccessfully",
+          "cause": {
+            "message": "handler error: intentional failure",
+            "stackTrace": "io.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.failureFor(OperationInputDeserializationErrorPropagationTest.java:297)\nio.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.fromPayload(OperationInputDeserializationErrorPropagationTest.java:271)\nio.temporal.internal.common.converter.TemporalTransferTypeDataConverter.fromPayload(TemporalTransferTypeDataConverter.java:82)\nio.temporal.internal.nexus.PayloadSerializer.deserialize(PayloadSerializer.java:82)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:90)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+            "cause": {
+              "message": "intentional failure",
+              "source": "JavaSDK",
+              "stackTrace": "io.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.failureFor(OperationInputDeserializationErrorPropagationTest.java:297)\nio.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.fromPayload(OperationInputDeserializationErrorPropagationTest.java:271)\nio.temporal.internal.common.converter.TemporalTransferTypeDataConverter.fromPayload(TemporalTransferTypeDataConverter.java:82)\nio.temporal.internal.nexus.PayloadSerializer.deserialize(PayloadSerializer.java:82)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:90)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+              "applicationFailureInfo": {
+                "type": "java.lang.RuntimeException"
+              }
+            },
+            "nexusHandlerFailureInfo": {
+              "type": "NOT_FOUND"
+            }
+          },
+          "nexusOperationExecutionFailureInfo": {
+            "scheduledEventId": "5",
+            "endpoint": "WorkflowTestNexusEndpoint-733901a0-a222-4b0e-bc92-ffecf8f76a0b",
+            "service": "PoisonInputService",
+            "operation": "operation"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T16:11:55.446258Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1055147",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestWorkflow1"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testBadMutableSideEffect-e032d88a-d310-4f15-86dd-ba39113dd964",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "InN0YXJ0X2FjdGl2aXR5Ig\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "200s",
+        "workflowTaskTimeout": "5s",
+        "originalExecutionRunId": "01a2bd6c-36b6-73ef-b483-63002430f6c6",
+        "identity": "38050@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd6c-36b6-73ef-b483-63002430f6c6",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "c3856fd9-f47a-4f4c-a53a-4d34e84ef96c"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T16:11:55.446351Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1055148",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testBadMutableSideEffect-e032d88a-d310-4f15-86dd-ba39113dd964",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T16:11:55.448578Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1055154",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "38050@capture-host-001.invalid",
+        "requestId": "f4d343d0-d7d7-477a-811a-dfa5ec907ab4",
+        "historySizeBytes": "449"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T16:11:55.605171Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1055158",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "38050@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T16:11:55.605208Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1055159",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "java.lang.RuntimeException: MutableSideEffect: failure executing EXECUTING-\u003eSCHEDULE, transition history is [CREATED-\u003eCHECK_EXECUTION_STATE]",
+          "source": "JavaSDK",
+          "stackTrace": "io.temporal.internal.sync.SyncWorkflowContext.mutableSideEffect(SyncWorkflowContext.java:1211)\nio.temporal.internal.sync.SyncWorkflowContext.mutableSideEffect(SyncWorkflowContext.java:1189)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingWorkflowOutboundCallsInterceptor.mutableSideEffect(TracingWorkerInterceptor.java:296)\nio.temporal.internal.sync.WorkflowInternal.mutableSideEffect(WorkflowInternal.java:612)\nio.temporal.workflow.Workflow.mutableSideEffect(Workflow.java:1353)\nio.temporal.workflow.BadMutableSideEffectTest$TestSideEffectWorkflowImpl.execute(BadMutableSideEffectTest.java:38)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+          "cause": {
+            "message": "MutableSideEffect: failure executing EXECUTING-\u003eSCHEDULE, transition history is [CREATED-\u003eCHECK_EXECUTION_STATE]",
+            "source": "JavaSDK",
+            "stackTrace": "io.temporal.internal.statemachines.StateMachine.executeTransition(StateMachine.java:143)\nio.temporal.internal.statemachines.StateMachine.handleExplicitEvent(StateMachine.java:73)\nio.temporal.internal.statemachines.EntityStateMachineBase.explicitEvent(EntityStateMachineBase.java:75)\nio.temporal.internal.statemachines.MutableSideEffectStateMachine.mutableSideEffect(MutableSideEffectStateMachine.java:294)\nio.temporal.internal.statemachines.WorkflowStateMachines.mutableSideEffect(WorkflowStateMachines.java:1273)\nio.temporal.internal.replay.ReplayWorkflowContextImpl.mutableSideEffect(ReplayWorkflowContextImpl.java:348)\nio.temporal.internal.sync.SyncWorkflowContext.mutableSideEffectImpl(SyncWorkflowContext.java:1225)\nio.temporal.internal.sync.SyncWorkflowContext.mutableSideEffect(SyncWorkflowContext.java:1206)\nio.temporal.internal.sync.SyncWorkflowContext.mutableSideEffect(SyncWorkflowContext.java:1189)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingWorkflowOutboundCallsInterceptor.mutableSideEffect(TracingWorkerInterceptor.java:296)\nio.temporal.internal.sync.WorkflowInternal.mutableSideEffect(WorkflowInternal.java:612)\nio.temporal.workflow.Workflow.mutableSideEffect(Workflow.java:1353)\nio.temporal.workflow.BadMutableSideEffectTest$TestSideEffectWorkflowImpl.execute(BadMutableSideEffectTest.java:38)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+            "cause": {
+              "message": "While in read-only function, action attempted: schedule activity",
+              "source": "JavaSDK",
+              "stackTrace": "io.temporal.internal.sync.WorkflowInternal.assertNotReadOnly(WorkflowInternal.java:994)\nio.temporal.internal.sync.WorkflowInternal.lambda$newActivityStub$86c21e2a$1(WorkflowInternal.java:335)\nio.temporal.internal.sync.ActivityStubImpl.scheduleActivity(ActivityStubImpl.java:68)\nio.temporal.internal.sync.ActivityStubImpl.execute(ActivityStubImpl.java:45)\nio.temporal.internal.sync.ActivityInvocationHandler.lambda$getActivityFunc$0(ActivityInvocationHandler.java:64)\nio.temporal.internal.sync.ActivityInvocationHandlerBase.invoke(ActivityInvocationHandlerBase.java:48)\njdk.proxy3/jdk.proxy3.$Proxy42.execute(Unknown Source)\nio.temporal.workflow.shared.TestWorkflows.illegalCalls(TestWorkflows.java:285)\nio.temporal.workflow.BadMutableSideEffectTest$TestSideEffectWorkflowImpl.lambda$execute$97fcf575$1(BadMutableSideEffectTest.java:45)\nio.temporal.internal.sync.SyncWorkflowContext.lambda$mutableSideEffectImpl$cb92ca2$1(SyncWorkflowContext.java:1239)\nio.temporal.internal.statemachines.MutableSideEffectStateMachine$InvocationStateMachine.createMarker(MutableSideEffectStateMachine.java:175)\nio.temporal.internal.statemachines.DynamicTransitionAction.apply(DynamicTransitionAction.java:19)\nio.temporal.internal.statemachines.StateMachine.executeTransition(StateMachine.java:139)\nio.temporal.internal.statemachines.StateMachine.handleExplicitEvent(StateMachine.java:73)\nio.temporal.internal.statemachines.EntityStateMachineBase.explicitEvent(EntityStateMachineBase.java:75)\nio.temporal.internal.statemachines.MutableSideEffectStateMachine.mutableSideEffect(MutableSideEffectStateMachine.java:294)\nio.temporal.internal.statemachines.WorkflowStateMachines.mutableSideEffect(WorkflowStateMachines.java:1273)\nio.temporal.internal.replay.ReplayWorkflowContextImpl.mutableSideEffect(ReplayWorkflowContextImpl.java:348)\nio.temporal.internal.sync.SyncWorkflowContext.mutableSideEffectImpl(SyncWorkflowContext.java:1225)\nio.temporal.internal.sync.SyncWorkflowContext.mutableSideEffect(SyncWorkflowContext.java:1206)\nio.temporal.internal.sync.SyncWorkflowContext.mutableSideEffect(SyncWorkflowContext.java:1189)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingWorkflowOutboundCallsInterceptor.mutableSideEffect(TracingWorkerInterceptor.java:296)\nio.temporal.internal.sync.WorkflowInternal.mutableSideEffect(WorkflowInternal.java:612)\nio.temporal.workflow.Workflow.mutableSideEffect(Workflow.java:1353)\nio.temporal.workflow.BadMutableSideEffectTest$TestSideEffectWorkflowImpl.execute(BadMutableSideEffectTest.java:38)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+              "applicationFailureInfo": {
+                "type": "io.temporal.internal.sync.ReadOnlyException"
+              }
+            },
+            "applicationFailureInfo": {
+              "type": "java.lang.RuntimeException"
+            }
+          },
+          "applicationFailureInfo": {
+            "type": "java.lang.Error"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

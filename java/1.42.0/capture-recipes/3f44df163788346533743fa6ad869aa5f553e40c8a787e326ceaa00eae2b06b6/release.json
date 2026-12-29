@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.activityTests.LocalActivityRetryOverLocalBackoffThresholdTest": [
+      "localActivityRetryOverTheThreshold",
+      "repeatedTimeoutsDoNotBuildAnUnboundedFailureChain"
+    ],
+    "io.temporal.workflow.cancellationTests.WorkflowAwaitWithDurationCancellationTest": [
+      "awaitWithDurationCancellation"
+    ],
+    "io.temporal.workflow.childWorkflowTests.ChildWorkflowStartFailureTest": [
+      "childWorkflowAlreadyExists"
+    ],
+    "io.temporal.workflow.activityTests.LocalActivityWorkflowTimeUpdateTest": [
+      "testLocalActivityWorkflowTimeUpdate"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.activityTests.LocalActivityRetryOverLocalBackoffThresholdTest",
+      "configuration": "Exact per-method default worker registrations. maxAttemptDecreasedOnRetryWakeUp is NOT selected: original static maxAttempts changes workflow retry options.",
+      "original_source_bytes_preserved": true
+    },
+    {
+      "owner": "io.temporal.workflow.cancellationTests.WorkflowAwaitWithDurationCancellationTest",
+      "configuration": "Original default registration; Signal only notifies test, never read by workflow command decisions.",
+      "original_source_bytes_preserved": true
+    },
+    {
+      "owner": "io.temporal.workflow.childWorkflowTests.ChildWorkflowStartFailureTest",
+      "configuration": "Both original workflow registrations. Original @Before creates pre-existing duplicate-id workflow unchanged. Signal only notifies test, not workflow logic.",
+      "original_source_bytes_preserved": true
+    },
+    {
+      "owner": "io.temporal.workflow.activityTests.LocalActivityWorkflowTimeUpdateTest",
+      "configuration": "Original explicit external-service wall-clock branch retained. InitialTimeMillis affects embedded server only; replay uses original event timestamps/default worker.",
+      "original_source_bytes_preserved": true
+    },
+    {
+      "owner": "io.temporal.workflow.activityTests.ActivityRetryOnTimeoutTest",
+      "configuration": "Original default worker and unchanged15second test bound; unordered TestName requires existing exact host finalization, not rule reordering.",
+      "original_source_bytes_preserved": true
+    }
+  ],
+  "original_capture_source_revision": "1f80f21a484484b38280a3a648e75c3509e73d2f"
+}

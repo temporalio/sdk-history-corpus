@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.activityTests.ActivityThrowingApplicationFailureTest": [
+      "activityThrowsError",
+      "activityThrowsNonRetryableError"
+    ],
+    "io.temporal.workflow.activityTests.LocalActivityThrowingApplicationFailureTest": [
+      "retryable",
+      "nonRetryable"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.activityTests.ActivityThrowingApplicationFailureTest",
+      "implementation": "ActivityThrowsErrorWorkflow",
+      "reason": "Original workflow registration/default replay options. ApplicationFailureActivity counters affect original activities, not workflow branches.",
+      "methods": [
+        "activityThrowsError",
+        "activityThrowsNonRetryableError"
+      ],
+      "original_source_bytes_preserved": true
+    },
+    {
+      "owner": "io.temporal.workflow.activityTests.LocalActivityThrowingApplicationFailureTest",
+      "implementation": "LocalActivityThrowsErrorWorkflow",
+      "reason": "Original workflow registration/default replay options. Original @Before WorkflowOptions apply to workflow start, retained in history; not worker configuration.",
+      "methods": [
+        "retryable",
+        "nonRetryable"
+      ],
+      "original_source_bytes_preserved": true
+    }
+  ],
+  "original_capture_source_revision": "d0f3dd0fb0fabf1107e5d27664db2c104b18991f"
+}

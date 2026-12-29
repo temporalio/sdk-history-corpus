@@ -1,0 +1,131 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T14:33:50.997456Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1050653",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestNoArgsWorkflowProc"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-startWorkflowAndUpdate-2ebc075a-3757-478e-bb53-b22d6e82859a",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "200s",
+        "workflowTaskTimeout": "5s",
+        "originalExecutionRunId": "01a2b7ec-1095-76f1-8d58-8e026a76dd8f",
+        "identity": "53009@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2b7ec-1095-76f1-8d58-8e026a76dd8f",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "e314245c-ad3f-4637-9dfe-c7ee4c049eb5"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T14:33:50.997482Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1050654",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-startWorkflowAndUpdate-2ebc075a-3757-478e-bb53-b22d6e82859a",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T14:33:50.998282Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1050659",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "53009@capture-host-001.invalid",
+        "requestId": "64812105-ecd1-4295-9eb0-0d39de5373c4",
+        "historySizeBytes": "408"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T14:33:51.001008Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1050663",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "53009@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T14:33:51.001033Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_ACCEPTED",
+      "taskId": "1050664",
+      "workflowExecutionUpdateAcceptedEventAttributes": {
+        "protocolInstanceId": "da6a2bca-0b11-4088-971c-de80759a517e",
+        "acceptedRequestMessageId": "da6a2bca-0b11-4088-971c-de80759a517e/request",
+        "acceptedRequestSequencingEventId": "2",
+        "acceptedRequest": {
+          "meta": {
+            "updateId": "da6a2bca-0b11-4088-971c-de80759a517e",
+            "identity": "53009@capture-host-001.invalid"
+          },
+          "input": {
+            "header": {},
+            "name": "update"
+          }
+        }
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T14:33:51.001046Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_COMPLETED",
+      "taskId": "1050665",
+      "workflowExecutionUpdateCompletedEventAttributes": {
+        "meta": {
+          "updateId": "da6a2bca-0b11-4088-971c-de80759a517e",
+          "identity": "53009@capture-host-001.invalid"
+        },
+        "outcome": {
+          "success": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "InVwZGF0ZSI\u003d"
+              }
+            ]
+          }
+        },
+        "acceptedEventId": "5"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T14:33:51.001054Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1050666",
+      "workflowExecutionCompletedEventAttributes": {
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T14:46:23.463321Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1049579",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "ParentWorkflowSpawningChildWithASpecificId"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-childWorkflowAlreadyExists-8f872794-55d1-4080-92e6-cd584875e2de",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2bd1d-e7e7-74e5-9362-b36618cff5b2",
+        "identity": "15453@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd1d-e7e7-74e5-9362-b36618cff5b2",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "8a31e723-9ac1-4523-8fb0-067fe5b9622f"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T14:46:23.463366Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049580",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-childWorkflowAlreadyExists-8f872794-55d1-4080-92e6-cd584875e2de",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T14:46:23.464530Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049585",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "15453@capture-host-001.invalid",
+        "requestId": "171ad6fb-cf89-4a4f-8dc9-7f5c720044a3",
+        "historySizeBytes": "433"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T14:46:23.473436Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049594",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "15453@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T14:46:23.473625Z",
+      "eventType": "EVENT_TYPE_START_CHILD_WORKFLOW_EXECUTION_INITIATED",
+      "taskId": "1049595",
+      "startChildWorkflowExecutionInitiatedEventAttributes": {
+        "namespace": "UnitTest",
+        "workflowId": "duplicate-id",
+        "workflowType": {
+          "name": "NoArgsWorkflow"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-childWorkflowAlreadyExists-8f872794-55d1-4080-92e6-cd584875e2de",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "parentClosePolicy": "PARENT_CLOSE_POLICY_TERMINATE",
+        "workflowTaskCompletedEventId": "4",
+        "workflowIdReusePolicy": "WORKFLOW_ID_REUSE_POLICY_ALLOW_DUPLICATE",
+        "header": {},
+        "namespaceId": "01a2bd12-a3f6-72d2-b9d1-3dbcd1c21f99"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-28T14:46:23.475223Z",
+      "eventType": "EVENT_TYPE_START_CHILD_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1049602",
+      "startChildWorkflowExecutionFailedEventAttributes": {
+        "namespace": "UnitTest",
+        "workflowId": "duplicate-id",
+        "workflowType": {
+          "name": "NoArgsWorkflow"
+        },
+        "cause": "START_CHILD_WORKFLOW_EXECUTION_FAILED_CAUSE_WORKFLOW_ALREADY_EXISTS",
+        "initiatedEventId": "5",
+        "namespaceId": "01a2bd12-a3f6-72d2-b9d1-3dbcd1c21f99"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-28T14:46:23.475236Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049603",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "15453@capture-host-001.invalid:b86985b9-55f8-4612-9a2d-e78857f02157",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-childWorkflowAlreadyExists-8f872794-55d1-4080-92e6-cd584875e2de"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-28T14:46:23.475838Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049607",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "7",
+        "identity": "15453@capture-host-001.invalid",
+        "requestId": "39dfdbe8-6de1-43bd-9714-8ceb85f80d3a",
+        "historySizeBytes": "1128"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-28T14:46:23.487254Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049611",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "7",
+        "startedEventId": "8",
+        "identity": "15453@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-28T14:46:23.487284Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1049612",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "Im9rIg\u003d\u003d"
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

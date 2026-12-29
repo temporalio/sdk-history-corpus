@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.nexus.ProtoOperationTest": [
+      "testDescribeWorkflowOperation"
+    ],
+    "io.temporal.workflow.nexus.QueryOperationTest": [
+      "queryOperationReturnsResult",
+      "queryOperationCapturesResponseLink",
+      "queryOnUnknownWorkflowFailsOperation",
+      "queryOnUnknownRunFailsOperation",
+      "failedQueryFailsOperation",
+      "rejectedQueryFailsOperation"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.nexus.ProtoOperationTest",
+      "implementations": "TestNexus.class",
+      "service": "TestNexusService",
+      "client": "io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build()",
+      "audit": "Original TestNexus registration, default options and TestNexusService endpoint configuration; handler not executed in replay.",
+      "methods": [
+        "testDescribeWorkflowOperation"
+      ],
+      "original_source_bytes_preserved": true
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.QueryOperationTest",
+      "implementations": "QueryCallerWorkflowImpl.class, CounterWorkflowImpl.class",
+      "service": "TestNexusQueryService",
+      "client": "io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\")\n            .setQueryRejectCondition(io.temporal.api.enums.v1.QueryRejectCondition.QUERY_REJECT_CONDITION_NOT_OPEN).build()",
+      "audit": "Both original caller/counter registrations and NOT_OPEN client reject condition; original explicit real-server assumption and no-timeskip scenario retained.",
+      "methods": [
+        "queryOperationReturnsResult",
+        "queryOperationCapturesResponseLink",
+        "queryOnUnknownWorkflowFailsOperation",
+        "queryOnUnknownRunFailsOperation",
+        "failedQueryFailsOperation",
+        "rejectedQueryFailsOperation"
+      ],
+      "original_source_bytes_preserved": true
+    }
+  ],
+  "original_capture_source_revision": "f78c3f41a25515f2074536c9cc681039cf7adb00"
+}

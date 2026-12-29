@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.BadSideEffectTest": [
+      "testBadSideEffect"
+    ],
+    "io.temporal.workflow.BadMutableSideEffectTest": [
+      "testBadMutableSideEffect"
+    ],
+    "io.temporal.workflow.MutableSideEffectTest": [
+      "testMutableSideEffect"
+    ],
+    "io.temporal.workflow.DefaultChildWorkflowOptionsSetOnWorkflowTest": [
+      "testPredefinedOptionsApplied",
+      "testExplicitOptionsTakePrecedence"
+    ],
+    "io.temporal.workflow.DynamicWorkflowTest": [
+      "testDynamicWorkflow",
+      "testDynamicWorkflowFactory",
+      "testDynamicWorkflowFailure",
+      "testDynamicWorkflowFailureTypes",
+      "testDynamicWorkflowFactoryFailureTypes"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "case_selection": "explicit_dual_pass_subset",
+  "excluded_case_results": "excluded-case-results.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.BadSideEffectTest",
+      "methods": [
+        "testBadSideEffect"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withOptions(\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkflowImplementationOptions.newBuilder().setFailWorkflowExceptionTypes(Error.class).build(),\n          TestSideEffectWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original Error failure policy and implementation, original illegal-call loop/stub reuse retained without creating new scenarios.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "02556c9c740858813af52d2afedd908b787c9ad5631cf3e9169c1a82f5c0adfc"
+    },
+    {
+      "owner": "io.temporal.workflow.BadMutableSideEffectTest",
+      "methods": [
+        "testBadMutableSideEffect"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withOptions(\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkflowImplementationOptions.newBuilder().setFailWorkflowExceptionTypes(Error.class).build(),\n          TestSideEffectWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original Error failure policy and implementation, original illegal-call loop/stub reuse retained without creating new scenarios.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "11cf06ec34af66ed5966afabe29d84f98d130e2c5719f5e3bd0cfa3fb79ffd79"
+    },
+    {
+      "owner": "io.temporal.workflow.MutableSideEffectTest",
+      "methods": [
+        "testMutableSideEffect"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.defaults(TestMutableSideEffectWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original mutableSideEffectValue queue is accessed only inside original mutableSideEffect supplier, bypassed by recorded marker replay. No queue/workflow result synthesized.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "da926526c7508d45e09bfc74ead122757cd20e4474c9bb3418415785f6d6a98d"
+    },
+    {
+      "owner": "io.temporal.workflow.DefaultChildWorkflowOptionsSetOnWorkflowTest",
+      "methods": [
+        "testPredefinedOptionsApplied",
+        "testExplicitOptionsTakePrecedence"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withOptions(\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkflowImplementationOptions.newBuilder()\n              .setDefaultChildWorkflowOptions(defaultChildWorkflowOptions)\n              .setChildWorkflowOptions(childWorkflowOptionsMap).build(),\n          ParentWorkflowImpl.class, PerTypeChildImpl.class, DefaultChildImpl.class);\n    }\n  }",
+      "configuration": "Original immutable default/per-type child option maps and all three implementation registrations, not default-option substitution.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "6d86f60e9daed30a7d7672e7130787ba7641b813175908ea7f873a13745deaa4"
+    },
+    {
+      "owner": "io.temporal.workflow.DynamicWorkflowTest",
+      "methods": [
+        "testDynamicWorkflow",
+        "testDynamicWorkflowFactory",
+        "testDynamicWorkflowFailure",
+        "testDynamicWorkflowFailureTypes",
+        "testDynamicWorkflowFactoryFailureTypes"
+      ],
+      "factory_by_method": {
+        "testDynamicWorkflowFailureTypes": "FailureHistoryReplayFactory",
+        "testDynamicWorkflowFactoryFailureTypes": "FailureHistoryReplayFactory"
+      },
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.defaults(DynamicWorkflowImpl.class);\n    }\n  }\n  public static class FailureHistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withOptions(\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkflowImplementationOptions.newBuilder().setFailWorkflowExceptionTypes(NullPointerException.class).build(),\n          FailingDynamicWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Two explicit method-selected factory classes preserve default dynamic registration versus original NullPointerException failure policy. Original factory suppliers only call implementation zero-argument constructor with no injected state; compatible replay registration invokes the same constructor.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "128767868fc1311c52602d2be716bfab69ed91b614d3a30eb9589222e2e99158"
+    }
+  ],
+  "original_capture_source_revision": "e203d9ca633326b34574bfe40d06b9e32db953d0"
+}

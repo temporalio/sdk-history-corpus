@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.activity.DefaultActivityOptionsOnWorkflowNotSetTest": [
+      "testDefaultActivityOptionsNotSetTest"
+    ],
+    "io.temporal.activity.DefaultActivityOptionsSetOnWorkflowTest": [
+      "testSetWorkflowImplementationOptions",
+      "testSetLocalActivityWorkflowImplementationOptions"
+    ],
+    "io.temporal.payload.context.ContextAwareDataConverterTest": [
+      "workflowActivitySerializationContext",
+      "localActivitySerializationContext"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.activity.DefaultActivityOptionsOnWorkflowNotSetTest",
+      "methods": [
+        "testDefaultActivityOptionsNotSetTest"
+      ],
+      "implementation": "TestSetNullActivityOptionsWorkflowImpl.class",
+      "options": "io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance()",
+      "client": "io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build()",
+      "original_source_bytes_preserved": true,
+      "configuration": "Original immutable activity/default option maps and worker converter reconstructed explicitly. ContextAware workflow client uses TAG_CLIENT only to drive original starts; replay worker keeps original TAG_WORKER converter. Standalone-activity method and original ignored local-options method not selected."
+    },
+    {
+      "owner": "io.temporal.activity.DefaultActivityOptionsSetOnWorkflowTest",
+      "methods": [
+        "testSetWorkflowImplementationOptions",
+        "testSetLocalActivityWorkflowImplementationOptions"
+      ],
+      "implementation": "TestSetDefaultActivityOptionsWorkflowImpl.class",
+      "options": "WorkflowImplementationOptions.newBuilder()\n              .setDefaultActivityOptions(workerOps).setActivityOptions(activity2options)\n              .setDefaultLocalActivityOptions(localActivityWorkerOps)\n              .setLocalActivityOptions(localActivity2options).build()",
+      "client": "io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build()",
+      "original_source_bytes_preserved": true,
+      "configuration": "Original immutable activity/default option maps and worker converter reconstructed explicitly. ContextAware workflow client uses TAG_CLIENT only to drive original starts; replay worker keeps original TAG_WORKER converter. Standalone-activity method and original ignored local-options method not selected."
+    },
+    {
+      "owner": "io.temporal.payload.context.ContextAwareDataConverterTest",
+      "methods": [
+        "workflowActivitySerializationContext",
+        "localActivitySerializationContext"
+      ],
+      "implementation": "HelloWorkflowImpl.class",
+      "options": "io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance()",
+      "client": "WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\")\n              .setDataConverter(new TracingDataConverter(GlobalDataConverter.get(), TAG_WORKER)).build()",
+      "original_source_bytes_preserved": true,
+      "configuration": "Original immutable activity/default option maps and worker converter reconstructed explicitly. ContextAware workflow client uses TAG_CLIENT only to drive original starts; replay worker keeps original TAG_WORKER converter. Standalone-activity method and original ignored local-options method not selected."
+    }
+  ],
+  "original_capture_source_revision": "d34142a002113bfd0bd505874f2f1539a91125b8"
+}

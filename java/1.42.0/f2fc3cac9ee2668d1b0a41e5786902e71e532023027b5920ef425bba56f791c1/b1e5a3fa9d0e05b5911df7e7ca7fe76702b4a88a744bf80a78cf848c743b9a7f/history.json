@@ -1,0 +1,186 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T16:44:40.838509Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1059405",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestWorkflow1"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testSignalExternalWorkflowFailure-20f5d73e-c407-44aa-b867-c6c2677a9a0d",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "IldvcmtmbG93VGVzdC10ZXN0U2lnbmFsRXh0ZXJuYWxXb3JrZmxvd0ZhaWx1cmUtMjBmNWQ3M2UtYzQwNy00NGFhLWI4NjctYzZjMjY3N2E5YTBkIg\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "20s",
+        "workflowTaskTimeout": "2s",
+        "originalExecutionRunId": "01a2bd8a-3406-77c0-8f09-62421df5767a",
+        "identity": "41776@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd8a-3406-77c0-8f09-62421df5767a",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "c5c4eb70-d2c5-4f6d-b20b-dc9cfb853b44"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T16:44:40.838550Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1059406",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testSignalExternalWorkflowFailure-20f5d73e-c407-44aa-b867-c6c2677a9a0d",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "2s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T16:44:40.840269Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1059412",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "41776@capture-host-001.invalid",
+        "requestId": "96bf1baa-507e-41a5-bc93-a1a3f96b8a0d",
+        "historySizeBytes": "535"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T16:44:40.993480Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1059416",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "41776@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T16:44:40.993515Z",
+      "eventType": "EVENT_TYPE_SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_INITIATED",
+      "taskId": "1059417",
+      "signalExternalWorkflowExecutionInitiatedEventAttributes": {
+        "workflowTaskCompletedEventId": "4",
+        "workflowExecution": {
+          "workflowId": "invalid id"
+        },
+        "signalName": "testSignal",
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "IldvcmxkIg\u003d\u003d"
+            }
+          ]
+        },
+        "header": {},
+        "namespaceId": "01a2bd12-a3f6-72d2-b9d1-3dbcd1c21f99"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-28T16:44:40.995425Z",
+      "eventType": "EVENT_TYPE_SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1059421",
+      "signalExternalWorkflowExecutionFailedEventAttributes": {
+        "cause": "SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_FAILED_CAUSE_EXTERNAL_WORKFLOW_EXECUTION_NOT_FOUND",
+        "namespace": "UnitTest",
+        "workflowExecution": {
+          "workflowId": "invalid id"
+        },
+        "initiatedEventId": "5",
+        "namespaceId": "01a2bd12-a3f6-72d2-b9d1-3dbcd1c21f99"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-28T16:44:40.995450Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1059422",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "41776@capture-host-001.invalid:93a529af-0f5a-49ee-aa02-0f7a8eedacc8",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-testSignalExternalWorkflowFailure-20f5d73e-c407-44aa-b867-c6c2677a9a0d"
+        },
+        "startToCloseTimeout": "2s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-28T16:44:40.996079Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1059426",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "7",
+        "identity": "41776@capture-host-001.invalid",
+        "requestId": "900c6225-aea6-4255-b86c-b23e8575556d",
+        "historySizeBytes": "1144"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-28T16:44:41.004819Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1059430",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "7",
+        "startedEventId": "8",
+        "identity": "41776@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-28T16:44:41.004840Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1059431",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "SignalExternalWorkflowExecution failed with NOT_FOUND. WorkflowId\u003dinvalid id, runId\u003d",
+          "applicationFailureInfo": {
+            "type": "SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_FAILED_CAUSE_EXTERNAL_WORKFLOW_EXECUTION_NOT_FOUND"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

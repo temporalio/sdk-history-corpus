@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.EagerWorkflowTaskDispatchTest": [
+      "testNoEagerWorkflowTaskIfWorkerHasNoWorkflowsRegistered",
+      "testNoEagerWorkflowTaskIfWorkerIsNotStarted",
+      "testNoEagerWFTIfDisabledOnWorkflowOptions",
+      "testDeploymentOptionsArePropagatedForVersionedWorker",
+      "testDeploymentOptionsArePropagatedForUnversionedWorker",
+      "testNoDeploymentOptionsWhenWorkerHasNone"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "case_selection": "all_raw_cases_dual_pass",
+  "excluded_case_results": null,
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.EagerWorkflowTaskDispatchTest",
+      "methods": [
+        "testNoEagerWorkflowTaskIfWorkerHasNoWorkflowsRegistered",
+        "testNoEagerWorkflowTaskIfWorkerIsNotStarted",
+        "testNoEagerWFTIfDisabledOnWorkflowOptions",
+        "testDeploymentOptionsArePropagatedForVersionedWorker",
+        "testDeploymentOptionsArePropagatedForUnversionedWorker",
+        "testNoDeploymentOptionsWhenWorkerHasNone"
+      ],
+      "factory_by_method": {
+        "testNoEagerWorkflowTaskIfWorkerHasNoWorkflowsRegistered": "Worker2HistoryReplayFactory",
+        "testNoEagerWorkflowTaskIfWorkerIsNotStarted": "Worker2HistoryReplayFactory",
+        "testDeploymentOptionsArePropagatedForVersionedWorker": "VersionedHistoryReplayFactory",
+        "testDeploymentOptionsArePropagatedForUnversionedWorker": "UnversionedHistoryReplayFactory"
+      },
+      "factory": "\n  private static io.temporal.testing.internal.history.ReplayFactory.Session replayLiteralWorker(\n      String identity, io.temporal.worker.WorkerDeploymentOptions deployment) {\n    return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n        io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\")\n            .setIdentity(identity).build(),\n        WorkerFactoryOptions.getDefaultInstance(),\n        WorkerOptions.newBuilder().setWorkerTuner(new CompositeTuner(\n            new CountingSlotSupplier<WorkflowSlotInfo>(100),\n            new CountingSlotSupplier<ActivitySlotInfo>(100),\n            new CountingSlotSupplier<LocalActivitySlotInfo>(100),\n            new CountingSlotSupplier<NexusSlotInfo>(100))).setDeploymentOptions(deployment).build(),\n        WorkflowImplementationOptions.getDefaultInstance(), EagerWorkflowTaskWorkflowImpl.class);\n  }\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() { return replayLiteralWorker(\"worker1\", null); }\n  }\n  public static class Worker2HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() { return replayLiteralWorker(\"worker2\", null); }\n  }\n  public static class VersionedHistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return replayLiteralWorker(\"worker1\", io.temporal.worker.WorkerDeploymentOptions.newBuilder()\n          .setUseVersioning(true).setVersion(new WorkerDeploymentVersion(\"my-deployment\", \"build-id-123\"))\n          .setDefaultVersioningBehavior(VersioningBehavior.PINNED).build());\n    }\n  }\n  public static class UnversionedHistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return replayLiteralWorker(\"worker1\", io.temporal.worker.WorkerDeploymentOptions.newBuilder()\n          .setUseVersioning(false).setVersion(new WorkerDeploymentVersion(\"my-deployment\", \"build-id-456\")).build());\n    }\n  }",
+      "configuration": "Original assertions prove receiving worker2 when worker1 is unregistered/not started; remaining selected cases have only worker1. Original four100slot suppliers and explicit constant deployment options recreated. StartCallInterceptor only observes/forwards start requests, never changes inputs/results. Ambiguous two-worker/suspended routes excluded separately, never inferred from histories.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "4563d3a648b857e29307af24a70495c905c846bd70987e981c6302d4a8bdc9c1"
+    }
+  ],
+  "original_capture_source_revision": "80e3954e440a1ec04e99f4080fffae00ec77b5c3"
+}

@@ -1,0 +1,184 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T02:49:05.818934Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048763",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestSignaledWorkflow"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testExceptionInSignal-e75800b0-845d-47c2-80b5-21437570b4cf",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "200s",
+        "workflowTaskTimeout": "5s",
+        "originalExecutionRunId": "01a2b566-d81a-7e3c-9927-81cde6640a18",
+        "identity": "13129@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2b566-d81a-7e3c-9927-81cde6640a18",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "4463ceec-c839-44fa-b35c-bdb1d0cd0842"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T02:49:05.818973Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048764",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testExceptionInSignal-e75800b0-845d-47c2-80b5-21437570b4cf",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T02:49:05.820160Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048770",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "13129@capture-host-001.invalid",
+        "requestId": "d2ba43db-44bb-437f-ba3d-01ca71ed870c",
+        "historySizeBytes": "404"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T02:49:05.943854Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048775",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "13129@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T02:49:05.858393Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "1048776",
+      "workflowExecutionSignaledEventAttributes": {
+        "signalName": "testSignal",
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "InRlc3Qi"
+            }
+          ]
+        },
+        "identity": "13129@capture-host-001.invalid",
+        "header": {},
+        "requestId": "27b8cd29-8206-420d-8e5e-4ed17a2c3f32"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T02:49:05.943884Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048777",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "13129@capture-host-001.invalid:cae870f4-7ee2-44a9-81b6-964ae5429dc1",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-testExceptionInSignal-e75800b0-845d-47c2-80b5-21437570b4cf"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T02:49:05.944938Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048782",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "6",
+        "identity": "13129@capture-host-001.invalid",
+        "requestId": "178854ed-3f7e-4685-8772-1eb900870515",
+        "historySizeBytes": "921"
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-27T02:49:05.962524Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_FAILED",
+      "taskId": "1048786",
+      "workflowTaskFailedEventAttributes": {
+        "scheduledEventId": "6",
+        "startedEventId": "7",
+        "cause": "WORKFLOW_TASK_FAILED_CAUSE_WORKFLOW_WORKER_UNHANDLED_FAILURE",
+        "failure": {
+          "message": "Failure handling event 7 of type \u0027EVENT_TYPE_WORKFLOW_TASK_STARTED\u0027 during execution. {WorkflowTaskStartedEventId\u003d7, CurrentStartedEventId\u003d7}",
+          "source": "JavaSDK",
+          "stackTrace": "io.temporal.internal.statemachines.WorkflowStateMachines.createEventProcessingException(WorkflowStateMachines.java:483)\nio.temporal.internal.statemachines.WorkflowStateMachines.handleEventsBatch(WorkflowStateMachines.java:371)\nio.temporal.internal.statemachines.WorkflowStateMachines.handleEvent(WorkflowStateMachines.java:330)\nio.temporal.internal.replay.ReplayWorkflowRunTaskHandler.applyServerHistory(ReplayWorkflowRunTaskHandler.java:272)\nio.temporal.internal.replay.ReplayWorkflowRunTaskHandler.handleWorkflowTaskImpl(ReplayWorkflowRunTaskHandler.java:254)\nio.temporal.internal.replay.ReplayWorkflowRunTaskHandler.handleWorkflowTask(ReplayWorkflowRunTaskHandler.java:160)\nio.temporal.internal.replay.ReplayWorkflowTaskHandler.handleWorkflowTaskWithQuery(ReplayWorkflowTaskHandler.java:130)\nio.temporal.internal.replay.ReplayWorkflowTaskHandler.handleWorkflowTask(ReplayWorkflowTaskHandler.java:86)\nio.temporal.internal.worker.WorkflowWorker$TaskHandlerImpl.handleTask(WorkflowWorker.java:1002)\nio.temporal.internal.worker.WorkflowWorker$TaskHandlerImpl.handle(WorkflowWorker.java:673)\nio.temporal.internal.worker.WorkflowWorker$TaskHandlerImpl.handle(WorkflowWorker.java:606)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+          "cause": {
+            "message": "WorkflowTask: failure executing SCHEDULED-\u003eWORKFLOW_TASK_STARTED, transition history is [CREATED-\u003eWORKFLOW_TASK_SCHEDULED]",
+            "source": "JavaSDK",
+            "stackTrace": "io.temporal.internal.statemachines.StateMachine.executeTransition(StateMachine.java:143)\nio.temporal.internal.statemachines.StateMachine.handleHistoryEvent(StateMachine.java:83)\nio.temporal.internal.statemachines.EntityStateMachineBase.handleEvent(EntityStateMachineBase.java:64)\nio.temporal.internal.statemachines.EntityStateMachineInitialCommand.handleEvent(EntityStateMachineInitialCommand.java:50)\nio.temporal.internal.statemachines.WorkflowStateMachines.handleSingleEvent(WorkflowStateMachines.java:534)\nio.temporal.internal.statemachines.WorkflowStateMachines.handleEventsBatch(WorkflowStateMachines.java:369)\nio.temporal.internal.statemachines.WorkflowStateMachines.handleEvent(WorkflowStateMachines.java:330)\nio.temporal.internal.replay.ReplayWorkflowRunTaskHandler.applyServerHistory(ReplayWorkflowRunTaskHandler.java:272)\nio.temporal.internal.replay.ReplayWorkflowRunTaskHandler.handleWorkflowTaskImpl(ReplayWorkflowRunTaskHandler.java:254)\nio.temporal.internal.replay.ReplayWorkflowRunTaskHandler.handleWorkflowTask(ReplayWorkflowRunTaskHandler.java:160)\nio.temporal.internal.replay.ReplayWorkflowTaskHandler.handleWorkflowTaskWithQuery(ReplayWorkflowTaskHandler.java:130)\nio.temporal.internal.replay.ReplayWorkflowTaskHandler.handleWorkflowTask(ReplayWorkflowTaskHandler.java:86)\nio.temporal.internal.worker.WorkflowWorker$TaskHandlerImpl.handleTask(WorkflowWorker.java:1002)\nio.temporal.internal.worker.WorkflowWorker$TaskHandlerImpl.handle(WorkflowWorker.java:673)\nio.temporal.internal.worker.WorkflowWorker$TaskHandlerImpl.handle(WorkflowWorker.java:606)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+            "cause": {
+              "message": "exception in signal method",
+              "source": "JavaSDK",
+              "stackTrace": "io.temporal.workflow.signalTests.ExceptionInSignalTest$TestSignalExceptionWorkflowImpl.signal(ExceptionInSignalTest.java:77)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.WorkflowInternal.lambda$registerListener$155fbe99$1(WorkflowInternal.java:188)\nio.temporal.internal.sync.SignalDispatcher.handleInterceptedSignal(SignalDispatcher.java:58)\nio.temporal.internal.sync.SyncWorkflowContext.handleInterceptedSignal(SyncWorkflowContext.java:341)\nio.temporal.internal.sync.BaseRootWorkflowInboundCallsInterceptor.handleSignal(BaseRootWorkflowInboundCallsInterceptor.java:32)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.handleSignal(WorkflowInboundCallsInterceptorBase.java:25)\nio.temporal.testing.internal.TracingWorkerInterceptor$1.handleSignal(TracingWorkerInterceptor.java:84)\nio.temporal.internal.sync.SignalDispatcher.lambda$handleSignal$64aa7506$1(SignalDispatcher.java:102)\nio.temporal.internal.sync.EventGroupScope.run(EventGroupScope.java:87)\nio.temporal.internal.sync.EventGroupScope.runInInboundEventScope(EventGroupScope.java:33)\nio.temporal.internal.sync.SignalDispatcher.handleSignal(SignalDispatcher.java:99)\nio.temporal.internal.sync.SyncWorkflowContext.handleSignal(SyncWorkflowContext.java:346)\nio.temporal.internal.sync.WorkflowExecutionHandler.handleSignal(WorkflowExecutionHandler.java:88)\nio.temporal.internal.sync.SyncWorkflow.lambda$handleSignal$2(SyncWorkflow.java:144)\nio.temporal.internal.sync.CancellationScopeImpl.run(CancellationScopeImpl.java:99)\nio.temporal.internal.sync.EventGroupScope.lambda$run$ec535cf1$1(EventGroupScope.java:77)\nio.temporal.internal.sync.EventGroupScope.run(EventGroupScope.java:87)\nio.temporal.internal.sync.EventGroupScope.run(EventGroupScope.java:75)\nio.temporal.internal.sync.WorkflowThreadImpl$RunnableWrapper.run(WorkflowThreadImpl.java:97)\nio.temporal.worker.ActiveThreadReportingExecutor.lambda$submit$0(ActiveThreadReportingExecutor.java:34)\njava.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)\njava.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+              "applicationFailureInfo": {
+                "type": "java.lang.RuntimeException"
+              }
+            },
+            "applicationFailureInfo": {
+              "type": "java.lang.RuntimeException"
+            }
+          },
+          "applicationFailureInfo": {
+            "type": "io.temporal.internal.statemachines.InternalWorkflowTaskException"
+          }
+        },
+        "identity": "13129@capture-host-001.invalid"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-27T02:49:10.967454Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testExceptionInSignal-e75800b0-845d-47c2-80b5-21437570b4cf",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 3
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-27T02:49:10.970412Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "9",
+        "requestId": "1afda7d2-1d4b-4935-896e-5735b7b0e57a",
+        "historySizeBytes": "7559"
+      }
+    }
+  ]
+}

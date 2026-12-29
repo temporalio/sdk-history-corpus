@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.versionTests.GetVersionMultithreadingRemoveTest": [
+      "testGetVersionMultithreadingRemoval"
+    ],
+    "io.temporal.workflow.versionTests.PreferredVersionProviderTest": [
+      "providerReceivesGetVersionInputAndIsNotCalledOnReplay"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.versionTests.GetVersionMultithreadingRemoveTest",
+      "method": "testGetVersionMultithreadingRemoval",
+      "implementation": "TestGetVersionWorkflowImpl.class",
+      "setup": "hasReplayed = false;",
+      "worker": "WorkerOptions.newBuilder().setStickyQueueScheduleToStartTimeout(Duration.ZERO).build()",
+      "original_source_bytes_preserved": true,
+      "configuration": "Original fixed worker sticky timeout/provider callback and default implementation options. No BaseVersionTest parameter or SDK initialFlags override; hasReplayed/provider counters are test observers only."
+    },
+    {
+      "owner": "io.temporal.workflow.versionTests.PreferredVersionProviderTest",
+      "method": "providerReceivesGetVersionInputAndIsNotCalledOnReplay",
+      "implementation": "TestPreferredVersionWorkflow.class",
+      "setup": "providerCalls.set(0); providerInput.set(null);",
+      "worker": "WorkerOptions.newBuilder()\n            .setStickyQueueScheduleToStartTimeout(Duration.ZERO)\n            .setPreferredVersionProvider((input) -> {\n              providerCalls.incrementAndGet();\n              providerInput.set(input);\n              return VersionPreference.of(Workflow.DEFAULT_VERSION);\n            }).build()",
+      "original_source_bytes_preserved": true,
+      "configuration": "Original fixed worker sticky timeout/provider callback and default implementation options. No BaseVersionTest parameter or SDK initialFlags override; hasReplayed/provider counters are test observers only."
+    }
+  ],
+  "original_capture_source_revision": "7af80a3c0c993a828486ac5a1e055833c122ee9f"
+}

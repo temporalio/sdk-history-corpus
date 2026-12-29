@@ -1,0 +1,104 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T14:34:24.994419Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048740",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestWorkflow1"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testBadAwait-f2a56ec5-9310-4509-bd54-6c9ad502681f",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "Im11dGFibGVfc2lkZV9lZmZlY3Qi"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "200s",
+        "workflowTaskTimeout": "5s",
+        "originalExecutionRunId": "01a2bd12-f162-7664-8821-2f1d55d0f83a",
+        "identity": "12952@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd12-f162-7664-8821-2f1d55d0f83a",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "5d8d3d9c-83d6-4161-bf76-d161a977b2a0"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T14:34:24.994449Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048741",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testBadAwait-f2a56ec5-9310-4509-bd54-6c9ad502681f",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T14:34:24.995373Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048747",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "12952@capture-host-001.invalid",
+        "requestId": "243bca55-aacf-4846-96b5-7751e170fce8",
+        "historySizeBytes": "430"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T14:34:24.998622Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048751",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "12952@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T14:34:24.998643Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1048752",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "While in read-only function, action attempted: mutable side effect",
+          "source": "JavaSDK",
+          "stackTrace": "io.temporal.internal.sync.WorkflowInternal.assertNotReadOnly(WorkflowInternal.java:994)\nio.temporal.internal.sync.WorkflowInternal.mutableSideEffect(WorkflowInternal.java:610)\nio.temporal.workflow.Workflow.mutableSideEffect(Workflow.java:1353)\nio.temporal.workflow.shared.TestWorkflows.illegalCalls(TestWorkflows.java:325)\nio.temporal.workflow.BadAwaitTest$TestAwait.lambda$execute$0(BadAwaitTest.java:40)\nio.temporal.workflow.Workflow.lambda$await$0(Workflow.java:953)\nio.temporal.internal.sync.WorkflowInternal.lambda$await$0(WorkflowInternal.java:554)\nio.temporal.internal.sync.WorkflowThreadContext.yield(WorkflowThreadContext.java:64)\nio.temporal.internal.sync.WorkflowThreadImpl.yield(WorkflowThreadImpl.java:385)\nio.temporal.internal.sync.WorkflowThread.await(WorkflowThread.java:27)\nio.temporal.internal.sync.SyncWorkflowContext.await(SyncWorkflowContext.java:1532)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingWorkflowOutboundCallsInterceptor.await(TracingWorkerInterceptor.java:250)\nio.temporal.internal.sync.WorkflowInternal.await(WorkflowInternal.java:549)\nio.temporal.workflow.Workflow.await(Workflow.java:949)\nio.temporal.workflow.BadAwaitTest$TestAwait.execute(BadAwaitTest.java:38)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+          "applicationFailureInfo": {
+            "type": "io.temporal.internal.sync.ReadOnlyException"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

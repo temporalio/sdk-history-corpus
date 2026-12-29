@@ -1,0 +1,104 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T14:34:24.951228Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048638",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestWorkflow1"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testBadAwait-f2a56ec5-9310-4509-bd54-6c9ad502681f",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "InN0YXJ0X2NoaWxkX3dvcmtmbG93Ig\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "200s",
+        "workflowTaskTimeout": "5s",
+        "originalExecutionRunId": "01a2bd12-f137-737a-856d-97b4cc4d529a",
+        "identity": "12952@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd12-f137-737a-856d-97b4cc4d529a",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "b61403af-33dd-4901-8a69-057e6f0b653b"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T14:34:24.951260Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048639",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testBadAwait-f2a56ec5-9310-4509-bd54-6c9ad502681f",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T14:34:24.952269Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048645",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "12952@capture-host-001.invalid",
+        "requestId": "fc1294df-729f-423a-815f-7eca7a342f3b",
+        "historySizeBytes": "431"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T14:34:24.957994Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048649",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "12952@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T14:34:24.958013Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1048650",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "While in read-only function, action attempted: schedule child workflow",
+          "source": "JavaSDK",
+          "stackTrace": "io.temporal.internal.sync.WorkflowInternal.assertNotReadOnly(WorkflowInternal.java:994)\nio.temporal.internal.sync.ChildWorkflowStubImpl.execute(ChildWorkflowStubImpl.java:63)\nio.temporal.internal.sync.ChildWorkflowInvocationHandler.invoke(ChildWorkflowInvocationHandler.java:72)\njdk.proxy3/jdk.proxy3.$Proxy44.execute(Unknown Source)\nio.temporal.workflow.shared.TestWorkflows.illegalCalls(TestWorkflows.java:299)\nio.temporal.workflow.BadAwaitTest$TestAwait.lambda$execute$0(BadAwaitTest.java:40)\nio.temporal.workflow.Workflow.lambda$await$0(Workflow.java:953)\nio.temporal.internal.sync.WorkflowInternal.lambda$await$0(WorkflowInternal.java:554)\nio.temporal.internal.sync.WorkflowThreadContext.yield(WorkflowThreadContext.java:64)\nio.temporal.internal.sync.WorkflowThreadImpl.yield(WorkflowThreadImpl.java:385)\nio.temporal.internal.sync.WorkflowThread.await(WorkflowThread.java:27)\nio.temporal.internal.sync.SyncWorkflowContext.await(SyncWorkflowContext.java:1532)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingWorkflowOutboundCallsInterceptor.await(TracingWorkerInterceptor.java:250)\nio.temporal.internal.sync.WorkflowInternal.await(WorkflowInternal.java:549)\nio.temporal.workflow.Workflow.await(Workflow.java:949)\nio.temporal.workflow.BadAwaitTest$TestAwait.execute(BadAwaitTest.java:38)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+          "applicationFailureInfo": {
+            "type": "io.temporal.internal.sync.ReadOnlyException"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

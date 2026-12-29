@@ -1,0 +1,243 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T16:01:38.591902Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1054098",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestWorkflow1"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-nonRetryablePayloadValidationErrorBecomesNonRetryableBadRequest-58a21de1-cfff-401e-af68-fb7e125df56f",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "Im5vbi1yZXRyeWFibGUtcGF5bG9hZC12YWxpZGF0aW9uLWVycm9yIg\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "200s",
+        "workflowTaskTimeout": "5s",
+        "originalExecutionRunId": "01a2bd62-cd1f-7dc3-889b-6d8a445dae1c",
+        "identity": "36660@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd62-cd1f-7dc3-889b-6d8a445dae1c",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "48e353db-c52a-4422-bf12-74ce3380980b"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T16:01:38.591946Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1054099",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-nonRetryablePayloadValidationErrorBecomesNonRetryableBadRequest-58a21de1-cfff-401e-af68-fb7e125df56f",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T16:01:38.597925Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1054105",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "36660@capture-host-001.invalid",
+        "requestId": "d3168d42-4bab-4b42-b347-61c7c6b0ee90",
+        "historySizeBytes": "552"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T16:01:38.603342Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1054109",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "36660@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T16:01:38.603626Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED",
+      "taskId": "1054110",
+      "nexusOperationScheduledEventAttributes": {
+        "endpoint": "WorkflowTestNexusEndpoint-a342be73-8a5b-4706-b101-f2c9d5ea9af8",
+        "service": "PoisonInputService",
+        "operation": "operation",
+        "input": {
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+          },
+          "data": "eyJtb2RlIjoibm9uLXJldHJ5YWJsZS1wYXlsb2FkLXZhbGlkYXRpb24tZXJyb3IifQ\u003d\u003d"
+        },
+        "scheduleToCloseTimeout": "5s",
+        "workflowTaskCompletedEventId": "4",
+        "requestId": "1ac01f25-6d5e-4ec0-9a9e-9900d13aebf9",
+        "endpointId": "760132f7-38e5-43a0-90c8-73209d334502",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "0s"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-28T16:01:38.609303Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_FAILED",
+      "taskId": "1054115",
+      "nexusOperationFailedEventAttributes": {
+        "scheduledEventId": "5",
+        "failure": {
+          "message": "nexus operation completed unsuccessfully",
+          "cause": {
+            "message": "invalid operation input",
+            "stackTrace": "io.temporal.internal.nexus.PayloadSerializer.deserialize(PayloadSerializer.java:99)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:90)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+            "cause": {
+              "message": "Payload validation failed",
+              "source": "JavaSDK",
+              "stackTrace": "io.temporal.failure.ApplicationFailure.newNonRetryableFailureWithCause(ApplicationFailure.java:161)\nio.temporal.failure.ApplicationFailure.newNonRetryableFailure(ApplicationFailure.java:142)\nio.temporal.common.converter.PayloadValidationException.newPayloadValidationException(PayloadValidationException.java:24)\nio.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.failureFor(OperationInputDeserializationErrorPropagationTest.java:304)\nio.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.fromPayload(OperationInputDeserializationErrorPropagationTest.java:271)\nio.temporal.internal.common.converter.TemporalTransferTypeDataConverter.fromPayload(TemporalTransferTypeDataConverter.java:82)\nio.temporal.internal.nexus.PayloadSerializer.deserialize(PayloadSerializer.java:82)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:90)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+              "applicationFailureInfo": {
+                "type": "PayloadValidationError",
+                "nonRetryable": true,
+                "details": {
+                  "payloads": [
+                    {
+                      "metadata": {
+                        "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                      },
+                      "data": "WyJpbnRlbnRpb25hbCB2YWxpZGF0aW9uIGZhaWx1cmUiXQ\u003d\u003d"
+                    }
+                  ]
+                }
+              }
+            },
+            "nexusHandlerFailureInfo": {
+              "type": "BAD_REQUEST"
+            }
+          },
+          "nexusOperationExecutionFailureInfo": {
+            "scheduledEventId": "5",
+            "endpoint": "WorkflowTestNexusEndpoint-a342be73-8a5b-4706-b101-f2c9d5ea9af8",
+            "service": "PoisonInputService",
+            "operation": "operation"
+          }
+        },
+        "requestId": "1ac01f25-6d5e-4ec0-9a9e-9900d13aebf9"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-28T16:01:38.609323Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1054116",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "36660@capture-host-001.invalid:364bd137-8386-4d8f-b2b7-6d99af3094f2",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-nonRetryablePayloadValidationErrorBecomesNonRetryableBadRequest-58a21de1-cfff-401e-af68-fb7e125df56f"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-28T16:01:38.610247Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1054120",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "7",
+        "identity": "36660@capture-host-001.invalid",
+        "requestId": "d0c592b0-42af-455c-88d4-2eedfae49097",
+        "historySizeBytes": "4468"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-28T16:01:38.616386Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1054124",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "7",
+        "startedEventId": "8",
+        "identity": "36660@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-28T16:01:38.616423Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1054125",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "nexus operation completed unsuccessfully",
+          "cause": {
+            "message": "invalid operation input",
+            "stackTrace": "io.temporal.internal.nexus.PayloadSerializer.deserialize(PayloadSerializer.java:99)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:90)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+            "cause": {
+              "message": "Payload validation failed",
+              "source": "JavaSDK",
+              "stackTrace": "io.temporal.failure.ApplicationFailure.newNonRetryableFailureWithCause(ApplicationFailure.java:161)\nio.temporal.failure.ApplicationFailure.newNonRetryableFailure(ApplicationFailure.java:142)\nio.temporal.common.converter.PayloadValidationException.newPayloadValidationException(PayloadValidationException.java:24)\nio.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.failureFor(OperationInputDeserializationErrorPropagationTest.java:304)\nio.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest$PoisonInputDataConverter.fromPayload(OperationInputDeserializationErrorPropagationTest.java:271)\nio.temporal.internal.common.converter.TemporalTransferTypeDataConverter.fromPayload(TemporalTransferTypeDataConverter.java:82)\nio.temporal.internal.nexus.PayloadSerializer.deserialize(PayloadSerializer.java:82)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:90)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+              "applicationFailureInfo": {
+                "type": "PayloadValidationError",
+                "nonRetryable": true,
+                "details": {
+                  "payloads": [
+                    {
+                      "metadata": {
+                        "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                      },
+                      "data": "WyJpbnRlbnRpb25hbCB2YWxpZGF0aW9uIGZhaWx1cmUiXQ\u003d\u003d"
+                    }
+                  ]
+                }
+              }
+            },
+            "nexusHandlerFailureInfo": {
+              "type": "BAD_REQUEST"
+            }
+          },
+          "nexusOperationExecutionFailureInfo": {
+            "scheduledEventId": "5",
+            "endpoint": "WorkflowTestNexusEndpoint-a342be73-8a5b-4706-b101-f2c9d5ea9af8",
+            "service": "PoisonInputService",
+            "operation": "operation"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

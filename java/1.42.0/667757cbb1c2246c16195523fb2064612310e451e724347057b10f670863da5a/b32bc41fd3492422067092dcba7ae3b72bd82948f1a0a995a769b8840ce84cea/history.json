@@ -1,0 +1,100 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T02:49:47.426348Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048630",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestWorkflow1"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testSignalExternalWorkflowImmediateCancellation-24c61071-935b-44c2-9bb7-4fa728bf6328",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "IldvcmtmbG93VGVzdC10ZXN0U2lnbmFsRXh0ZXJuYWxXb3JrZmxvd0ltbWVkaWF0ZUNhbmNlbGxhdGlvbi0yNGM2MTA3MS05MzViLTQ0YzItOWJiNy00ZmE3MjhiZjYzMjgi"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "20s",
+        "workflowTaskTimeout": "2s",
+        "originalExecutionRunId": "01a2b567-7aa2-754f-b1f9-50b1c86bdef8",
+        "identity": "13364@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2b567-7aa2-754f-b1f9-50b1c86bdef8",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "66384e40-0519-4360-ba72-ab0dcf61714c"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T02:49:47.426388Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048631",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testSignalExternalWorkflowImmediateCancellation-24c61071-935b-44c2-9bb7-4fa728bf6328",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "2s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T02:49:47.427559Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048637",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "13364@capture-host-001.invalid",
+        "requestId": "1595c17a-f537-4d15-bb5d-a34931d27863",
+        "historySizeBytes": "578"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T02:49:47.568391Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048641",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "13364@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T02:49:47.568437Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1048642",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "Signal external workflow execution canceled",
+          "canceledFailureInfo": {}
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

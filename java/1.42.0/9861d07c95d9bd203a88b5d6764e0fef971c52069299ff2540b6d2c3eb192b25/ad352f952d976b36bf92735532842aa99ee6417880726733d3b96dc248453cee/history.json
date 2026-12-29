@@ -1,0 +1,198 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T02:46:15.109964Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1049038",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestWorkflow"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-replayCanceledWorkflow-96616dd0-9104-4f83-91ae-1f92ce5322e4",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b564-3d45-7eb1-9317-5f653ab5cf13",
+        "identity": "12161@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2b564-3d45-7eb1-9317-5f653ab5cf13",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "a8f3f395-200a-462e-853b-7f77bdfe46c6"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T02:46:15.109993Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049039",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-replayCanceledWorkflow-96616dd0-9104-4f83-91ae-1f92ce5322e4",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T02:46:15.110874Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049044",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "12161@capture-host-001.invalid",
+        "requestId": "8f4b5770-15ea-42d1-a277-3bfa5c82a4ab",
+        "historySizeBytes": "393"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T02:46:15.113084Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049050",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "12161@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T02:46:15.113102Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "1049051",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "c49ef51c-36d8-3727-a0d7-9b19712c02df",
+        "activityType": {
+          "name": "DoActivity"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-replayCanceledWorkflow-96616dd0-9104-4f83-91ae-1f92ce5322e4",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "scheduleToCloseTimeout": "60s",
+        "scheduleToStartTimeout": "60s",
+        "startToCloseTimeout": "60s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "4",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2.0,
+          "maximumInterval": "100s"
+        }
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T02:46:15.113109Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "1049052",
+      "timerStartedEventAttributes": {
+        "timerId": "39096557-aef8-3ba0-b075-cb2135c2ecb5",
+        "startToFireTimeout": "300s",
+        "workflowTaskCompletedEventId": "4"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T02:46:15.111241Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_CANCEL_REQUESTED",
+      "taskId": "1049053",
+      "workflowExecutionCancelRequestedEventAttributes": {
+        "identity": "12161@capture-host-001.invalid"
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-27T02:46:15.113119Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049054",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "12161@capture-host-001.invalid:e7c4fb0d-e9c1-47f6-bde4-703eff4bdc2e",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-replayCanceledWorkflow-96616dd0-9104-4f83-91ae-1f92ce5322e4"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-27T02:46:15.129656Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049061",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "8",
+        "identity": "12161@capture-host-001.invalid",
+        "requestId": "70880248-5b74-4983-97ae-99f0bf21ad1f",
+        "historySizeBytes": "1083"
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-27T02:46:15.132147Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049065",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "8",
+        "startedEventId": "9",
+        "identity": "12161@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-27T02:46:15.132163Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_CANCEL_REQUESTED",
+      "taskId": "1049066",
+      "activityTaskCancelRequestedEventAttributes": {
+        "scheduledEventId": "5",
+        "workflowTaskCompletedEventId": "10"
+      }
+    },
+    {
+      "eventId": "12",
+      "eventTime": "2026-12-27T02:46:15.132169Z",
+      "eventType": "EVENT_TYPE_TIMER_CANCELED",
+      "taskId": "1049067",
+      "timerCanceledEventAttributes": {
+        "timerId": "39096557-aef8-3ba0-b075-cb2135c2ecb5",
+        "startedEventId": "6",
+        "workflowTaskCompletedEventId": "10",
+        "identity": "12161@capture-host-001.invalid"
+      }
+    },
+    {
+      "eventId": "13",
+      "eventTime": "2026-12-27T02:46:15.132172Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_CANCELED",
+      "taskId": "1049068",
+      "workflowExecutionCanceledEventAttributes": {
+        "workflowTaskCompletedEventId": "10"
+      }
+    }
+  ]
+}

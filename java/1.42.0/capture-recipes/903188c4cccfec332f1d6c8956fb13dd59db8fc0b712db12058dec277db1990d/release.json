@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.determinism.NonDeterministicWorkflowPolicyBlockWorkflowTest": [
+      "testNonDeterministicWorkflowPolicyBlockWorkflow",
+      "noThreadLeaks"
+    ],
+    "io.temporal.workflow.determinism.NonDeterministicWorkflowPolicyFailWorkflowTest": [
+      "testNonDeterministicWorkflowPolicyFailWorkflow"
+    ],
+    "io.temporal.workflow.childWorkflowTests.NonSerializableExceptionInChildWorkflowTest": [
+      "testNonSerializableExceptionInChildWorkflow"
+    ],
+    "io.temporal.workflow.childWorkflowTests.ChildWorkflowRetryTest": [
+      "testChildWorkflowRetry"
+    ],
+    "io.temporal.worker.LocalActivityWorkerOnlyTest": [
+      "verifyThatLocalActivitiesAreExecuted",
+      "verifyThatNormalActivitiesAreTimedOut"
+    ],
+    "io.temporal.internal.worker.ActivityFailedMetricsTests": [
+      "activityFailureMetricBenignApplicationError",
+      "localActivityFailureMetricBenignApplicationError"
+    ],
+    "io.temporal.internal.worker.WorkflowFailedMetricsTests": [
+      "runtimeExceptionWorkflowFailedMetric",
+      "applicationFailureWorkflowFailedMetric",
+      "workflowFailureMetricBenignApplicationError"
+    ],
+    "io.temporal.worker.ResourceBasedTunerTests": [
+      "canRunWithResourceBasedTuner",
+      "canShutdownInTheMiddle"
+    ],
+    "io.temporal.internal.worker.SlotInfoTest": [
+      "customSlotSuppliersReceiveExpectedSlotInfo"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "case_selection": "explicit_dual_pass_subset",
+  "excluded_case_results": "excluded-case-results.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.determinism.NonDeterministicWorkflowPolicyBlockWorkflowTest",
+      "methods": [
+        "testNonDeterministicWorkflowPolicyBlockWorkflow",
+        "noThreadLeaks"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkerOptions.newBuilder().setStickyQueueScheduleToStartTimeout(Duration.ZERO).build(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), DeterminismFailingWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations and explicit worker/implementation options. Diagnostic metric/log observer state never drives workflow decisions. No workload downscaling or SDK flag override.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "e5dc32e202ac35971edfcf43796bc4b3d4812d9b10722506de2979acf74c5062"
+    },
+    {
+      "owner": "io.temporal.workflow.determinism.NonDeterministicWorkflowPolicyFailWorkflowTest",
+      "methods": [
+        "testNonDeterministicWorkflowPolicyFailWorkflow"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkerOptions.newBuilder().setStickyQueueScheduleToStartTimeout(Duration.ZERO).build(), WorkflowImplementationOptions.newBuilder().setFailWorkflowExceptionTypes(Throwable.class).build(), DeterminismFailingWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations and explicit worker/implementation options. Diagnostic metric/log observer state never drives workflow decisions. No workload downscaling or SDK flag override.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "c90c28e24822555d1287b713bfc54f76f00903495c8ab8bbd1a4b0c3a40f4b74"
+    },
+    {
+      "owner": "io.temporal.workflow.childWorkflowTests.NonSerializableExceptionInChildWorkflowTest",
+      "methods": [
+        "testNonSerializableExceptionInChildWorkflow"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          io.temporal.worker.WorkerOptions.getDefaultInstance(), WorkflowImplementationOptions.newBuilder().setFailWorkflowExceptionTypes(NonSerializableException.class).build(), TestNonSerializableExceptionInChildWorkflow.class, NonSerializableExceptionChildWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations and explicit worker/implementation options. Diagnostic metric/log observer state never drives workflow decisions. No workload downscaling or SDK flag override.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "5d3a0b57b702b5dc14724f0d323e9a7b6ecc8d8a813313ab2190afc16f2bf771"
+    },
+    {
+      "owner": "io.temporal.workflow.childWorkflowTests.ChildWorkflowRetryTest",
+      "methods": [
+        "testChildWorkflowRetry"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          io.temporal.worker.WorkerOptions.getDefaultInstance(), WorkflowImplementationOptions.newBuilder().setFailWorkflowExceptionTypes(UnsupportedOperationException.class).build(), TestChildWorkflowRetryWorkflow.class, AngryChild.class);\n    }\n  }",
+      "configuration": "Original literal registrations and explicit worker/implementation options. Diagnostic metric/log observer state never drives workflow decisions. No workload downscaling or SDK flag override. Original client start/signal-with-start interceptor only records lastStartedWorkflowType and forwards unchanged inputs/results; replay has no driver start RPC and intentionally omits only that diagnostic observer.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "4f2f5139525c334f7e4e7f440a53076c4cdaa42ba6b87b8082e67055cbf011e0"
+    },
+    {
+      "owner": "io.temporal.worker.LocalActivityWorkerOnlyTest",
+      "methods": [
+        "verifyThatLocalActivitiesAreExecuted",
+        "verifyThatNormalActivitiesAreTimedOut"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkerOptions.newBuilder().setLocalActivityWorkerOnly(true).build(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), ActivityWorkflowImpl.class, LocalActivityWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations and explicit worker/implementation options. Diagnostic metric/log observer state never drives workflow decisions. No workload downscaling or SDK flag override.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "ccf0907d694997eeec273d03f8db19321f2a04f4eba0bce95d77300c7c81aa94"
+    },
+    {
+      "owner": "io.temporal.internal.worker.ActivityFailedMetricsTests",
+      "methods": [
+        "activityFailureMetricBenignApplicationError",
+        "localActivityFailureMetricBenignApplicationError"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          io.temporal.worker.WorkerOptions.getDefaultInstance(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), ActivityWorkflowImpl.class, LocalActivityWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations and explicit worker/implementation options. Diagnostic metric/log observer state never drives workflow decisions. No workload downscaling or SDK flag override.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "07c680d2e43e839bd6f7b868d1ce28aa4b24fa03ad4ea4011fe7b58b71dccbc4"
+    },
+    {
+      "owner": "io.temporal.internal.worker.WorkflowFailedMetricsTests",
+      "methods": [
+        "runtimeExceptionWorkflowFailedMetric",
+        "applicationFailureWorkflowFailedMetric",
+        "workflowFailureMetricBenignApplicationError"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          io.temporal.worker.WorkerOptions.getDefaultInstance(), WorkflowImplementationOptions.newBuilder().setFailWorkflowExceptionTypes(NonDeterministicException.class, IllegalArgumentException.class).build(), NonDeterministicWorkflowImpl.class, WorkflowExceptionImpl.class, ApplicationFailureWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations and explicit worker/implementation options. Diagnostic metric/log observer state never drives workflow decisions. No workload downscaling or SDK flag override.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "6d85e23c5970bf300b35dab497a0696306352d2091b9244666adfe870f3ab60a"
+    },
+    {
+      "owner": "io.temporal.worker.ResourceBasedTunerTests",
+      "methods": [
+        "canRunWithResourceBasedTuner",
+        "canShutdownInTheMiddle"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkerOptions.newBuilder().setWorkerTuner(\n          ResourceBasedTuner.newBuilder().setControllerOptions(\n              ResourceBasedControllerOptions.newBuilder(0.7, 0.7).build()).build()).build(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), ResourceTunerWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations and explicit worker/implementation options. Diagnostic metric/log observer state never drives workflow decisions. No workload downscaling or SDK flag override.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "752bfbbb0dba7c1767011642c339a5fd258d332011d70886d4a93575ad93bfc4"
+    },
+    {
+      "owner": "io.temporal.internal.worker.SlotInfoTest",
+      "methods": [
+        "customSlotSuppliersReceiveExpectedSlotInfo"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      NexusServiceOptions nexus = NexusServiceOptions.newBuilder().setEndpoint(endpoint).build();\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkerOptions.newBuilder().setIdentity(WORKER_IDENTITY)\n              .setDeploymentOptions(WorkerDeploymentOptions.newBuilder()\n                  .setVersion(new WorkerDeploymentVersion(\"slot-info-deployment\", WORKER_BUILD_ID))\n                  .setUseVersioning(false).build())\n              .setWorkerTuner(new CompositeTuner(\n                  new RecordingSlotSupplier<WorkflowSlotInfo>(100),\n                  new RecordingSlotSupplier<ActivitySlotInfo>(100),\n                  new RecordingSlotSupplier<LocalActivitySlotInfo>(100),\n                  new RecordingSlotSupplier<NexusSlotInfo>(100))).build(),\n          io.temporal.worker.WorkflowImplementationOptions.newBuilder()\n              .setDefaultNexusServiceOptions(nexus).setNexusServiceOptions(\n                  java.util.Collections.singletonMap(\"TestNexusService1\", nexus)).build(),\n          SlotInfoWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original fixed worker identity/deployment name/build ID/useVersioning=false and four100slot RecordingSlotSupplier instances recreated, not guessed dynamic deployment. Original default converter and explicit effective endpoint. Supplier observation lists are test diagnostics only.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "d699be5372e82cbe4210d373a76d65210c98347882d1a5cac6ce07d08715a681"
+    }
+  ],
+  "original_capture_source_revision": "e87d88f7d905c29d68f53693cf48ed90814294b6"
+}

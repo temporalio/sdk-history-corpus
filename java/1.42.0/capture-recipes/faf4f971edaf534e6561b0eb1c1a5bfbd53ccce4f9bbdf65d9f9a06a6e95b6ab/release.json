@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.nexus.OperationFailMetricTest": [
+      "failOperationMetrics",
+      "cancelOperationMetrics",
+      "failOperationApplicationErrorMetrics",
+      "cancelOperationApplicationErrorMetrics",
+      "failOperationMessageApplicationErrorMetrics",
+      "failHandlerBadRequestMetrics",
+      "failHandlerBadRequestNoCauseMetrics",
+      "failHandlerAppBadRequestMetrics",
+      "failHandlerMessageAppBadRequestMetrics",
+      "failHandlerAlreadyStartedMetrics",
+      "failHandlerRetryableApplicationFailureMetrics",
+      "failHandlerNonRetryableApplicationFailureMetrics",
+      "failHandlerSleepMetrics",
+      "failHandlerErrorMetrics",
+      "handlerErrorNonRetryableMetrics"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.nexus.OperationFailMetricTest",
+      "methods": [
+        "failOperationMetrics",
+        "cancelOperationMetrics",
+        "failOperationApplicationErrorMetrics",
+        "cancelOperationApplicationErrorMetrics",
+        "failOperationMessageApplicationErrorMetrics",
+        "failHandlerBadRequestMetrics",
+        "failHandlerBadRequestNoCauseMetrics",
+        "failHandlerAppBadRequestMetrics",
+        "failHandlerMessageAppBadRequestMetrics",
+        "failHandlerAlreadyStartedMetrics",
+        "failHandlerRetryableApplicationFailureMetrics",
+        "failHandlerNonRetryableApplicationFailureMetrics",
+        "failHandlerSleepMetrics",
+        "failHandlerErrorMetrics",
+        "handlerErrorNonRetryableMetrics"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      return io.temporal.testing.internal.history.NexusReplaySessions.create(\n          endpoint, \"TestNexusService1\", TestNexus.class);\n    }\n  }",
+      "configuration": "Original literal TestNexus registration/default converter/worker options and effective rule endpoint. invocationCount is only handler/test observation state, never read by workflow. Metrics diagnostic identity is not reproduced. Original optional forceOldFailureFormat property left unset; neither capture nor candidate SDK flags changed.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "11ea3fadc8ab27c796ebe6449b5d77e041b7cc13cd8cf0a7573f91c14cca28a3"
+    }
+  ],
+  "original_capture_source_revision": "edb20f08001913faaa380168eb25aad91145e931"
+}

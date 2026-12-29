@@ -1,0 +1,200 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T16:02:14.574507Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1054371",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "OperationWorkflow"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testParallelOperations-7ef1e707-775b-400f-a2e2-a6da9aa3d782",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "IjYi"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2bd63-59ae-77bc-9792-30c1d70984a3",
+        "identity": "36721@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd63-59ae-77bc-9792-30c1d70984a3",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "072dc1d5-db54-4af9-a913-2694effef0e9",
+        "completionCallbacks": [
+          {
+            "nexus": {
+              "url": "temporal://system",
+              "header": {
+                "nexus-operation-id": "eyJ0IjoxLCJucyI6IlVuaXRUZXN0Iiwid2lkIjoiMDcyZGMxZDUtZGI1NC00YWY5LWE5MTMtMjY5NGVmZmVmMGU5In0",
+                "nexus-operation-token": "eyJ0IjoxLCJucyI6IlVuaXRUZXN0Iiwid2lkIjoiMDcyZGMxZDUtZGI1NC00YWY5LWE5MTMtMjY5NGVmZmVmMGU5In0",
+                "temporal-callback-token": "{\"v\":1,\"d\":\"CiQwMWEyYmQxMi1hM2Y2LTcyZDItYjlkMS0zZGJjZDFjMjFmOTkSJDJiZWVhNjhiLTM4Y2QtNDdhZi05ZGNhLTg3ZjYyMTZkYzI2MBokMDFhMmJkNjMtNThkZS03MTc3LWFlYzgtODYxZTZlNGQ3MmJlIi0KHwoZbmV4dXNvcGVyYXRpb25zLk9wZXJhdGlvbhICMTESAhADGgIQAyICEAMqJDA3MmRjMWQ1LWRiNTQtNGFmOS1hOTEzLTI2OTRlZmZlZjBlOQ\u003d\u003d\"}"
+              }
+            },
+            "links": [
+              {
+                "workflowEvent": {
+                  "namespace": "UnitTest",
+                  "workflowId": "2beea68b-38cd-47af-9dca-87f6216dc260",
+                  "runId": "01a2bd63-58de-7177-aec8-861e6e4d72be",
+                  "eventRef": {
+                    "eventId": "11",
+                    "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "propagatedNexusSerializationContext": {
+          "endpoint": "test-endpoint-WorkflowTest-testParallelOperations-7ef1e707-775b-400f-a2e2-a6da9aa3d782",
+          "service": "TestNexusService1",
+          "operation": "operation"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T16:02:14.574526Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1054372",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testParallelOperations-7ef1e707-775b-400f-a2e2-a6da9aa3d782",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T16:02:14.610160Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1054485",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "36721@capture-host-001.invalid",
+        "requestId": "1faed567-0a3d-4c70-b51e-109cb2512bdf",
+        "historySizeBytes": "1224"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T16:02:14.613387Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1054509",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "36721@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T16:02:14.613404Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "1054510",
+      "timerStartedEventAttributes": {
+        "timerId": "97b5fadd-5805-33ea-bb34-0b7615727a2e",
+        "startToFireTimeout": "0.290s",
+        "workflowTaskCompletedEventId": "4"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-28T16:02:15.614083Z",
+      "eventType": "EVENT_TYPE_TIMER_FIRED",
+      "taskId": "1054584",
+      "timerFiredEventAttributes": {
+        "timerId": "97b5fadd-5805-33ea-bb34-0b7615727a2e",
+        "startedEventId": "5"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-28T16:02:15.614087Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1054585",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "36721@capture-host-001.invalid:8c5e3f33-021c-4e6c-a9ca-dccb47227c1e",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-testParallelOperations-7ef1e707-775b-400f-a2e2-a6da9aa3d782"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-28T16:02:15.619355Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1054633",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "7",
+        "identity": "36721@capture-host-001.invalid",
+        "requestId": "9b123839-6b3d-4f19-b4eb-c669352e6c58",
+        "historySizeBytes": "1738"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-28T16:02:15.631991Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1054673",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "7",
+        "startedEventId": "8",
+        "identity": "36721@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-28T16:02:15.632019Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1054674",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "IjYi"
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}
