@@ -1,0 +1,209 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:59:23.600834Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1060452",
+      "workflowExecutionStartedEventAttributes": {
+        "attempt": 1,
+        "firstExecutionRunId": "01a2b539-56d0-7cb5-a683-e1584b949b7b",
+        "firstWorkflowTaskBackoff": "0s",
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "input": {
+          "payloads": [
+            {
+              "data": "eyJvcGVyYXRpb25fbmFtZSI6InJhaXNlX2FwcGxpY2F0aW9uX2Vycm9yX25vbl9yZXRyeWFibGUiLCJ0YXNrX3F1ZXVlIjoiNmNmYTA4NjItMzBjZS00ODg2LTg1MzAtNWFjNDE2YzY4YmVlIn0=",
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              }
+            }
+          ]
+        },
+        "originalExecutionRunId": "01a2b539-56d0-7cb5-a683-e1584b949b7b",
+        "priority": {},
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "6cfa0862-30ce-4886-8530-5ac416c68bee"
+        },
+        "workflowId": "d67a0e47-3225-4aa8-9fa3-bb92ee2fb06a",
+        "workflowTaskTimeout": "10s",
+        "workflowType": {
+          "name": "ErrorTestCallerWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:59:23.600889Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1060453",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_NORMAL",
+          "name": "6cfa0862-30ce-4886-8530-5ac416c68bee"
+        }
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:59:23.603311Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1060458",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "472",
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "requestId": "d77843c2-c6b7-414a-ac4f-592235690875",
+        "scheduledEventId": "2",
+        "workerVersion": {
+          "buildId": "e3c81add1facc3980e96bf7ceb6705aa"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:59:23.610844Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1060462",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "2",
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "sdkName": "temporal-python",
+          "sdkVersion": "1.38.0"
+        },
+        "startedEventId": "3",
+        "workerVersion": {
+          "buildId": "e3c81add1facc3980e96bf7ceb6705aa"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:59:23.611500Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED",
+      "nexusOperationScheduledEventAttributes": {
+        "endpoint": "nexus-endpoint-6cfa0862-30ce-4886-8530-5ac416c68bee",
+        "endpointId": "81618ffd-3aea-4179-be8c-124f800a6c4f",
+        "input": {
+          "data": "eyJvcGVyYXRpb25fbmFtZSI6InJhaXNlX2FwcGxpY2F0aW9uX2Vycm9yX25vbl9yZXRyeWFibGUiLCJ0YXNrX3F1ZXVlIjoiNmNmYTA4NjItMzBjZS00ODg2LTg1MzAtNWFjNDE2YzY4YmVlIn0=",
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg=="
+          }
+        },
+        "operation": "raise_application_error_non_retryable",
+        "requestId": "e95f56bf-147a-401e-808b-fccbb10f0b9d",
+        "service": "ErrorTestService",
+        "workflowTaskCompletedEventId": "4"
+      },
+      "taskId": "1060463"
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T01:59:23.616888Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_FAILED",
+      "nexusOperationFailedEventAttributes": {
+        "failure": {
+          "cause": {
+            "cause": {
+              "applicationFailureInfo": {
+                "nonRetryable": true,
+                "type": "application-error-type"
+              },
+              "message": "application-error-message",
+              "stackTrace": "  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_nexus.py\", line 379, in _handle_start_operation_task\n    start_response = await self._start_operation(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_nexus.py\", line 492, in _start_operation\n    result = await self._handler.start_operation(ctx, input)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/nexusrpc/handler/_core.py\", line 294, in start_operation\n    return await op_handler.start(ctx, deserialized_input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_nexus.py\", line 844, in start\n    return await inbound.execute_nexus_operation_start(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/temporalio/worker/_nexus.py\", line 883, in execute_nexus_operation_start\n    return await self._handler.start(input.ctx, value)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/nexusrpc/handler/_core.py\", line 494, in start\n    return await self._op_handler.start(ctx, input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/nexusrpc/handler/_operation_handler.py\", line 101, in start\n    return StartOperationResultSync(await self._start(ctx, input))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/zhzyrs0vgp7y/sdk-python/build/history-release-1.38.0/venv/lib/python3.11/site-packages/nexusrpc/handler/_decorators.py\", line 274, in asyncio_start\n    return await start(self, ctx, input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/Users/tconley/sdk-python/.delta/worktrees/z86dwc0t790t/sdk-python/build/history-release-parity-1.38.0/pr-stack-source/tests/nexus/test_workflow_caller_error_chains.py\", line 120, in raise_application_error_non_retryable\n    raise ApplicationError(\n"
+            },
+            "message": "Handler failed with non-retryable application error",
+            "nexusHandlerFailureInfo": {
+              "retryBehavior": "NEXUS_HANDLER_ERROR_RETRY_BEHAVIOR_NON_RETRYABLE",
+              "type": "INTERNAL"
+            }
+          },
+          "message": "nexus operation completed unsuccessfully",
+          "nexusOperationExecutionFailureInfo": {
+            "endpoint": "nexus-endpoint-6cfa0862-30ce-4886-8530-5ac416c68bee",
+            "operation": "raise_application_error_non_retryable",
+            "scheduledEventId": "5",
+            "service": "ErrorTestService"
+          }
+        },
+        "requestId": "e95f56bf-147a-401e-808b-fccbb10f0b9d",
+        "scheduledEventId": "5"
+      },
+      "taskId": "1060467"
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T01:59:23.616908Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1060468",
+      "workflowTaskScheduledEventAttributes": {
+        "attempt": 1,
+        "startToCloseTimeout": "10s",
+        "taskQueue": {
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "name": "32899@Tims-MacBook-Pro.local-0ac75c8c9f314f0aa5451ae158da1ec2",
+          "normalName": "6cfa0862-30ce-4886-8530-5ac416c68bee"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-27T01:59:23.617866Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1060472",
+      "workflowTaskStartedEventAttributes": {
+        "historySizeBytes": "4322",
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "requestId": "4479ddd9-7343-487a-92bb-06336579ff07",
+        "scheduledEventId": "7",
+        "workerVersion": {
+          "buildId": "e3c81add1facc3980e96bf7ceb6705aa"
+        }
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-27T01:59:23.619970Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1060476",
+      "workflowTaskCompletedEventAttributes": {
+        "identity": "32899@Tims-MacBook-Pro.local",
+        "meteringMetadata": {},
+        "scheduledEventId": "7",
+        "sdkMetadata": {},
+        "startedEventId": "8",
+        "workerVersion": {
+          "buildId": "e3c81add1facc3980e96bf7ceb6705aa"
+        }
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-27T01:59:23.619995Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1060477",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "YmluYXJ5L251bGw="
+              }
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

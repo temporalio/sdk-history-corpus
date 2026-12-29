@@ -1,0 +1,157 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:23:23.947347Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048619",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "runUnfinishedHandlersWorkflowTerminationTypeWorkflow"
+        },
+        "taskQueue": {
+          "name": "workflow-cancellation-does-not-cause-unfinished-update-handler-warnings-because-handler-is-cancelled",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "ImNhbmNlbGxhdGlvbiI="
+            },
+            {
+              "metadata": {
+                "encoding": "YmluYXJ5L251bGw="
+              }
+            }
+          ]
+        },
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b518-62ab-754b-a5c6-2cb96afb6d93",
+        "identity": "72319@Tims-MacBook-Pro.local",
+        "firstExecutionRunId": "01a2b518-62ab-754b-a5c6-2cb96afb6d93",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "3a61512a-b566-44ef-9092-6f9a16b61fb1"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:23:23.947369Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048620",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "workflow-cancellation-does-not-cause-unfinished-update-handler-warnings-because-handler-is-cancelled",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:23:24.059880Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_CANCEL_REQUESTED",
+      "taskId": "1048689",
+      "workflowExecutionCancelRequestedEventAttributes": {
+        "identity": "72319@Tims-MacBook-Pro.local"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:23:24.597329Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048764",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "72319@Tims-MacBook-Pro.local",
+        "requestId": "d51fe19d-8eb3-481b-ba5a-b898c9dcb484",
+        "historySizeBytes": "615",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+62650346bee6e980d7685c358a1db4e48de3886e5457ffe82b2b6874962c6941"
+        }
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:23:24.834712Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048885",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "4",
+        "identity": "72319@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+62650346bee6e980d7685c358a1db4e48de3886e5457ffe82b2b6874962c6941"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            1,
+            3,
+            4,
+            2
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T01:23:24.834753Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_ACCEPTED",
+      "taskId": "1048886",
+      "workflowExecutionUpdateAcceptedEventAttributes": {
+        "protocolInstanceId": "update-id",
+        "acceptedRequestMessageId": "update-id/request",
+        "acceptedRequestSequencingEventId": "3",
+        "acceptedRequest": {
+          "meta": {
+            "updateId": "update-id",
+            "identity": "72319@Tims-MacBook-Pro.local"
+          },
+          "input": {
+            "header": {},
+            "name": "unfinishedHandlersWorkflowTerminationTypeUpdate",
+            "args": {}
+          }
+        }
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T01:23:24.834804Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_UPDATE_COMPLETED",
+      "taskId": "1048887",
+      "workflowExecutionUpdateCompletedEventAttributes": {
+        "meta": {
+          "updateId": "update-id",
+          "identity": "72319@Tims-MacBook-Pro.local"
+        },
+        "acceptedEventId": "6",
+        "outcome": {
+          "failure": {
+            "message": "Workflow cancelled",
+            "source": "TypeScriptSDK",
+            "stackTrace": "CancelledFailure: Workflow cancelled\n    at RootCancellationScope.cancel (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/workflow/src/cancellation-scope.ts:258:16)\n    at Activator.cancelWorkflow (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/workflow/src/internals.ts:724:19)\n    at /sdk-typescript/build/history-corpus/releases/1.28.0/packages/workflow/src/worker-interface.ts:185:31\n    at Object.activate (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/workflow/src/worker-interface.ts:210:4)\n    at __TEMPORAL_CALL_INTO_SCOPE (evalmachine.<anonymous>:27:34)\n    at evalmachine.<anonymous>:1:1",
+            "canceledFailureInfo": {}
+          }
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-27T01:23:24.834814Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_CANCELED",
+      "taskId": "1048888",
+      "workflowExecutionCanceledEventAttributes": {
+        "workflowTaskCompletedEventId": "5"
+      }
+    }
+  ]
+}

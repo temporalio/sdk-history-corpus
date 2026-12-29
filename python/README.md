@@ -11,23 +11,25 @@ or an open execution prefix; replay checks only the recorded portion.
 
 ## Contents
 
-This snapshot contains 2,450 retained local-server replay cases from four
+This snapshot contains 3,087 retained local-server replay cases from five
 released Python SDK versions.
 
 | Producing SDK | Replay cases |
 |---|---:|
+| 1.38.0 | 637 |
 | 1.37.0 | 633 |
 | 1.36.1 | 737 |
 | 1.34.0 | 489 |
 | 1.30.0 | 591 |
-| **Total** | **2,450** |
+| **Total** | **3,087** |
 
 Counts describe retained cases and their producing SDKs, not every test run or
 SDK version that can produce an equivalent history.
 
 - Histories come from local-server test runs; time-skipping histories are not
   retained.
-- The 1.37.0 cases were generated with the published SDK wheel on CPython 3.11.
+- The 1.38.0 and 1.37.0 cases were generated with their published SDK wheels
+  on CPython 3.11.
 - Each release uses its own test and workflow implementations, with collection
   tooling and compatible replay factories backported as needed.
 - External-storage capture supports the tests' in-memory drivers, not S3 or GCS.
@@ -60,7 +62,8 @@ its test dependencies installed. That checkout must contain the SDK commits
 referenced by the manifests' `source_revision` fields; fetch the corresponding
 branches from `temporalio/sdk-python` before replaying.
 
-The branches containing the recorded test sources are
+The 1.38.0 sources are on `history-corpus-source/1.38.0-d4ae82d8`
+(commit `d4ae82d8fa84f4d58d41c74458d5d7def4792852`). The older source branches are
 `history-corpus-sdk-1.37.0`, `history-corpus-sample-1.36.1`,
 `history-corpus-sample-1.34.0`, and `history-corpus-sample-1.30.0` in that
 repository. Their exact commit IDs are recorded in each case's manifest.
@@ -68,7 +71,8 @@ repository. Their exact commit IDs are recorded in each case's manifest.
 From a full `temporalio/sdk-python` clone:
 
 ```sh
-git fetch origin history-corpus-sdk-1.37.0 history-corpus-sample-1.36.1 \
+git fetch origin history-corpus-source/1.38.0-d4ae82d8 \
+  history-corpus-sdk-1.37.0 history-corpus-sample-1.36.1 \
   history-corpus-sample-1.34.0 history-corpus-sample-1.30.0
 uv run python -m tests.history.replay /path/to/sdk-history-corpus/python --jobs 8
 ```

@@ -1,0 +1,173 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T01:24:27.235993Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048715",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "nexusStartedWorkflow"
+        },
+        "taskQueue": {
+          "name": "workflow-started-by-a-nexus-handler-uses-the-nexus-context-retry",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJpZCI6Im5leHVzLXN0YXJ0ZWQtd29ya2Zsb3ctYmQzNGRlOTQtZmY0ZS00ZGE1LWE2ZWItZTVlYzI4NjY3NmU2IiwidmFsdWUiOiJuZXh1cy12YWx1ZSIsIm91dGNvbWUiOiJyZXRyeSJ9"
+            }
+          ]
+        },
+        "workflowTaskTimeout": "10s",
+        "continuedExecutionRunId": "01a2b519-5998-7246-84de-84124479cc89",
+        "initiator": "CONTINUE_AS_NEW_INITIATOR_RETRY",
+        "continuedFailure": {
+          "message": "retry",
+          "source": "TypeScriptSDK",
+          "stackTrace": "ApplicationFailure: retry\n    at ApplicationFailure.create (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/common/src/failure.ts:228:11)\n    at nexusStartedWorkflow (/sdk-typescript/build/history-corpus/releases/1.28.0/packages/test/src/test-nexus-started-serialization-context.cloud-unavailable.ts:87:31)",
+          "applicationFailureInfo": {
+            "details": {
+              "payloads": [
+                {
+                  "metadata": {
+                    "encoding": "anNvbi9wbGFpbg==",
+                    "nexus-context-marker": "bmV4dXM="
+                  },
+                  "data": "InJldHJ5LWRldGFpbCI="
+                }
+              ]
+            }
+          }
+        },
+        "originalExecutionRunId": "92c64125-3e7f-464f-ae61-b07f30e420a1",
+        "firstExecutionRunId": "01a2b519-5998-7246-84de-84124479cc89",
+        "retryPolicy": {
+          "initialInterval": "0.100s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "10s",
+          "maximumAttempts": 2
+        },
+        "attempt": 2,
+        "firstWorkflowTaskBackoff": "0.924063s",
+        "prevAutoResetPoints": {
+          "points": [
+            {
+              "buildId": "@temporalio/worker@1.28.0+68f60e641c9203b32b07926c7c08dadefb5383928501f70bc1f287a93d5f8930",
+              "runId": "01a2b519-5998-7246-84de-84124479cc89",
+              "firstWorkflowTaskCompletedId": "4",
+              "createTime": "2026-12-27T01:24:27.235922Z",
+              "expireTime": "2026-12-28T01:24:27.235993Z",
+              "resettable": true
+            }
+          ]
+        },
+        "header": {},
+        "workflowId": "nexus-started-workflow-bd34de94-ff4e-4da5-a6eb-e5ec286676e6",
+        "completionCallbacks": [
+          {
+            "nexus": {
+              "url": "temporal://system",
+              "header": {
+                "nexus-operation-token": "eyJ0IjoxLCJucyI6ImRlZmF1bHQiLCJ3aWQiOiJuZXh1cy1zdGFydGVkLXdvcmtmbG93LWJkMzRkZTk0LWZmNGUtNGRhNS1hNmViLWU1ZWMyODY2NzZlNiJ9",
+                "temporal-callback-token": "{\"v\":1,\"d\":\"KiQ4ZjhmYzY3Zi0wZGU1LTRiYTEtYjZlOC0xYzRkN2Y0YzBkMjMyewokMDFhMmI1MTktNTVkOS03NDIyLWEyZGEtMGFmM2JmMGYzM2MyEiQzMDFhMWFkZS02YjVhLTQ0YmYtOGI3MC0yOTZjYzZkMmM2ZDQaJDAxYTJiNTE5LTU5OGQtNzcwMC05MDY5LTYxY2ViZWRkOTgwYSDjoek-KgIQAQ==\"}"
+              }
+            },
+            "links": [
+              {
+                "nexusOperation": {
+                  "namespace": "default",
+                  "operationId": "301a1ade-6b5a-44bf-8b70-296cc6d2c6d4",
+                  "runId": "01a2b519-598d-7700-9069-61cebedd980a"
+                }
+              }
+            ]
+          }
+        ],
+        "propagatedNexusSerializationContext": {
+          "endpoint": "workflow-started-by-a-nexus-handler-uses-the-nexus-context-retry",
+          "service": "nexusStartedService",
+          "operation": "startWorkflow"
+        }
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T01:24:28.236090Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048790",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "workflow-started-by-a-nexus-handler-uses-the-nexus-context-retry",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T01:24:28.236868Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048793",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "73588@Tims-MacBook-Pro.local",
+        "requestId": "9fc377b4-6a32-45ff-b887-2720c51e9d16",
+        "historySizeBytes": "1929",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+68f60e641c9203b32b07926c7c08dadefb5383928501f70bc1f287a93d5f8930"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T01:24:28.261666Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048807",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "73588@Tims-MacBook-Pro.local",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+68f60e641c9203b32b07926c7c08dadefb5383928501f70bc1f287a93d5f8930"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T01:24:28.261682Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1048808",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg==",
+                "nexus-context-marker": "bmV4dXM="
+              },
+              "data": "Im5leHVzLXZhbHVlIg=="
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}
