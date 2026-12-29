@@ -1,0 +1,223 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T15:55:34.199006Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1053548",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestWorkflow1"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-failHandlerErrorMetrics-990740f6-9c73-4567-a754-f7a0cb04f910",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "ImVycm9yIg\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "200s",
+        "workflowTaskTimeout": "5s",
+        "originalExecutionRunId": "01a2bd5d-3db7-7017-a05d-d12b41effe1c",
+        "identity": "36218@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd5d-3db7-7017-a05d-d12b41effe1c",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "87393228-4246-429d-89a5-7664f0f78510"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T15:55:34.199061Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1053549",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-failHandlerErrorMetrics-990740f6-9c73-4567-a754-f7a0cb04f910",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T15:55:34.202314Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1053555",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "36218@capture-host-001.invalid",
+        "requestId": "f23ff9ef-3199-4b4a-a68b-c5ca76523d98",
+        "historySizeBytes": "436"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T15:55:34.205915Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1053559",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "36218@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T15:55:34.206129Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_SCHEDULED",
+      "taskId": "1053560",
+      "nexusOperationScheduledEventAttributes": {
+        "endpoint": "WorkflowTestNexusEndpoint-c5c8daa7-2194-4daf-b344-7a56e1177f73",
+        "service": "TestNexusService1",
+        "operation": "operation",
+        "input": {
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+          },
+          "data": "ImVycm9yIg\u003d\u003d"
+        },
+        "scheduleToCloseTimeout": "10s",
+        "workflowTaskCompletedEventId": "4",
+        "requestId": "84e7194f-9468-4ae3-ac57-a2c36936e1ef",
+        "endpointId": "cabc5df2-a82e-4dc5-9eff-9e990cf50fa9",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "0s"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-28T15:55:35.216225Z",
+      "eventType": "EVENT_TYPE_NEXUS_OPERATION_FAILED",
+      "taskId": "1053569",
+      "nexusOperationFailedEventAttributes": {
+        "scheduledEventId": "5",
+        "failure": {
+          "message": "nexus operation completed unsuccessfully",
+          "cause": {
+            "message": "java.lang.RuntimeException: exceeded invocation count",
+            "source": "JavaSDK",
+            "stackTrace": "io.nexusrpc.OperationException.failed(OperationException.java:36)\nio.temporal.workflow.nexus.OperationFailMetricTest$TestNexusServiceImpl.lambda$operation$0(OperationFailMetricTest.java:657)\nio.nexusrpc.handler.SynchronousOperationHandler.start(SynchronousOperationHandler.java:18)\nio.temporal.internal.nexus.RootNexusOperationInboundCallsInterceptor.startOperation(RootNexusOperationInboundCallsInterceptor.java:25)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingNexusOperationInboundCallsInterceptor.startOperation(TracingWorkerInterceptor.java:549)\nio.temporal.internal.nexus.TemporalInterceptorMiddleware$OperationInterceptorConverter.start(TemporalInterceptorMiddleware.java:59)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:94)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+            "cause": {
+              "message": "exceeded invocation count",
+              "source": "JavaSDK",
+              "stackTrace": "io.temporal.workflow.nexus.OperationFailMetricTest$TestNexusServiceImpl.lambda$operation$0(OperationFailMetricTest.java:657)\nio.nexusrpc.handler.SynchronousOperationHandler.start(SynchronousOperationHandler.java:18)\nio.temporal.internal.nexus.RootNexusOperationInboundCallsInterceptor.startOperation(RootNexusOperationInboundCallsInterceptor.java:25)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingNexusOperationInboundCallsInterceptor.startOperation(TracingWorkerInterceptor.java:549)\nio.temporal.internal.nexus.TemporalInterceptorMiddleware$OperationInterceptorConverter.start(TemporalInterceptorMiddleware.java:59)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:94)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+              "applicationFailureInfo": {
+                "type": "java.lang.RuntimeException"
+              }
+            },
+            "applicationFailureInfo": {
+              "type": "OperationError"
+            }
+          },
+          "nexusOperationExecutionFailureInfo": {
+            "scheduledEventId": "5",
+            "endpoint": "WorkflowTestNexusEndpoint-c5c8daa7-2194-4daf-b344-7a56e1177f73",
+            "service": "TestNexusService1",
+            "operation": "operation"
+          }
+        },
+        "requestId": "84e7194f-9468-4ae3-ac57-a2c36936e1ef"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-28T15:55:35.216247Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1053570",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "36218@capture-host-001.invalid:ab37340a-b734-4c78-b9e4-fd9de0fd6251",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-failHandlerErrorMetrics-990740f6-9c73-4567-a754-f7a0cb04f910"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-28T15:55:35.217301Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1053574",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "7",
+        "identity": "36218@capture-host-001.invalid",
+        "requestId": "c9ddbdc9-2be5-412a-b57e-429f0b6079d9",
+        "historySizeBytes": "4618"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-28T15:55:35.222211Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1053578",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "7",
+        "startedEventId": "8",
+        "identity": "36218@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-28T15:55:35.222249Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1053579",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "nexus operation completed unsuccessfully",
+          "cause": {
+            "message": "java.lang.RuntimeException: exceeded invocation count",
+            "source": "JavaSDK",
+            "stackTrace": "io.nexusrpc.OperationException.failed(OperationException.java:36)\nio.temporal.workflow.nexus.OperationFailMetricTest$TestNexusServiceImpl.lambda$operation$0(OperationFailMetricTest.java:657)\nio.nexusrpc.handler.SynchronousOperationHandler.start(SynchronousOperationHandler.java:18)\nio.temporal.internal.nexus.RootNexusOperationInboundCallsInterceptor.startOperation(RootNexusOperationInboundCallsInterceptor.java:25)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingNexusOperationInboundCallsInterceptor.startOperation(TracingWorkerInterceptor.java:549)\nio.temporal.internal.nexus.TemporalInterceptorMiddleware$OperationInterceptorConverter.start(TemporalInterceptorMiddleware.java:59)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:94)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+            "cause": {
+              "message": "exceeded invocation count",
+              "source": "JavaSDK",
+              "stackTrace": "io.temporal.workflow.nexus.OperationFailMetricTest$TestNexusServiceImpl.lambda$operation$0(OperationFailMetricTest.java:657)\nio.nexusrpc.handler.SynchronousOperationHandler.start(SynchronousOperationHandler.java:18)\nio.temporal.internal.nexus.RootNexusOperationInboundCallsInterceptor.startOperation(RootNexusOperationInboundCallsInterceptor.java:25)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingNexusOperationInboundCallsInterceptor.startOperation(TracingWorkerInterceptor.java:549)\nio.temporal.internal.nexus.TemporalInterceptorMiddleware$OperationInterceptorConverter.start(TemporalInterceptorMiddleware.java:59)\nio.nexusrpc.handler.ServiceHandler.startOperation(ServiceHandler.java:94)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.startOperation(NexusTaskHandlerImpl.java:300)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handleStartOperation(NexusTaskHandlerImpl.java:361)\nio.temporal.internal.nexus.NexusTaskHandlerImpl.handle(NexusTaskHandlerImpl.java:133)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handleNexusTask(NexusWorker.java:430)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:394)\nio.temporal.internal.worker.NexusWorker$TaskHandlerImpl.handle(NexusWorker.java:325)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+              "applicationFailureInfo": {
+                "type": "java.lang.RuntimeException"
+              }
+            },
+            "applicationFailureInfo": {
+              "type": "OperationError"
+            }
+          },
+          "nexusOperationExecutionFailureInfo": {
+            "scheduledEventId": "5",
+            "endpoint": "WorkflowTestNexusEndpoint-c5c8daa7-2194-4daf-b344-7a56e1177f73",
+            "service": "TestNexusService1",
+            "operation": "operation"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "9"
+      }
+    }
+  ]
+}

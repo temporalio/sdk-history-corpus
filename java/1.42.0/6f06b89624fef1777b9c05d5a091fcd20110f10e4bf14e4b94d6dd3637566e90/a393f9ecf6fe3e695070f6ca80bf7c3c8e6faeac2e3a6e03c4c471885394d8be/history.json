@@ -1,0 +1,473 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T14:35:04.603487Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1049094",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "CopyWorkflow"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-eachTimerBackedRetryReceivesAFreshSnapshot[includeMarkerArguments\u003dtrue]-44e7ffba-a5d3-400a-a873-e5f3bed39d56",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "InRpbWVyUmV0cnki"
+            },
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "dHJ1ZQ\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2bd13-8c1b-776a-9d13-9a9a11fe1c7e",
+        "identity": "12982@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd13-8c1b-776a-9d13-9a9a11fe1c7e",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "770d4eee-a928-4803-bcaf-617f6954511e"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T14:35:04.603526Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049095",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-eachTimerBackedRetryReceivesAFreshSnapshot[includeMarkerArguments\u003dtrue]-44e7ffba-a5d3-400a-a873-e5f3bed39d56",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T14:35:04.605496Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049100",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "12982@capture-host-001.invalid",
+        "requestId": "308e58be-dec9-4bfd-b66b-6d36c567d4f7",
+        "historySizeBytes": "569"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T14:35:04.610259Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049104",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "12982@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T14:35:04.610283Z",
+      "eventType": "EVENT_TYPE_MARKER_RECORDED",
+      "taskId": "1049105",
+      "markerRecordedEventAttributes": {
+        "markerName": "LocalActivity",
+        "details": {
+          "time": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "MTc5ODQ2ODUwNDYwNQ\u003d\u003d"
+              }
+            ]
+          },
+          "type": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "Ik11dGF0ZSI\u003d"
+              }
+            ]
+          },
+          "activityId": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "IjYxOTQ0N2MwLWZmNTYtMzNjYS1hMDNmLTZhN2NlZmNmYjU1MiI\u003d"
+              }
+            ]
+          },
+          "input": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "eyJ2YWx1ZSI6MSwibW9kZSI6InRpbWVyUmV0cnkifQ\u003d\u003d"
+              }
+            ]
+          },
+          "meta": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "eyJmaXJzdFNrZCI6MTc5ODQ2ODUwNDYwOCwiYXRwdCI6MSwiYmFja29mZiI6MS4wMDAwMDAwMDB9"
+              }
+            ]
+          }
+        },
+        "workflowTaskCompletedEventId": "4",
+        "failure": {
+          "message": "Local Activity task failed",
+          "cause": {
+            "message": "Retry after mutating the input.",
+            "source": "JavaSDK",
+            "stackTrace": "io.temporal.failure.ApplicationFailure.newFailureWithCause(ApplicationFailure.java:87)\nio.temporal.failure.ApplicationFailure.newFailure(ApplicationFailure.java:67)\nio.temporal.workflow.activityTests.LocalActivityCopyableTest$CopyActivitiesImpl.mutate(LocalActivityCopyableTest.java:363)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.activity.RootActivityInboundCallsInterceptor$POJOActivityInboundCallsInterceptor.executeActivity(RootActivityInboundCallsInterceptor.java:44)\nio.temporal.internal.activity.RootActivityInboundCallsInterceptor.execute(RootActivityInboundCallsInterceptor.java:23)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingActivityInboundCallsInterceptor.execute(TracingWorkerInterceptor.java:521)\nio.temporal.internal.activity.ActivityTaskExecutors$BaseActivityTaskExecutor.execute(ActivityTaskExecutors.java:107)\nio.temporal.internal.activity.ActivityTaskHandlerImpl.handle(ActivityTaskHandlerImpl.java:110)\nio.temporal.internal.worker.LocalActivityWorker$AttemptTaskHandlerImpl.handle(LocalActivityWorker.java:456)\nio.temporal.internal.worker.LocalActivityWorker$AttemptTaskHandlerImpl.handle(LocalActivityWorker.java:380)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+            "applicationFailureInfo": {
+              "type": "retry"
+            }
+          },
+          "activityFailureInfo": {
+            "activityType": {
+              "name": "Mutate"
+            },
+            "activityId": "619447c0-ff56-33ca-a03f-6a7cefcfb552",
+            "retryState": "RETRY_STATE_IN_PROGRESS"
+          }
+        }
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-28T14:35:04.610289Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "1049106",
+      "timerStartedEventAttributes": {
+        "timerId": "1fb1022f-95e2-3643-a6a2-37f4be0bd7f8",
+        "startToFireTimeout": "1s",
+        "workflowTaskCompletedEventId": "4"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-28T14:35:05.613124Z",
+      "eventType": "EVENT_TYPE_TIMER_FIRED",
+      "taskId": "1049110",
+      "timerFiredEventAttributes": {
+        "timerId": "1fb1022f-95e2-3643-a6a2-37f4be0bd7f8",
+        "startedEventId": "6"
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-28T14:35:05.613159Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049111",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "12982@capture-host-001.invalid:ea3f7e40-2d71-4d02-a12b-c271b716bd04",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-eachTimerBackedRetryReceivesAFreshSnapshot[includeMarkerArguments\u003dtrue]-44e7ffba-a5d3-400a-a873-e5f3bed39d56"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-28T14:35:05.617873Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049115",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "8",
+        "identity": "12982@capture-host-001.invalid",
+        "requestId": "7eb671d6-75b9-4d19-a559-f8107460281a",
+        "historySizeBytes": "3448"
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-28T14:35:05.631955Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049119",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "8",
+        "startedEventId": "9",
+        "identity": "12982@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-28T14:35:05.632012Z",
+      "eventType": "EVENT_TYPE_MARKER_RECORDED",
+      "taskId": "1049120",
+      "markerRecordedEventAttributes": {
+        "markerName": "LocalActivity",
+        "details": {
+          "input": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "eyJ2YWx1ZSI6MSwibW9kZSI6InRpbWVyUmV0cnkifQ\u003d\u003d"
+              }
+            ]
+          },
+          "meta": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "eyJmaXJzdFNrZCI6MTc5ODQ2ODUwNDYwOCwiYXRwdCI6MiwiYmFja29mZiI6MS4wMDAwMDAwMDB9"
+              }
+            ]
+          },
+          "time": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "MTc5ODQ2ODUwNTYxOQ\u003d\u003d"
+              }
+            ]
+          },
+          "type": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "Ik11dGF0ZSI\u003d"
+              }
+            ]
+          },
+          "activityId": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "ImFkNTAxMGM1LWFjZjctM2U1Mi1iZmEzLTQ1NzU3MmVjZTI5MyI\u003d"
+              }
+            ]
+          }
+        },
+        "workflowTaskCompletedEventId": "10",
+        "failure": {
+          "message": "Local Activity task failed",
+          "cause": {
+            "message": "Retry after mutating the input.",
+            "source": "JavaSDK",
+            "stackTrace": "io.temporal.failure.ApplicationFailure.newFailureWithCause(ApplicationFailure.java:87)\nio.temporal.failure.ApplicationFailure.newFailure(ApplicationFailure.java:67)\nio.temporal.workflow.activityTests.LocalActivityCopyableTest$CopyActivitiesImpl.mutate(LocalActivityCopyableTest.java:363)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.activity.RootActivityInboundCallsInterceptor$POJOActivityInboundCallsInterceptor.executeActivity(RootActivityInboundCallsInterceptor.java:44)\nio.temporal.internal.activity.RootActivityInboundCallsInterceptor.execute(RootActivityInboundCallsInterceptor.java:23)\nio.temporal.testing.internal.TracingWorkerInterceptor$TracingActivityInboundCallsInterceptor.execute(TracingWorkerInterceptor.java:521)\nio.temporal.internal.activity.ActivityTaskExecutors$BaseActivityTaskExecutor.execute(ActivityTaskExecutors.java:107)\nio.temporal.internal.activity.ActivityTaskHandlerImpl.handle(ActivityTaskHandlerImpl.java:110)\nio.temporal.internal.worker.LocalActivityWorker$AttemptTaskHandlerImpl.handle(LocalActivityWorker.java:456)\nio.temporal.internal.worker.LocalActivityWorker$AttemptTaskHandlerImpl.handle(LocalActivityWorker.java:380)\nio.temporal.internal.worker.PollTaskExecutor.lambda$process$1(PollTaskExecutor.java:84)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+            "applicationFailureInfo": {
+              "type": "retry"
+            }
+          },
+          "activityFailureInfo": {
+            "activityType": {
+              "name": "Mutate"
+            },
+            "activityId": "ad5010c5-acf7-3e52-bfa3-457572ece293",
+            "retryState": "RETRY_STATE_IN_PROGRESS"
+          }
+        }
+      }
+    },
+    {
+      "eventId": "12",
+      "eventTime": "2026-12-28T14:35:05.632105Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "1049121",
+      "timerStartedEventAttributes": {
+        "timerId": "bea6f3d1-18d2-369b-9f02-8274a72c6b93",
+        "startToFireTimeout": "1s",
+        "workflowTaskCompletedEventId": "10"
+      }
+    },
+    {
+      "eventId": "13",
+      "eventTime": "2026-12-28T14:35:06.634703Z",
+      "eventType": "EVENT_TYPE_TIMER_FIRED",
+      "taskId": "1049125",
+      "timerFiredEventAttributes": {
+        "timerId": "bea6f3d1-18d2-369b-9f02-8274a72c6b93",
+        "startedEventId": "12"
+      }
+    },
+    {
+      "eventId": "14",
+      "eventTime": "2026-12-28T14:35:06.634729Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1049126",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "12982@capture-host-001.invalid:ea3f7e40-2d71-4d02-a12b-c271b716bd04",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-eachTimerBackedRetryReceivesAFreshSnapshot[includeMarkerArguments\u003dtrue]-44e7ffba-a5d3-400a-a873-e5f3bed39d56"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "15",
+      "eventTime": "2026-12-28T14:35:06.637818Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1049130",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "14",
+        "identity": "12982@capture-host-001.invalid",
+        "requestId": "7596b38d-7d66-4091-a0c5-54a69b0b9152",
+        "historySizeBytes": "6323"
+      }
+    },
+    {
+      "eventId": "16",
+      "eventTime": "2026-12-28T14:35:06.652113Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1049134",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "14",
+        "startedEventId": "15",
+        "identity": "12982@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "17",
+      "eventTime": "2026-12-28T14:35:06.652198Z",
+      "eventType": "EVENT_TYPE_MARKER_RECORDED",
+      "taskId": "1049135",
+      "markerRecordedEventAttributes": {
+        "markerName": "LocalActivity",
+        "details": {
+          "meta": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "eyJmaXJzdFNrZCI6MTc5ODQ2ODUwNDYwOCwiYXRwdCI6MywiYmFja29mZiI6bnVsbH0\u003d"
+              }
+            ]
+          },
+          "time": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "MTc5ODQ2ODUwNjYzOA\u003d\u003d"
+              }
+            ]
+          },
+          "type": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "Ik11dGF0ZSI\u003d"
+              }
+            ]
+          },
+          "result": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "MQ\u003d\u003d"
+              }
+            ]
+          },
+          "activityId": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "ImQ4MjhjNWYwLTY5NTktMzU3Zi1iODVmLWQ1N2E0YjZiOWNiZiI\u003d"
+              }
+            ]
+          },
+          "input": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "eyJ2YWx1ZSI6MSwibW9kZSI6InRpbWVyUmV0cnkifQ\u003d\u003d"
+              }
+            ]
+          }
+        },
+        "workflowTaskCompletedEventId": "16"
+      }
+    },
+    {
+      "eventId": "18",
+      "eventTime": "2026-12-28T14:35:06.652216Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1049136",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "IjE6MSI\u003d"
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "16"
+      }
+    }
+  ]
+}

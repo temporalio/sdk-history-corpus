@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.client.nexus.StandaloneNexusBackingWorkflowTest": [
+      "cancelPropagatesToBackingWorkflow",
+      "linkForwardedToBackingWorkflowCallback"
+    ],
+    "io.temporal.client.nexus.StandaloneNexusSignalLinkingTest": [
+      "linksFlowBothDirectionsForSanoTriggeredSignal"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.client.nexus.StandaloneNexusBackingWorkflowTest",
+      "methods": [
+        "cancelPropagatesToBackingWorkflow",
+        "linkForwardedToBackingWorkflowCallback"
+      ],
+      "implementation": "CancelTargetWorkflowImpl.class",
+      "service": "CancelTargetNexusService",
+      "original_source_bytes_preserved": true,
+      "configuration": "Original default converter/worker/implementation options plus explicit effective Nexus endpoint. capturedWorkflowId is only a workflow-written test observer; no workflow decisions read it. Original cancel/backlink/signal scenario unchanged."
+    },
+    {
+      "owner": "io.temporal.client.nexus.StandaloneNexusSignalLinkingTest",
+      "methods": [
+        "linksFlowBothDirectionsForSanoTriggeredSignal"
+      ],
+      "implementation": "SanoSignalCalleeWorkflowImpl.class",
+      "service": "SanoSignalingNexusService",
+      "original_source_bytes_preserved": true,
+      "configuration": "Original default converter/worker/implementation options plus explicit effective Nexus endpoint. capturedWorkflowId is only a workflow-written test observer; no workflow decisions read it. Original cancel/backlink/signal scenario unchanged."
+    }
+  ],
+  "original_capture_source_revision": "6b2cb0a43b19ddd0b14975f5db1cc29378c970b7"
+}

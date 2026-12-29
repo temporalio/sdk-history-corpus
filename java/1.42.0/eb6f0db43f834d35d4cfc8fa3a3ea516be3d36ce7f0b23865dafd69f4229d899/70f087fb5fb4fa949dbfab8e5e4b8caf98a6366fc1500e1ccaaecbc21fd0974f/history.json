@@ -1,0 +1,105 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T16:28:58.471922Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1056959",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "ApplicationFailureWorkflow"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-workflowFailureMetricBenignApplicationError-bcf8c42f-a194-4780-b22c-35badeff5b65",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "dHJ1ZQ\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2bd7b-d2e7-7e11-a07a-f8d05955bf20",
+        "identity": "39840@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd7b-d2e7-7e11-a07a-f8d05955bf20",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "2a3df548-0d0c-4788-9528-7588c0e56561"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T16:28:58.471953Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1056960",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-workflowFailureMetricBenignApplicationError-bcf8c42f-a194-4780-b22c-35badeff5b65",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T16:28:58.473117Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1056965",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "39840@capture-host-001.invalid",
+        "requestId": "0805c263-3395-4d44-b8c0-b3534a9fd90c",
+        "historySizeBytes": "486"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T16:28:58.477352Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1056969",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "39840@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T16:28:58.477370Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1056970",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "Benign failure",
+          "source": "JavaSDK",
+          "stackTrace": "io.temporal.failure.ApplicationFailure$Builder.build(ApplicationFailure.java:344)\nio.temporal.internal.worker.WorkflowFailedMetricsTests$ApplicationFailureWorkflowImpl.execute(WorkflowFailedMetricsTests.java:118)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+          "applicationFailureInfo": {
+            "type": "BenignType",
+            "category": "APPLICATION_ERROR_CATEGORY_BENIGN"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

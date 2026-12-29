@@ -1,0 +1,201 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T17:05:43.982333Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1065370",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "execute"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testAsyncRetryOptionsChange-8a0361c6-6c1d-4b3a-92dc-263d0694c939",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "200s",
+        "workflowTaskTimeout": "5s",
+        "originalExecutionRunId": "01a2bd9d-7a2e-7514-8985-6c619b208d56",
+        "identity": "57270@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd9d-7a2e-7514-8985-6c619b208d56",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "935a79fa-49df-4415-8590-52c502354fc2"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T17:05:43.982379Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1065371",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testAsyncRetryOptionsChange-8a0361c6-6c1d-4b3a-92dc-263d0694c939",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T17:05:43.983931Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1065377",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "57270@capture-host-001.invalid",
+        "requestId": "81c072ed-ffe6-482b-8a3b-5610d30119f0",
+        "historySizeBytes": "403"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T17:05:44.143686Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1065381",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "57270@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T17:05:44.143718Z",
+      "eventType": "EVENT_TYPE_MARKER_RECORDED",
+      "taskId": "1065382",
+      "markerRecordedEventAttributes": {
+        "markerName": "MutableSideEffect",
+        "details": {
+          "data": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "eyJpbml0aWFsSW50ZXJ2YWxNaWxsaXMiOjEwMDAsImJhY2tvZmZDb2VmZmljaWVudCI6MC4wLCJtYXhpbXVtQXR0ZW1wdHMiOjIsIm1heGltdW1JbnRlcnZhbE1pbGxpcyI6MTAwMCwiZG9Ob3RSZXRyeSI6bnVsbH0\u003d"
+              }
+            ]
+          },
+          "id": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "IjhhMTA5YjdiLWEyMjQtMzFmZi05YTJjLTIxOTgwYmYzNjE1NSI\u003d"
+              }
+            ]
+          },
+          "skipCount": {
+            "payloads": [
+              {
+                "metadata": {
+                  "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+                },
+                "data": "MA\u003d\u003d"
+              }
+            ]
+          }
+        },
+        "workflowTaskCompletedEventId": "4"
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-28T17:05:44.143722Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "1065383",
+      "timerStartedEventAttributes": {
+        "timerId": "e231f260-a20a-3916-b0b4-06cc77a4ed66",
+        "startToFireTimeout": "1s",
+        "workflowTaskCompletedEventId": "4"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-28T17:05:45.146071Z",
+      "eventType": "EVENT_TYPE_TIMER_FIRED",
+      "taskId": "1065387",
+      "timerFiredEventAttributes": {
+        "timerId": "e231f260-a20a-3916-b0b4-06cc77a4ed66",
+        "startedEventId": "6"
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-28T17:05:45.146079Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1065388",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "57270@capture-host-001.invalid:5dabc8f3-b465-458f-b391-746830093ca1",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-testAsyncRetryOptionsChange-8a0361c6-6c1d-4b3a-92dc-263d0694c939"
+        },
+        "startToCloseTimeout": "5s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-28T17:05:45.147006Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1065392",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "8",
+        "identity": "57270@capture-host-001.invalid",
+        "requestId": "15d8f28a-4c04-4ee7-a12d-16ee83b7ee72",
+        "historySizeBytes": "1244"
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-28T17:05:45.168318Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1065396",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "8",
+        "startedEventId": "9",
+        "identity": "57270@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-28T17:05:45.168352Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1065397",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "simulated",
+          "source": "JavaSDK",
+          "stackTrace": "io.temporal.workflow.activityTests.AsyncRetryOptionsChangeTest$TestAsyncRetryOptionsChangeWorkflow.lambda$execute$7454f9f7$1(AsyncRetryOptionsChangeTest.java:92)\nio.temporal.internal.sync.WorkflowRetryerInternal.retryAsync(WorkflowRetryerInternal.java:138)\nio.temporal.internal.sync.WorkflowRetryerInternal.lambda$retryAsync$40038b83$1(WorkflowRetryerInternal.java:158)\nio.temporal.internal.sync.CompletablePromiseImpl.lambda$thenCompose$b358d06f$1(CompletablePromiseImpl.java:217)\nio.temporal.internal.sync.CompletablePromiseImpl.lambda$then$16b0e4cc$1(CompletablePromiseImpl.java:249)\nio.temporal.internal.sync.CompletablePromiseImpl.invokeHandlers(CompletablePromiseImpl.java:259)\nio.temporal.internal.sync.CompletablePromiseImpl.complete(CompletablePromiseImpl.java:148)\nio.temporal.internal.sync.SyncWorkflowContext.lambda$newTimer$9(SyncWorkflowContext.java:1133)\nio.temporal.internal.sync.CancellationScopeImpl.run(CancellationScopeImpl.java:99)\nio.temporal.internal.sync.EventGroupScope.lambda$run$ec535cf1$1(EventGroupScope.java:77)\nio.temporal.internal.sync.EventGroupScope.run(EventGroupScope.java:87)\nio.temporal.internal.sync.EventGroupScope.run(EventGroupScope.java:75)\nio.temporal.internal.sync.WorkflowThreadImpl$RunnableWrapper.run(WorkflowThreadImpl.java:97)\nio.temporal.worker.ActiveThreadReportingExecutor.lambda$submit$0(ActiveThreadReportingExecutor.java:34)\njava.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)\njava.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\njava.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\njava.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\njava.base/java.lang.Thread.run(Thread.java:840)\n",
+          "applicationFailureInfo": {
+            "type": "java.lang.IllegalThreadStateException"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "10"
+      }
+    }
+  ]
+}

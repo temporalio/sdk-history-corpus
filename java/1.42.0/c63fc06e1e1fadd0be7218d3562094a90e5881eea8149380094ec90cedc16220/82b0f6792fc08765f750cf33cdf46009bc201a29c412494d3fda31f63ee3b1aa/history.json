@@ -1,0 +1,261 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T16:21:34.582610Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048765",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestActivityTimeoutWorkflow"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-scheduleToCloseTimeout_twiceStartToCloseTimingOutActivity(false) [0]-1e7cb00e-12e0-4314-819c-bf44532736dc",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "NA\u003d\u003d"
+            },
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "LTE\u003d"
+            },
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "MQ\u003d\u003d"
+            },
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "LTE\u003d"
+            },
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "ZmFsc2U\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b84e-b0f6-794e-8767-d1514735106d",
+        "identity": "90363@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2b84e-b0f6-794e-8767-d1514735106d",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "794af0c4-25e2-4eb5-b45b-8dd83e8ea835"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T16:21:34.582652Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048766",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-scheduleToCloseTimeout_twiceStartToCloseTimingOutActivity(false) [0]-1e7cb00e-12e0-4314-819c-bf44532736dc",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T16:21:34.583666Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048771",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "90363@capture-host-001.invalid",
+        "requestId": "149a0e23-3f61-41c7-aa4a-382d782ec7ae",
+        "historySizeBytes": "658"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T16:21:34.586427Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048776",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "90363@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T16:21:34.586454Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "1048777",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "8d04e29b-b5a1-37e6-8db6-23465a31c36b",
+        "activityType": {
+          "name": "Execute"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-scheduleToCloseTimeout_twiceStartToCloseTimingOutActivity(false) [0]-1e7cb00e-12e0-4314-819c-bf44532736dc",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "scheduleToCloseTimeout": "4s",
+        "scheduleToStartTimeout": "4s",
+        "startToCloseTimeout": "1s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "4",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2.0,
+          "maximumInterval": "100s"
+        }
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-27T16:21:36.592947Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "1048787",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "5",
+        "identity": "90363@capture-host-001.invalid",
+        "requestId": "b4926f2c-e55c-4ec2-a4c2-ecef4dde2a68",
+        "attempt": 2,
+        "lastFailure": {
+          "message": "activity StartToClose timeout",
+          "source": "Server",
+          "timeoutFailureInfo": {
+            "timeoutType": "TIMEOUT_TYPE_START_TO_CLOSE"
+          }
+        }
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-27T16:21:37.594320Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_TIMED_OUT",
+      "taskId": "1048788",
+      "activityTaskTimedOutEventAttributes": {
+        "failure": {
+          "message": "Not enough time to schedule next retry before activity ScheduleToClose timeout, giving up retrying",
+          "source": "Server",
+          "cause": {
+            "message": "activity StartToClose timeout",
+            "source": "Server",
+            "timeoutFailureInfo": {
+              "timeoutType": "TIMEOUT_TYPE_START_TO_CLOSE"
+            }
+          },
+          "timeoutFailureInfo": {
+            "timeoutType": "TIMEOUT_TYPE_SCHEDULE_TO_CLOSE"
+          }
+        },
+        "scheduledEventId": "5",
+        "startedEventId": "6",
+        "retryState": "RETRY_STATE_TIMEOUT"
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-27T16:21:37.594337Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048789",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "90363@capture-host-001.invalid:1bdeae84-e937-4d9e-b791-a1073f1fc05b",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-scheduleToCloseTimeout_twiceStartToCloseTimingOutActivity(false) [0]-1e7cb00e-12e0-4314-819c-bf44532736dc"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-27T16:21:37.596699Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048793",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "8",
+        "identity": "90363@capture-host-001.invalid",
+        "requestId": "a15e8c8e-daf7-4b37-849d-9de90a7a4461",
+        "historySizeBytes": "1654"
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-27T16:21:37.603276Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048797",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "8",
+        "startedEventId": "9",
+        "identity": "90363@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-27T16:21:37.603335Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1048798",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "Activity task timed out",
+          "cause": {
+            "message": "Not enough time to schedule next retry before activity ScheduleToClose timeout, giving up retrying",
+            "source": "Server",
+            "cause": {
+              "message": "activity StartToClose timeout",
+              "source": "Server",
+              "timeoutFailureInfo": {
+                "timeoutType": "TIMEOUT_TYPE_START_TO_CLOSE"
+              }
+            },
+            "timeoutFailureInfo": {
+              "timeoutType": "TIMEOUT_TYPE_SCHEDULE_TO_CLOSE"
+            }
+          },
+          "activityFailureInfo": {
+            "scheduledEventId": "5",
+            "startedEventId": "6",
+            "activityType": {
+              "name": "Execute"
+            },
+            "activityId": "8d04e29b-b5a1-37e6-8db6-23465a31c36b",
+            "retryState": "RETRY_STATE_TIMEOUT"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "10"
+      }
+    }
+  ]
+}

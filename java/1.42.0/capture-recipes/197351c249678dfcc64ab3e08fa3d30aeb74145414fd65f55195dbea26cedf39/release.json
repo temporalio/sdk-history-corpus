@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.activityTests.AsyncActivityBlockingInterceptorTest": [
+      "asyncActivityAllowsInterceptorToBlockBeforeAndAfterScheduling",
+      "cancellationWhileInterceptorWaitsDoesNotScheduleActivity"
+    ],
+    "io.temporal.workflow.activityTests.AsyncRetryOptionsChangeTest": [
+      "testAsyncRetryOptionsChange"
+    ],
+    "io.temporal.workflow.activityTests.CancelActivityDeadlockTest": [
+      "shouldNotCauseDeadlock"
+    ],
+    "io.temporal.workflow.activityTests.cancellation.ActivityCancellationEventReplayTest": [
+      "workflowShouldObserveNonReplayingStateIfActivityWasCancelled"
+    ],
+    "io.temporal.workflow.activityTests.cancellation.CancellingScheduledActivityTest": [
+      "testActivityCancellationBeforeActivityIsPickedUp"
+    ],
+    "io.temporal.workflow.deadlockdetector.DeadlockBeforeActivityCallTest": [
+      "testDeadlockDetectedBeforeAnActivityCall"
+    ],
+    "io.temporal.workflow.activityTests.ActivityPollerPrefetchingTest": [
+      "verifyThatActivityIsNotPrefetchedWhenThereIsNoHandlerAvailable"
+    ],
+    "io.temporal.workflow.PayloadLimitsDisabledTest": [
+      "anOversizedActivityResultIsLeftToTheServer"
+    ],
+    "io.temporal.workflow.GrpcRetryerFunctionalTest": [
+      "contextDeadlineExpiredBeforeWorkflowFinish"
+    ],
+    "io.temporal.worker.shutdown.GracefulPollShutdownIntegrationTest": [
+      "shutdownDuringActiveTimerActivityWorkflows"
+    ],
+    "io.temporal.workflow.LongRunningWorkflowTest": [
+      "testAwaitingForWorkflowResultLongerThanLongPollTimeout"
+    ],
+    "io.temporal.workflow.LongWorkflowHistoryServerPaginationTest": [
+      "longWorkflowTriggeringServerPaginationCanFinish"
+    ],
+    "io.temporal.workflow.activityTests.cancellation.ActivityCancellationTokenIntegrationTest": [
+      "activityObservesCancellationWithoutHeartbeat"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "case_selection": "explicit_dual_pass_subset",
+  "excluded_case_results": "excluded-case-results.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.activityTests.AsyncActivityBlockingInterceptorTest",
+      "methods": [
+        "asyncActivityAllowsInterceptorToBlockBeforeAndAfterScheduling",
+        "cancellationWhileInterceptorWaitsDoesNotScheduleActivity"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          WorkerFactoryOptions.newBuilder().setWorkerInterceptors(new BlockingActivityInterceptor()).build(), io.temporal.worker.WorkerOptions.getDefaultInstance(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), TestWorkflowImpl.class, CancelBeforeSchedulingWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs. Original capture test alone sets/restores SCHEDULE_ASYNC_STUB_OPERATIONS; replay uses original recorded SDK langUsedFlags without setting candidate initialFlags. Original blocking/sleeping semantic outbound interceptor is preserved.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "87c02bb3abfdf2f3f71b922fa5526479a19c94f6e988dd7df7a6fba0d71b8e50"
+    },
+    {
+      "owner": "io.temporal.workflow.activityTests.AsyncRetryOptionsChangeTest",
+      "methods": [
+        "testAsyncRetryOptionsChange"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), io.temporal.worker.WorkerOptions.getDefaultInstance(), WorkflowImplementationOptions.newBuilder().setFailWorkflowExceptionTypes(IllegalThreadStateException.class).build(), TestAsyncRetryOptionsChangeWorkflow.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "3b3a26391b01c57227c52ee27f017c28819812c0d435cc7e985f601f16b0f53b"
+    },
+    {
+      "owner": "io.temporal.workflow.activityTests.CancelActivityDeadlockTest",
+      "methods": [
+        "shouldNotCauseDeadlock"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), WorkerOptions.newBuilder().setStickyQueueScheduleToStartTimeout(Duration.ZERO).build(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), ScheduleCancelActivityWorkflow.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "c0f7e383c1f156b9c34d7380ffc30731027600e834051200326f96c7f3592fcb"
+    },
+    {
+      "owner": "io.temporal.workflow.activityTests.cancellation.ActivityCancellationEventReplayTest",
+      "methods": [
+        "workflowShouldObserveNonReplayingStateIfActivityWasCancelled"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      activityStarted.clearSignal(); ReplayFlagReportingWorkflow.firstTimeExecutingThisCode.set(true); ReplayFlagReportingWorkflow.wasReplayingEqTrueOnFirstExecution = null;\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), io.temporal.worker.WorkerOptions.getDefaultInstance(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), ReplayFlagReportingWorkflow.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "018f2fd9b16fe9496acb33dc29a68b44edf0a13771718470e9e621a62959a8d9"
+    },
+    {
+      "owner": "io.temporal.workflow.activityTests.cancellation.CancellingScheduledActivityTest",
+      "methods": [
+        "testActivityCancellationBeforeActivityIsPickedUp"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), io.temporal.worker.WorkerOptions.getDefaultInstance(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), TestCancellationWorkflow.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "7ae11b8464f83723e310c4b7272d2297553736e1b9b8acb034e9dd286960d767"
+    },
+    {
+      "owner": "io.temporal.workflow.deadlockdetector.DeadlockBeforeActivityCallTest",
+      "methods": [
+        "testDeadlockDetectedBeforeAnActivityCall"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      EXCEPTION_CAUGHT_IN_WORKFLOW_CODE.set(null); WORKFLOW_CODE_COMPLETED.clearSignal();\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), io.temporal.worker.WorkerOptions.getDefaultInstance(), WorkflowImplementationOptions.newBuilder().setFailWorkflowExceptionTypes(Throwable.class).build(), TestDeadlockWorkflowWithActivityAfterDeadlock.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "49ee101b8dcc804f03e2ab7467ea674f5b595036514b29417f063b76359bfe8e"
+    },
+    {
+      "owner": "io.temporal.workflow.activityTests.ActivityPollerPrefetchingTest",
+      "methods": [
+        "verifyThatActivityIsNotPrefetchedWhenThereIsNoHandlerAvailable"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), WorkerOptions.newBuilder().setMaxConcurrentActivityExecutionSize(1).setMaxConcurrentActivityTaskPollers(5).build(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), TestWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "c4a9dd757fe13772d047d8ee4dc1302fb8b9af280cebbd7e124ddfa7b9042e89"
+    },
+    {
+      "owner": "io.temporal.workflow.PayloadLimitsDisabledTest",
+      "methods": [
+        "anOversizedActivityResultIsLeftToTheServer"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), WorkerOptions.newBuilder().setDisablePayloadErrorLimit(true).build(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), PayloadLimitsTest.ActivityFailureTypeWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "445f5d15e4b1a8c76edc10b47bab073f7e3796b68f86bc7f0bce97a1fd343b44"
+    },
+    {
+      "owner": "io.temporal.workflow.GrpcRetryerFunctionalTest",
+      "methods": [
+        "contextDeadlineExpiredBeforeWorkflowFinish"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), io.temporal.worker.WorkerOptions.getDefaultInstance(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), FiveSecondsSleepingWorkflow.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "fea550786fc9122d0f07eeb1ef2279741aaf0c6bbda3f2b65408319a7af39b89"
+    },
+    {
+      "owner": "io.temporal.worker.shutdown.GracefulPollShutdownIntegrationTest",
+      "methods": [
+        "shutdownDuringActiveTimerActivityWorkflows"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), io.temporal.worker.WorkerOptions.getDefaultInstance(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), LoopWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "c3a42d30b62e6970a1a1478773652e7147e1c83ba46b4ac4716ec3e7d9fdc658"
+    },
+    {
+      "owner": "io.temporal.workflow.LongRunningWorkflowTest",
+      "methods": [
+        "testAwaitingForWorkflowResultLongerThanLongPollTimeout"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), io.temporal.worker.WorkerOptions.getDefaultInstance(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), LongRunningWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "3916df8358cdc4bfdfce6897fb874647418c7fd43c20367456db01e26df8eb3a"
+    },
+    {
+      "owner": "io.temporal.workflow.LongWorkflowHistoryServerPaginationTest",
+      "methods": [
+        "longWorkflowTriggeringServerPaginationCanFinish"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      ACTIVITIES_COMPLETED.clearSignal();\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          io.temporal.client.WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(), io.temporal.worker.WorkerOptions.getDefaultInstance(), io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), TestLongHistoryWorkflow.class);\n    }\n  }",
+      "configuration": "Original explicit fixed factory/worker/implementation options and literal registrations. No original workload/timeouts changed; candidate SDK flags/debug internals never overridden. Signals/atomic fields listed in setup are observer-only, not workflow command inputs.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "9f51e02b8ec042d96bf9d17ee93bf93104a5f78365c37fefe3bc483a0818e5a4"
+    },
+    {
+      "owner": "io.temporal.workflow.activityTests.cancellation.ActivityCancellationTokenIntegrationTest",
+      "methods": [
+        "activityObservesCancellationWithoutHeartbeat"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      io.temporal.workflow.NexusServiceOptions nexus =\n          io.temporal.workflow.NexusServiceOptions.newBuilder().setEndpoint(endpoint).build();\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\")\n              .setWorkerHeartbeatInterval(Duration.ofSeconds(1)).build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkerOptions.newBuilder().setDeploymentOptions(\n              WorkerDeploymentOptions.newBuilder().setVersion(\n                  new WorkerDeploymentVersion(\"test-deployment\", \"test-build-id\")).build()).build(),\n          io.temporal.worker.WorkflowImplementationOptions.newBuilder()\n              .setDefaultNexusServiceOptions(nexus).setNexusServiceOptions(\n                  java.util.Collections.singletonMap(\"TestNexusService1\", nexus)).build(),\n          TestCancellationWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original constant unversioned deployment/build ID and one-second worker heartbeat interval, default converter and effective rule endpoint preserved. Original gRPC interceptor only copies outgoing poll requests into test lists and delegates unchanged; replay has no application poll/driver behavior.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "1447eed09373e6a65408833dd7bd8861fba7ca4cad234237f594d41acc9dc4ef"
+    }
+  ],
+  "original_capture_source_revision": "3ac14873992cc06fa372b1b5b22124d322113bea"
+}

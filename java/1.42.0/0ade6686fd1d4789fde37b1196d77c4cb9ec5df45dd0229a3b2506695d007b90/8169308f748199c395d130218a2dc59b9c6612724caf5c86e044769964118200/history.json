@@ -1,0 +1,85 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T16:51:46.260039Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1059979",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "NoArgsWorkflow"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testDeploymentOptionsArePropagatedForUnversionedWorker-f1487092-5b0b-43e1-b355-c5ec246cab01",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2bd90-b1d4-7098-8131-aca40719a378",
+        "identity": "worker1",
+        "firstExecutionRunId": "01a2bd90-b1d4-7098-8131-aca40719a378",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "b04361e4-6f46-48b6-9288-adb11f13339c",
+        "eagerExecutionAccepted": true
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T16:51:46.260089Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1059980",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testDeploymentOptionsArePropagatedForUnversionedWorker-f1487092-5b0b-43e1-b355-c5ec246cab01",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T16:51:46.260094Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1059981",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "worker1",
+        "requestId": "fadd8739-53b0-4e66-b09c-a582cecf02f1"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T16:51:46.263940Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1059986",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "worker1",
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "workerDeploymentName": "my-deployment",
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T16:51:46.263975Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "1059987",
+      "workflowExecutionCompletedEventAttributes": {
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T02:47:08.665631Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1051731",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestParentWorkflow"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testStartChildInCancelledScope-083313ce-4d60-49b2-8188-c59b11497bd2",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b565-0e79-799c-8243-8bf44074b1c9",
+        "identity": "12285@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2b565-0e79-799c-8243-8bf44074b1c9",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "c9fd0b23-845d-4398-a540-30d244ab49ed"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T02:47:08.665677Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1051732",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testStartChildInCancelledScope-083313ce-4d60-49b2-8188-c59b11497bd2",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T02:47:08.667106Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1051737",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "12285@capture-host-001.invalid",
+        "requestId": "1b92625e-21e1-413f-acc7-3ccd2d1084ac",
+        "historySizeBytes": "417"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T02:47:08.813955Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1051741",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "12285@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T02:47:08.813981Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1051742",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "execute called from a canceled scope",
+          "source": "JavaSDK",
+          "stackTrace": "java.base/java.lang.Thread.getStackTrace(Thread.java:1619)\nio.temporal.internal.sync.ChildWorkflowStubImpl.execute(ChildWorkflowStubImpl.java:74)\nio.temporal.internal.sync.ChildWorkflowInvocationHandler.invoke(ChildWorkflowInvocationHandler.java:72)\njdk.proxy3/jdk.proxy3.$Proxy40.execute(Unknown Source)\nio.temporal.internal.sync.CancellationScopeImpl.run(CancellationScopeImpl.java:99)\nio.temporal.workflow.childWorkflowTests.ChildWorkflowStartInCancelledScopeTest$TestParentWorkflowImpl.execute(ChildWorkflowStartInCancelledScopeTest.java:53)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+          "canceledFailureInfo": {
+            "details": {
+              "payloads": [
+                {
+                  "metadata": {
+                    "encoding": "YmluYXJ5L251bGw\u003d"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

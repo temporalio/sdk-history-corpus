@@ -1,0 +1,304 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T16:29:26.413745Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1057203",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "TestWorkflow1"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testChildWorkflowRetry-c7e5f03d-536d-4075-9b1a-6a27363a801e",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "IldvcmtmbG93VGVzdC10ZXN0Q2hpbGRXb3JrZmxvd1JldHJ5LWM3ZTVmMDNkLTUzNmQtNDA3NS05YjFhLTZhMjczNjNhODAxZSI\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "20s",
+        "workflowTaskTimeout": "2s",
+        "originalExecutionRunId": "01a2bd7c-400d-7b5e-9e03-d9b3d17952bf",
+        "identity": "39888@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd7c-400d-7b5e-9e03-d9b3d17952bf",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "a4b31fed-06cd-40c5-8b49-d4b6850c8724"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T16:29:26.413791Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1057204",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testChildWorkflowRetry-c7e5f03d-536d-4075-9b1a-6a27363a801e",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "2s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T16:29:26.415797Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1057210",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "39888@capture-host-001.invalid",
+        "requestId": "b6646afb-106f-4c3f-93e6-d68dafd1674b",
+        "historySizeBytes": "502"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T16:29:26.564484Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1057214",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "39888@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T16:29:26.564635Z",
+      "eventType": "EVENT_TYPE_START_CHILD_WORKFLOW_EXECUTION_INITIATED",
+      "taskId": "1057215",
+      "startChildWorkflowExecutionInitiatedEventAttributes": {
+        "namespace": "UnitTest",
+        "workflowId": "4cc0c95d-13aa-3a06-a08d-eae90a873671",
+        "workflowType": {
+          "name": "ITestChild"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testChildWorkflowRetry-c7e5f03d-536d-4075-9b1a-6a27363a801e",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "IldvcmtmbG93VGVzdC10ZXN0Q2hpbGRXb3JrZmxvd1JldHJ5LWM3ZTVmMDNkLTUzNmQtNDA3NS05YjFhLTZhMjczNjNhODAxZSI\u003d"
+            },
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "MA\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "500s",
+        "workflowTaskTimeout": "2s",
+        "parentClosePolicy": "PARENT_CLOSE_POLICY_TERMINATE",
+        "workflowTaskCompletedEventId": "4",
+        "workflowIdReusePolicy": "WORKFLOW_ID_REUSE_POLICY_ALLOW_DUPLICATE",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2.0,
+          "maximumInterval": "1s",
+          "maximumAttempts": 3
+        },
+        "header": {},
+        "namespaceId": "01a2bd12-a3f6-72d2-b9d1-3dbcd1c21f99",
+        "inheritBuildId": true
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-28T16:29:26.566721Z",
+      "eventType": "EVENT_TYPE_CHILD_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1057224",
+      "childWorkflowExecutionStartedEventAttributes": {
+        "namespace": "UnitTest",
+        "initiatedEventId": "5",
+        "workflowExecution": {
+          "workflowId": "4cc0c95d-13aa-3a06-a08d-eae90a873671",
+          "runId": "01a2bd7c-40a5-7a31-9cc3-1a80f22970f8"
+        },
+        "workflowType": {
+          "name": "ITestChild"
+        },
+        "header": {},
+        "namespaceId": "01a2bd12-a3f6-72d2-b9d1-3dbcd1c21f99"
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-28T16:29:26.566727Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1057225",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "39888@capture-host-001.invalid:b21334ff-f474-409d-b426-9c3623e700f5",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-testChildWorkflowRetry-c7e5f03d-536d-4075-9b1a-6a27363a801e"
+        },
+        "startToCloseTimeout": "2s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-28T16:29:26.567375Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1057233",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "7",
+        "identity": "39888@capture-host-001.invalid",
+        "requestId": "c3ff7cb4-509a-4d86-90f2-982853655576",
+        "historySizeBytes": "1432"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-28T16:29:26.584430Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1057241",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "7",
+        "startedEventId": "8",
+        "identity": "39888@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-28T16:29:28.656562Z",
+      "eventType": "EVENT_TYPE_CHILD_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1057334",
+      "childWorkflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "simulated failure",
+          "source": "JavaSDK",
+          "stackTrace": "io.temporal.failure.ApplicationFailure.newFailureWithCause(ApplicationFailure.java:87)\nio.temporal.failure.ApplicationFailure.newFailure(ApplicationFailure.java:67)\nio.temporal.workflow.shared.TestWorkflows$AngryChild.execute(TestWorkflows.java:253)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+          "applicationFailureInfo": {
+            "type": "test"
+          }
+        },
+        "namespace": "UnitTest",
+        "workflowExecution": {
+          "workflowId": "4cc0c95d-13aa-3a06-a08d-eae90a873671",
+          "runId": "b944f110-784c-488b-85b7-f0e0ff6b4aaa"
+        },
+        "workflowType": {
+          "name": "ITestChild"
+        },
+        "initiatedEventId": "5",
+        "startedEventId": "6",
+        "retryState": "RETRY_STATE_MAXIMUM_ATTEMPTS_REACHED",
+        "namespaceId": "01a2bd12-a3f6-72d2-b9d1-3dbcd1c21f99"
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-28T16:29:28.657407Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1057335",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "39888@capture-host-001.invalid:b21334ff-f474-409d-b426-9c3623e700f5",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "WorkflowTest-testChildWorkflowRetry-c7e5f03d-536d-4075-9b1a-6a27363a801e"
+        },
+        "startToCloseTimeout": "2s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "12",
+      "eventTime": "2026-12-28T16:29:28.658490Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1057339",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "11",
+        "identity": "39888@capture-host-001.invalid",
+        "requestId": "464329b1-ebea-4bbd-919c-29630deab98a",
+        "historySizeBytes": "3042"
+      }
+    },
+    {
+      "eventId": "13",
+      "eventTime": "2026-12-28T16:29:28.666243Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1057343",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "11",
+        "startedEventId": "12",
+        "identity": "39888@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "14",
+      "eventTime": "2026-12-28T16:29:28.666262Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1057344",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "source": "JavaSDK",
+          "stackTrace": "java.base/java.lang.Thread.getStackTrace(Thread.java:1619)\nio.temporal.internal.sync.ChildWorkflowStubImpl.execute(ChildWorkflowStubImpl.java:74)\nio.temporal.internal.sync.ChildWorkflowInvocationHandler.invoke(ChildWorkflowInvocationHandler.java:72)\njdk.proxy3/jdk.proxy3.$Proxy45.execute(Unknown Source)\nio.temporal.workflow.childWorkflowTests.ChildWorkflowRetryTest$TestChildWorkflowRetryWorkflow.execute(ChildWorkflowRetryTest.java:137)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+          "cause": {
+            "message": "simulated failure",
+            "source": "JavaSDK",
+            "stackTrace": "io.temporal.failure.ApplicationFailure.newFailureWithCause(ApplicationFailure.java:87)\nio.temporal.failure.ApplicationFailure.newFailure(ApplicationFailure.java:67)\nio.temporal.workflow.shared.TestWorkflows$AngryChild.execute(TestWorkflows.java:253)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+            "applicationFailureInfo": {
+              "type": "test"
+            }
+          },
+          "childWorkflowExecutionFailureInfo": {
+            "namespace": "UnitTest",
+            "workflowExecution": {
+              "workflowId": "4cc0c95d-13aa-3a06-a08d-eae90a873671",
+              "runId": "b944f110-784c-488b-85b7-f0e0ff6b4aaa"
+            },
+            "workflowType": {
+              "name": "ITestChild"
+            },
+            "initiatedEventId": "5",
+            "startedEventId": "6",
+            "retryState": "RETRY_STATE_MAXIMUM_ATTEMPTS_REACHED"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "13"
+      }
+    }
+  ]
+}

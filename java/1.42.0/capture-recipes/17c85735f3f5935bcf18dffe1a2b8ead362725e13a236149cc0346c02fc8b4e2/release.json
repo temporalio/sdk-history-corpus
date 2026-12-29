@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.nexus.OperationInputDeserializationFailTest": [
+      "inputDeserializationFailureIsNonRetryableBadRequest"
+    ],
+    "io.temporal.workflow.nexus.SyncClientOperationTest": [
+      "syncClientOperationSuccess",
+      "syncClientOperationFail"
+    ],
+    "io.temporal.workflow.nexus.AsyncWorkflowOperationTest": [
+      "testWorkflowOperation"
+    ],
+    "io.temporal.workflow.nexus.ParallelWorkflowOperationTest": [
+      "testParallelOperations"
+    ],
+    "io.temporal.workflow.nexus.TerminateWorkflowAsyncOperationTest": [
+      "terminateAsyncOperation"
+    ],
+    "io.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest": [
+      "handlerExceptionKeepsItsErrorType",
+      "nonRetryableApplicationFailureBecomesNonRetryableInternal",
+      "retryableApplicationFailureIsRetried",
+      "nonRetryablePayloadValidationErrorBecomesNonRetryableBadRequest",
+      "retryablePayloadValidationErrorIsRetried",
+      "codecFailureIsRetried"
+    ],
+    "io.temporal.workflow.nexus.TemporalOperationAnnotationTest": [
+      "workflowRunSugar_endToEnd",
+      "syncSugar_endToEnd",
+      "mixedClass_bothOperationsReachable",
+      "directReturn_serializesDeclaredOutput",
+      "directReturn_nullOutputReachesCaller",
+      "directReturn_propagatesOperationFailure"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "case_selection": "explicit_dual_pass_subset",
+  "excluded_case_results": "excluded-case-results.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.nexus.OperationInputDeserializationFailTest",
+      "methods": [
+        "inputDeserializationFailureIsNonRetryableBadRequest"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      return io.temporal.testing.internal.history.NexusReplaySessions.create(\n          endpoint, \"TestNexusService2\", TestNexus.class);\n    }\n  }",
+      "configuration": "Original literal workflow registrations and default converter/worker options. Effective rule endpoint explicit; any BaseNexusTest endpoint computation remains inside unchanged original workflow code. Original optional failure-format property left unset; diagnostic counters/metrics never drive workflow decisions.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "321921d60e5f8402223e475c5f653a0074a90d59b951467e27ffe6b7fffd6ca6"
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.SyncClientOperationTest",
+      "methods": [
+        "syncClientOperationSuccess",
+        "syncClientOperationFail"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      return io.temporal.testing.internal.history.NexusReplaySessions.create(\n          endpoint, \"TestNexusService1\", TestNexus.class);\n    }\n  }",
+      "configuration": "Original literal workflow registrations and default converter/worker options. Effective rule endpoint explicit; any BaseNexusTest endpoint computation remains inside unchanged original workflow code. Original optional failure-format property left unset; diagnostic counters/metrics never drive workflow decisions.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "7c3d2d5d494bd0571a438c36a74d0d8704520f6d9590a11dda46531a3bca933c"
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.AsyncWorkflowOperationTest",
+      "methods": [
+        "testWorkflowOperation"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      return io.temporal.testing.internal.history.NexusReplaySessions.create(\n          endpoint, \"TestNexusService1\", TestNexus.class, TestOperationWorkflow.class);\n    }\n  }",
+      "configuration": "Original literal workflow registrations and default converter/worker options. Effective rule endpoint explicit; any BaseNexusTest endpoint computation remains inside unchanged original workflow code. Original optional failure-format property left unset; diagnostic counters/metrics never drive workflow decisions.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "a51a66439dccede7947a78f9c8214dcc3797cf4aa36014c8b878d39a0735b7b3"
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.ParallelWorkflowOperationTest",
+      "methods": [
+        "testParallelOperations"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      return io.temporal.testing.internal.history.NexusReplaySessions.create(\n          endpoint, \"TestNexusService1\", TestNexus.class, TestOperationWorkflow.class);\n    }\n  }",
+      "configuration": "Original literal workflow registrations and default converter/worker options. Effective rule endpoint explicit; any BaseNexusTest endpoint computation remains inside unchanged original workflow code. Original optional failure-format property left unset; diagnostic counters/metrics never drive workflow decisions.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "075fa67b418c270ce8088da8c041e88ba15a83aba1dbcdcc00202d8793b60cde"
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.TerminateWorkflowAsyncOperationTest",
+      "methods": [
+        "terminateAsyncOperation"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      return io.temporal.testing.internal.history.NexusReplaySessions.create(\n          endpoint, \"TestNexusService\", TestNexus.class, AsyncWorkflowOperationTest.TestOperationWorkflow.class);\n    }\n  }",
+      "configuration": "Original literal workflow registrations and default converter/worker options. Effective rule endpoint explicit; any BaseNexusTest endpoint computation remains inside unchanged original workflow code. Original optional failure-format property left unset; diagnostic counters/metrics never drive workflow decisions.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "4ab871913412d8f1580135defdc3fc0db5f66706af6eb6a0aca2eaee941d86f0"
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.OperationInputDeserializationErrorPropagationTest",
+      "methods": [
+        "handlerExceptionKeepsItsErrorType",
+        "nonRetryableApplicationFailureBecomesNonRetryableInternal",
+        "retryableApplicationFailureIsRetried",
+        "nonRetryablePayloadValidationErrorBecomesNonRetryableBadRequest",
+        "retryablePayloadValidationErrorIsRetried",
+        "codecFailureIsRetried"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      deserializeAttempts.set(0); operationInvocations.set(0);\n      NexusServiceOptions nexus = NexusServiceOptions.newBuilder().setEndpoint(endpoint).build();\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\")\n              .setDataConverter(new PoisonInputDataConverter()).build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          io.temporal.worker.WorkerOptions.getDefaultInstance(),\n          io.temporal.worker.WorkflowImplementationOptions.newBuilder()\n              .setDefaultNexusServiceOptions(nexus)\n              .setNexusServiceOptions(Collections.singletonMap(\"PoisonInputService\", nexus)).build(),\n          TestNexus.class);\n    }\n  }",
+      "configuration": "Original PoisonInputDataConverter class and explicit endpoint/service map retained, not default-converter substitution. Counters only observe Nexus deserialization/handler execution and test assertions, not workflow command generation.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "e39aad784cbe0302fac2d6d867f6bb0ac327b721b8fc74b398c09856c279181c"
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.TemporalOperationAnnotationTest",
+      "methods": [
+        "workflowRunSugar_endToEnd",
+        "syncSugar_endToEnd",
+        "mixedClass_bothOperationsReachable",
+        "directReturn_serializesDeclaredOutput",
+        "directReturn_nullOutputReachesCaller",
+        "directReturn_propagatesOperationFailure"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      NexusServiceOptions nexus = NexusServiceOptions.newBuilder().setEndpoint(endpoint).build();\n      java.util.Map<String, NexusServiceOptions> services = new java.util.HashMap<>();\n      services.put(\"SugarService\", nexus); services.put(\"SyncSugarService\", nexus);\n      services.put(\"MixedService\", nexus); services.put(\"DirectService\", nexus);\n      return io.temporal.testing.internal.history.ReplaySessions.withOptions(\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          io.temporal.worker.WorkflowImplementationOptions.newBuilder()\n              .setDefaultNexusServiceOptions(nexus).setNexusServiceOptions(services).build(),\n          SugarCaller.class, MixedCaller.class, SugarTargetWorkflowImpl.class, DirectCaller.class);\n    }\n  }",
+      "configuration": "All four original service endpoint-map entries and original literal workflow registrations explicitly reconstructed; no service-name inference. Original default converter and worker options.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "d7bc75b960179910c1f2c8de1e4c8bad6b770bf2ee2fcf20e53d3d23f5beb23d"
+    }
+  ],
+  "original_capture_source_revision": "1ac36d1f23b9432c6c07a476094e43ecd978c5a7"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.functional.serialization.WorkflowIdSignedPayloadsTest": [
+      "testSimpleWorkflowWithAnActivity",
+      "testSimpleWorkflowWithMemo",
+      "testDynamicWorkflow"
+    ],
+    "io.temporal.workflow.failure.WorkflowFailureGetVersionTest": [
+      "getVersionAndException"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "case_selection": "all_raw_cases_dual_pass",
+  "excluded_case_results": null,
+  "source_audit": [
+    {
+      "owner": "io.temporal.functional.serialization.WorkflowIdSignedPayloadsTest",
+      "methods": [
+        "testSimpleWorkflowWithAnActivity",
+        "testSimpleWorkflowWithMemo",
+        "testDynamicWorkflow"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\")\n              .setDataConverter(codecDataConverter)\n              .setContextPropagators(Collections.singletonList(new HeaderContext())).build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          io.temporal.worker.WorkerOptions.getDefaultInstance(),\n          io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(),\n          SimpleWorkflowWithAnActivity.class, TestWorkflowWithCronScheduleImpl.class,\n          DynamicWorkflowImpl.class, WorkflowWithQuery.class);\n    }\n  }",
+      "configuration": "Original codecDataConverter including failure-attribute encoding and original HeaderContext (encodeHeaders=true) preserved. Codec uses original serialization context/bytes; no decoder substitution. Original TestName/rule order unchanged; exact host-owned final outcome required. Embedded-only cron/static workflow-task-retry cases excluded separately, never opted in.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "ff1cb3a5c4fbd5cb0426bee68ab466def1ef0aca16e28a47ac42733591420f9d"
+    },
+    {
+      "owner": "io.temporal.workflow.failure.WorkflowFailureGetVersionTest",
+      "methods": [
+        "getVersionAndException"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.defaults(TestWorkflowGetVersionAndException.class);\n    }\n  }",
+      "configuration": "Original default options and getVersion-then-RuntimeException task body; original diagnostic TestName preserved. Expected original failed-task observation/final termination is not rewritten; actual collector must report zero cases if no workflow task completed.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "24e8a7af824ddc020cf17f7cb8295cb0afbe27f92c2e120c596a30c1039c3310"
+    }
+  ],
+  "original_capture_source_revision": "625e2cddf7a8ee34478a59ae6a937bfa3c64efc4"
+}

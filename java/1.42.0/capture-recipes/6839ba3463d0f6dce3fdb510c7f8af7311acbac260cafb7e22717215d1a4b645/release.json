@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.client.functional.MetricsTest": [
+      "testSynchronousStartAndGetResult",
+      "testAsynchronousStartAndGetResult",
+      "testWorkflowSuccess",
+      "testWorkflowFailure",
+      "testWorkflowCancel",
+      "testWorkflowContinueAsNew",
+      "testUnhandledCommand",
+      "testLongRequestMetricsHaveConsistentTagKeysForUpdates"
+    ],
+    "io.temporal.client.ListWorkflowExecutionsInterceptorTest": [
+      "listExecutions_isIntercepted"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.client.functional.MetricsTest",
+      "methods": [
+        "testSynchronousStartAndGetResult",
+        "testAsynchronousStartAndGetResult",
+        "testWorkflowSuccess",
+        "testWorkflowFailure",
+        "testWorkflowCancel",
+        "testWorkflowContinueAsNew",
+        "testUnhandledCommand",
+        "testLongRequestMetricsHaveConsistentTagKeysForUpdates"
+      ],
+      "implementations": "QuicklyCompletingWorkflowImpl.class, MultiScenarioWorkflowImpl.class, UpdatableWorkflowImpl.class",
+      "original_source_bytes_preserved": true,
+      "configuration": "Original default converter/worker/implementation options and literal registrations. Metrics registry only observes test outcomes; workflow never reads registry. Local activity callback is original activity-only state and is not executed during replay. Original list interceptor only observes list RPC, not workflow command semantics."
+    },
+    {
+      "owner": "io.temporal.client.ListWorkflowExecutionsInterceptorTest",
+      "methods": [
+        "listExecutions_isIntercepted"
+      ],
+      "implementations": "TestWorkflows.DoNothingNoArgsWorkflow.class",
+      "original_source_bytes_preserved": true,
+      "configuration": "Original default converter/worker/implementation options and literal registrations. Metrics registry only observes test outcomes; workflow never reads registry. Local activity callback is original activity-only state and is not executed during replay. Original list interceptor only observes list RPC, not workflow command semantics."
+    }
+  ],
+  "original_capture_source_revision": "882191622bd4de4840d4b2944cc199a5d26a6241"
+}

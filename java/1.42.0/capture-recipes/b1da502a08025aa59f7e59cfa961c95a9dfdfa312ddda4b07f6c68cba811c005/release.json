@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.opentracing.AsyncChildWorkflowTest": [
+      "asyncChildWFCorrectSpanStructureAndBaggagePropagation"
+    ],
+    "io.temporal.opentracing.AsyncLambdaTest": [
+      "asyncLambdaCorrectSpanStructureAndBaggagePropagation"
+    ],
+    "io.temporal.opentracing.ContinueAsNewTest": [
+      "continueAsNewCorrectSpanStructureAndBaggagePropagation"
+    ],
+    "io.temporal.opentracing.LocalActivityTest": [
+      "testLocalActivity"
+    ],
+    "io.temporal.opentracing.SignalWithStartTest": [
+      "signalWithStart"
+    ],
+    "io.temporal.opentracing.UpdateWithStartTest": [
+      "updateWithStart"
+    ],
+    "io.temporal.opentracing.SpanContextPropagationTest": [
+      "testBaggageItemPropagationToActivity"
+    ],
+    "io.temporal.opentracing.GlobalTracerTest": [
+      "testTrivialWorkflowWithGlobalTracer"
+    ],
+    "io.temporal.opentracing.integration.JaegerTest": [
+      "trivialTest"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java",
+    "contrib/temporal-opentracing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [
+    "temporal-opentracing"
+  ],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.opentracing.AsyncChildWorkflowTest",
+      "methods": [
+        "asyncChildWFCorrectSpanStructureAndBaggagePropagation"
+      ],
+      "implementations": "ParentWorkflowImpl.class, ChildWorkflowImpl.class",
+      "tracer_binding": "static",
+      "original_encoded_header_codec": false,
+      "original_source_bytes_preserved": true,
+      "configuration": "Exact original TEXT_MAP MockTracer or in-memory Jaeger tracer, original client/worker tracing interceptors and encoded-header converter. Static workflow tracer reads use original class tracer, not an unrelated replacement."
+    },
+    {
+      "owner": "io.temporal.opentracing.AsyncLambdaTest",
+      "methods": [
+        "asyncLambdaCorrectSpanStructureAndBaggagePropagation"
+      ],
+      "implementations": "WorkflowImpl.class",
+      "tracer_binding": "static",
+      "original_encoded_header_codec": false,
+      "original_source_bytes_preserved": true,
+      "configuration": "Exact original TEXT_MAP MockTracer or in-memory Jaeger tracer, original client/worker tracing interceptors and encoded-header converter. Static workflow tracer reads use original class tracer, not an unrelated replacement."
+    },
+    {
+      "owner": "io.temporal.opentracing.ContinueAsNewTest",
+      "methods": [
+        "continueAsNewCorrectSpanStructureAndBaggagePropagation"
+      ],
+      "implementations": "WorkflowImpl.class",
+      "tracer_binding": "static",
+      "original_encoded_header_codec": false,
+      "original_source_bytes_preserved": true,
+      "configuration": "Exact original TEXT_MAP MockTracer or in-memory Jaeger tracer, original client/worker tracing interceptors and encoded-header converter. Static workflow tracer reads use original class tracer, not an unrelated replacement."
+    },
+    {
+      "owner": "io.temporal.opentracing.LocalActivityTest",
+      "methods": [
+        "testLocalActivity"
+      ],
+      "implementations": "WorkflowImpl.class",
+      "tracer_binding": "fresh",
+      "original_encoded_header_codec": false,
+      "original_source_bytes_preserved": true,
+      "configuration": "Exact original TEXT_MAP MockTracer or in-memory Jaeger tracer, original client/worker tracing interceptors and encoded-header converter. Static workflow tracer reads use original class tracer, not an unrelated replacement."
+    },
+    {
+      "owner": "io.temporal.opentracing.SignalWithStartTest",
+      "methods": [
+        "signalWithStart"
+      ],
+      "implementations": "WorkflowImpl.class",
+      "tracer_binding": "static",
+      "original_encoded_header_codec": true,
+      "original_source_bytes_preserved": true,
+      "configuration": "Exact original TEXT_MAP MockTracer or in-memory Jaeger tracer, original client/worker tracing interceptors and encoded-header converter. Static workflow tracer reads use original class tracer, not an unrelated replacement."
+    },
+    {
+      "owner": "io.temporal.opentracing.UpdateWithStartTest",
+      "methods": [
+        "updateWithStart"
+      ],
+      "implementations": "WorkflowImpl.class",
+      "tracer_binding": "static",
+      "original_encoded_header_codec": true,
+      "original_source_bytes_preserved": true,
+      "configuration": "Exact original TEXT_MAP MockTracer or in-memory Jaeger tracer, original client/worker tracing interceptors and encoded-header converter. Static workflow tracer reads use original class tracer, not an unrelated replacement."
+    },
+    {
+      "owner": "io.temporal.opentracing.SpanContextPropagationTest",
+      "methods": [
+        "testBaggageItemPropagationToActivity"
+      ],
+      "implementations": "WorkflowImpl.class",
+      "tracer_binding": "static",
+      "original_encoded_header_codec": true,
+      "original_source_bytes_preserved": true,
+      "configuration": "Exact original TEXT_MAP MockTracer or in-memory Jaeger tracer, original client/worker tracing interceptors and encoded-header converter. Static workflow tracer reads use original class tracer, not an unrelated replacement."
+    },
+    {
+      "owner": "io.temporal.opentracing.GlobalTracerTest",
+      "methods": [
+        "testTrivialWorkflowWithGlobalTracer"
+      ],
+      "implementations": "WorkflowImpl.class",
+      "tracer_binding": "global",
+      "original_encoded_header_codec": false,
+      "original_source_bytes_preserved": true,
+      "configuration": "Exact original TEXT_MAP MockTracer or in-memory Jaeger tracer, original client/worker tracing interceptors and encoded-header converter. Static workflow tracer reads use original class tracer, not an unrelated replacement."
+    },
+    {
+      "owner": "io.temporal.opentracing.integration.JaegerTest",
+      "methods": [
+        "trivialTest"
+      ],
+      "implementations": "WorkflowImpl.class",
+      "tracer_binding": "jaeger",
+      "original_encoded_header_codec": false,
+      "original_source_bytes_preserved": true,
+      "configuration": "Exact original TEXT_MAP MockTracer or in-memory Jaeger tracer, original client/worker tracing interceptors and encoded-header converter. Static workflow tracer reads use original class tracer, not an unrelated replacement."
+    }
+  ],
+  "original_capture_source_revision": "c8e16be05dd250712bd5f38ba07cc18f52d74921"
+}

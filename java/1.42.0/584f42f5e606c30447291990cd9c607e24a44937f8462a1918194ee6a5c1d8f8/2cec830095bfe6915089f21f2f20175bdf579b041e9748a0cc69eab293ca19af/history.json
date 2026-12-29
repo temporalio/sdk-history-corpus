@@ -1,0 +1,110 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-28T16:12:18.693653Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1055868",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "workflowFoo"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-testDynamicWorkflowFailure-5e5ab012-d0b7-4ceb-a746-0f0ee921d3ef",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "InN0YXJ0QXJnMCI\u003d"
+            },
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "dHJ1ZQ\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2bd6c-9185-79f2-b5ad-a9dce26b6c4a",
+        "identity": "38174@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2bd6c-9185-79f2-b5ad-a9dce26b6c4a",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "9967f747-e4aa-482b-bb06-dffc6798b8ca"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-28T16:12:18.693696Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1055869",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-testDynamicWorkflowFailure-5e5ab012-d0b7-4ceb-a746-0f0ee921d3ef",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-28T16:12:18.698667Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1055874",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "38174@capture-host-001.invalid",
+        "requestId": "c06b42b9-4269-4419-8772-c76430518485",
+        "historySizeBytes": "475"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-28T16:12:18.703475Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1055878",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "38174@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-28T16:12:18.703497Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1055879",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "Simulated failure",
+          "source": "JavaSDK",
+          "stackTrace": "io.temporal.failure.ApplicationFailure.newFailureWithCause(ApplicationFailure.java:87)\nio.temporal.failure.ApplicationFailure.newFailure(ApplicationFailure.java:67)\nio.temporal.workflow.DynamicWorkflowTest$DynamicWorkflowImpl.execute(DynamicWorkflowTest.java:53)\nio.temporal.internal.sync.DynamicSyncWorkflowDefinition$RootWorkflowInboundCallsInterceptor.execute(DynamicSyncWorkflowDefinition.java:101)\nio.temporal.common.interceptors.WorkflowInboundCallsInterceptorBase.execute(WorkflowInboundCallsInterceptorBase.java:20)\nio.temporal.internal.sync.DynamicSyncWorkflowDefinition.execute(DynamicSyncWorkflowDefinition.java:54)\n",
+          "applicationFailureInfo": {
+            "type": "simulated"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.ExceptionPropagationTest": [
+      "testExceptionPropagation"
+    ],
+    "io.temporal.workflow.BinaryChecksumSetWhenTaskCompletedTest": [
+      "testBinaryChecksumSetWhenTaskCompleted"
+    ],
+    "io.temporal.workflow.EventGroupsCodecTest": [
+      "labelIsCodecEncodedAndIdIsNot"
+    ],
+    "io.temporal.workflow.WorkflowMetadataTest": [
+      "testGetMetadata"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "case_selection": "all_raw_cases_dual_pass",
+  "excluded_case_results": null,
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.ExceptionPropagationTest",
+      "methods": [
+        "testExceptionPropagation"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withOptions(\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkflowImplementationOptions.newBuilder()\n              .setFailWorkflowExceptionTypes(NumberFormatException.class, FileNotFoundException.class).build(),\n          ThrowingChild.class, TestExceptionPropagationImpl.class);\n    }\n  }",
+      "configuration": "Original NumberFormatException/FileNotFoundException failure policy and both child/parent registrations.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "4cd797c83dbda15e99a3e85c5338a3df9fe08489c5a14a12d2177fccbbe31593"
+    },
+    {
+      "owner": "io.temporal.workflow.BinaryChecksumSetWhenTaskCompletedTest",
+      "methods": [
+        "testBinaryChecksumSetWhenTaskCompleted"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkerOptions.newBuilder().setBuildId(BINARY_CHECKSUM).build(),\n          io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), SimpleTestWorkflow.class);\n    }\n  }",
+      "configuration": "Original fixed testChecksum build ID, default versioning=false, original options and workflow. Original test records an open workflow prefix, not a synthesized completion.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "3f7975516721b0a598385ca9fa0a629f6e79b8aec0147178bf966c5a97641b6c"
+    },
+    {
+      "owner": "io.temporal.workflow.EventGroupsCodecTest",
+      "methods": [
+        "labelIsCodecEncodedAndIdIsNot"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").setDataConverter(\n              new CodecDataConverter(DefaultDataConverter.STANDARD_INSTANCE,\n                  Collections.singletonList(new CodecDataConverterTest.PrefixPayloadCodec()))).build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          io.temporal.worker.WorkerOptions.getDefaultInstance(),\n          io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), LabelPayloadWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original stateless PrefixPayloadCodec and exact DefaultDataConverter constructor/failure-attribute flag, default worker options and literal workflow registration. No payload/metadata rewriting.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "71fc132284091bfb8887a46e2659967a57ae6dd424e89c4fb792d1de669ebf29"
+    },
+    {
+      "owner": "io.temporal.workflow.WorkflowMetadataTest",
+      "methods": [
+        "testGetMetadata"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\").setDataConverter(\n              new CodecDataConverter(DefaultDataConverter.newDefaultInstance(),\n                  Collections.singletonList(new CodecDataConverterTest.PrefixPayloadCodec()), true)).build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          io.temporal.worker.WorkerOptions.getDefaultInstance(),\n          io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(), TestWorkflowWithMetadataImpl.class);\n    }\n  }",
+      "configuration": "Original stateless PrefixPayloadCodec and exact DefaultDataConverter constructor/failure-attribute flag, default worker options and literal workflow registration. No payload/metadata rewriting.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "22cc3e4d2fae2a9552a4b3eef28ae71a0dcc5d0d3ff230ac991a635e0c8933ac"
+    }
+  ],
+  "original_capture_source_revision": "f16dfaa037d291803224f658e0b06e45cabf32d2"
+}

@@ -1,0 +1,104 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-27T14:45:04.602046Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "1048639",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "HelloWorkflow"
+        },
+        "taskQueue": {
+          "name": "WorkflowTest-extensionShouldLaunchTestEnvironmentWithWorkflowImplementationOptions(HelloWorkflow)-[engine:junit-jupiter]/[class:io.temporal.testing.junit5.testWorkflowImplementationOptions.TestWorkflowImplementationOptionsMain]/[method:extensionShouldLaunchTestEnvironmentWithWorkflowImplementationOptions(io.temporal.testing.junit5.testWorkflowImplementationOptions.TestWorkflowImplementationOptionsCommon$HelloWorkflow)]",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg\u003d\u003d"
+              },
+              "data": "IldvcmxkIg\u003d\u003d"
+            }
+          ]
+        },
+        "workflowExecutionTimeout": "0s",
+        "workflowRunTimeout": "0s",
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a2b7f6-57da-70af-bc44-30f88ee43d66",
+        "identity": "64376@capture-host-001.invalid",
+        "firstExecutionRunId": "01a2b7f6-57da-70af-bc44-30f88ee43d66",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "7caa3378-619f-4f71-83cc-d49babf9be25"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-27T14:45:04.602100Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "1048640",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "WorkflowTest-extensionShouldLaunchTestEnvironmentWithWorkflowImplementationOptions(HelloWorkflow)-[engine:junit-jupiter]/[class:io.temporal.testing.junit5.testWorkflowImplementationOptions.TestWorkflowImplementationOptionsMain]/[method:extensionShouldLaunchTestEnvironmentWithWorkflowImplementationOptions(io.temporal.testing.junit5.testWorkflowImplementationOptions.TestWorkflowImplementationOptionsCommon$HelloWorkflow)]",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-27T14:45:04.604310Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "1048645",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "64376@capture-host-001.invalid",
+        "requestId": "7d19b7ba-ed5c-4187-aaa5-7f62729c3f82",
+        "historySizeBytes": "1139"
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-27T14:45:04.793116Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "1048649",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "64376@capture-host-001.invalid",
+        "workerVersion": {},
+        "sdkMetadata": {
+          "langUsedFlags": [
+            1,
+            3
+          ],
+          "sdkName": "temporal-java",
+          "sdkVersion": "1.42.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-27T14:45:04.793143Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_FAILED",
+      "taskId": "1048650",
+      "workflowExecutionFailedEventAttributes": {
+        "failure": {
+          "message": "Hello World",
+          "source": "JavaSDK",
+          "stackTrace": "io.temporal.testing.junit5.testWorkflowImplementationOptions.TestWorkflowImplementationOptionsCommon$HelloWorkflowImpl.sayHello(TestWorkflowImplementationOptionsCommon.java:34)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\njava.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\njava.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\njava.base/java.lang.reflect.Method.invoke(Method.java:569)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation$RootWorkflowInboundCallsInterceptor.execute(POJOWorkflowImplementationFactory.java:417)\nio.temporal.internal.sync.POJOWorkflowImplementationFactory$POJOWorkflowImplementation.execute(POJOWorkflowImplementationFactory.java:361)\n",
+          "applicationFailureInfo": {
+            "type": "io.temporal.testing.junit5.testWorkflowImplementationOptions.TestWorkflowImplementationOptionsCommon$TestException"
+          }
+        },
+        "retryState": "RETRY_STATE_RETRY_POLICY_NOT_SET",
+        "workflowTaskCompletedEventId": "4"
+      }
+    }
+  ]
+}

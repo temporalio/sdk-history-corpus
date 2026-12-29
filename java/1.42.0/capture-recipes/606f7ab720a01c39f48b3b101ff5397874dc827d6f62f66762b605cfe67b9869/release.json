@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.updateTest.UpdateExceptionWrappedTest": [
+      "testUpdateStart"
+    ],
+    "io.temporal.workflow.updateTest.UpdateWithSignalAndQueryTest": [
+      "testUpdateWithSignal",
+      "testSpeculativeUpdateWithSignal"
+    ],
+    "io.temporal.workflow.updateTest.UpdateTest": [
+      "testUpdateIntercepted"
+    ],
+    "io.temporal.workflow.signalTests.SignalExternalWorkflowFailureTest": [
+      "testSignalExternalWorkflowFailure"
+    ],
+    "io.temporal.workflow.queryTests.WaitingWorkflowQueryTest": [
+      "query"
+    ],
+    "io.temporal.workflow.queryTests.RunningWorkflowQueryReplaysDontSpamLogTest": [
+      "queriedWorkflowFailureDoesntProduceAdditionalLogsWhenWorkflowIsNotCompleted"
+    ],
+    "io.temporal.workflow.updateTest.UpdateContinueAsNewInHandlerTest": [
+      "continueAsNewInUpdateHandler"
+    ],
+    "io.temporal.workflow.signalTests.SignalHeaderTest": [
+      "headerIsPropagatedToInboundSignalHandler"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "case_selection": "explicit_dual_pass_subset",
+  "excluded_case_results": "excluded-case-results.json",
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.updateTest.UpdateExceptionWrappedTest",
+      "methods": [
+        "testUpdateStart"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.defaults(TestUpdateWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations and default worker/converter options. Query signal/execution counter are observer-only; no workflow decisions read them. UpdateIntercepted's original driver-only fake-result interceptor remains in original capture driver, not in original worker replay configuration. No latch-gated termination scenario selected.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "4b6ea777acd4f5213ec1883dd1f9edde51710923a4a9123a70da2e7063a12aa7"
+    },
+    {
+      "owner": "io.temporal.workflow.updateTest.UpdateWithSignalAndQueryTest",
+      "methods": [
+        "testUpdateWithSignal",
+        "testSpeculativeUpdateWithSignal"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.defaults(TestUpdateWithSignalWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations and default worker/converter options. Query signal/execution counter are observer-only; no workflow decisions read them. UpdateIntercepted's original driver-only fake-result interceptor remains in original capture driver, not in original worker replay configuration. No latch-gated termination scenario selected.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "6de3c086e52d81984e4ee185e4ded4439a8955be5b8522a95adecea74bc34b2a"
+    },
+    {
+      "owner": "io.temporal.workflow.updateTest.UpdateTest",
+      "methods": [
+        "testUpdateIntercepted"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.defaults(TestUpdateWorkflowImpl.class, TestWaitingUpdate.class);\n    }\n  }",
+      "configuration": "Original literal registrations and default worker/converter options. Query signal/execution counter are observer-only; no workflow decisions read them. UpdateIntercepted's original driver-only fake-result interceptor remains in original capture driver, not in original worker replay configuration. No latch-gated termination scenario selected.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "7214e1814f3d2054a93b743835dce94a598b9a2d159d9ed5c8c918e9dde7a2e9"
+    },
+    {
+      "owner": "io.temporal.workflow.signalTests.SignalExternalWorkflowFailureTest",
+      "methods": [
+        "testSignalExternalWorkflowFailure"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      \n      return io.temporal.testing.internal.history.ReplaySessions.defaults(TestSignalExternalWorkflowFailure.class, WorkflowWithSignalImpl.class, SignalingWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations and default worker/converter options. Query signal/execution counter are observer-only; no workflow decisions read them. UpdateIntercepted's original driver-only fake-result interceptor remains in original capture driver, not in original worker replay configuration. No latch-gated termination scenario selected.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "e3651f497fe7eb15571f52d7998737f50a2251e0696d183a960e0922a3213cd6"
+    },
+    {
+      "owner": "io.temporal.workflow.queryTests.WaitingWorkflowQueryTest",
+      "methods": [
+        "query"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      QUERY_READY.clearSignal();\n      return io.temporal.testing.internal.history.ReplaySessions.defaults(TestLocalActivityAndQueryWorkflow.class);\n    }\n  }",
+      "configuration": "Original literal registrations and default worker/converter options. Query signal/execution counter are observer-only; no workflow decisions read them. UpdateIntercepted's original driver-only fake-result interceptor remains in original capture driver, not in original worker replay configuration. No latch-gated termination scenario selected.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "2535e6eca7e3d0ed257891b6401d51b49593d9459cb75778595e3f3528e0e822"
+    },
+    {
+      "owner": "io.temporal.workflow.queryTests.RunningWorkflowQueryReplaysDontSpamLogTest",
+      "methods": [
+        "queriedWorkflowFailureDoesntProduceAdditionalLogsWhenWorkflowIsNotCompleted"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      workflowCodeExecutionCount.set(0);\n      return io.temporal.testing.internal.history.ReplaySessions.defaults(LogAndKeepRunningWorkflow.class);\n    }\n  }",
+      "configuration": "Original literal registrations and default worker/converter options. Query signal/execution counter are observer-only; no workflow decisions read them. UpdateIntercepted's original driver-only fake-result interceptor remains in original capture driver, not in original worker replay configuration. No latch-gated termination scenario selected.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "d80240271757eeaa84e9964708a78c791894f0b13c47157db6f923136ce9212e"
+    },
+    {
+      "owner": "io.temporal.workflow.updateTest.UpdateContinueAsNewInHandlerTest",
+      "methods": [
+        "continueAsNewInUpdateHandler"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      return io.temporal.testing.internal.history.ReplaySessions.withOptions(\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          WorkflowImplementationOptions.newBuilder().setFailWorkflowExceptionTypes(UnsupportedContinueAsNewRequest.class).build(),\n          TestUpdateWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original UnsupportedContinueAsNewRequest fail-workflow policy/default worker options and implementation.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "49de9ab9ef62afb967ade596d376d54752eff17ee1710a8ed83a996f03d757a9"
+    },
+    {
+      "owner": "io.temporal.workflow.signalTests.SignalHeaderTest",
+      "methods": [
+        "headerIsPropagatedToInboundSignalHandler"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory implements io.temporal.testing.internal.history.ReplayFactory {\n    @Override public Session create() {\n      RECEIVED_HEADER.set(null);\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\")\n              .setInterceptors(new SignalHeaderClientInterceptor()).validateAndBuildWithDefaults(),\n          WorkerFactoryOptions.newBuilder().setWorkerInterceptors(new SignalHeaderWorkerInterceptor())\n              .validateAndBuildWithDefaults(),\n          io.temporal.worker.WorkerOptions.getDefaultInstance(),\n          io.temporal.worker.WorkflowImplementationOptions.getDefaultInstance(),\n          TestSignalWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original header-injecting client interceptor AND inbound signal worker interceptor recreated explicitly; no semantic interceptor omitted. Observer RECEIVED_HEADER reset matches fresh original JVM/test expectation.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "434ea451787c4cb47b197e6fa4eba112c9263013cd4d12ab05fed438afa05b28"
+    }
+  ],
+  "original_capture_source_revision": "f2764799b227944833ab691070408044565493d3"
+}

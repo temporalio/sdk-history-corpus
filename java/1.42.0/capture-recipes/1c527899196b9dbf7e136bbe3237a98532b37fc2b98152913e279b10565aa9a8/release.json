@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.activityTests.ActivityTimeoutTest": [
+      "maximumAttemptsReached_startToCloseTimingOutActivity",
+      "maximumAttemptsReached_twiceStartToCloseTimingOutActivity",
+      "maximumAttemptsReached_threeStartToCloseTimingOutActivity",
+      "maximumAttemptsReached_failing_startToCloseTimingOutActivity",
+      "scheduleToStartTimeout",
+      "scheduleToCloseTimeout_startToCloseTimingOutActivity",
+      "scheduleToCloseTimeout_twiceStartToCloseTimingOutActivity",
+      "scheduleToCloseTimeout_failing_twiceStartToCloseTimingOut",
+      "scheduleToCloseTimeout_startToClose_failing_startToCloseTimingOut",
+      "scheduleToCloseTimeout_failingActivity",
+      "scheduleToCloseTimeout_timingOutActivity",
+      "scheduleToCloseTimeout_failing_timingOutActivity",
+      "scheduleToClose_heartbeatTimeoutDetails",
+      "maxRetries_heartbeatTimeoutDetails"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "additional_sdk_modules": [],
+  "junit_platform": false,
+  "per_method_factories": {
+    "maximumAttemptsReached_startToCloseTimingOutActivity": "TimeoutReplayFactory",
+    "maximumAttemptsReached_twiceStartToCloseTimingOutActivity": "TimeoutReplayFactory",
+    "maximumAttemptsReached_threeStartToCloseTimingOutActivity": "TimeoutReplayFactory",
+    "maximumAttemptsReached_failing_startToCloseTimingOutActivity": "TimeoutReplayFactory",
+    "scheduleToStartTimeout": "LimitedSlotsReplayFactory",
+    "scheduleToCloseTimeout_startToCloseTimingOutActivity": "TimeoutReplayFactory",
+    "scheduleToCloseTimeout_twiceStartToCloseTimingOutActivity": "TimeoutReplayFactory",
+    "scheduleToCloseTimeout_failing_twiceStartToCloseTimingOut": "TimeoutReplayFactory",
+    "scheduleToCloseTimeout_startToClose_failing_startToCloseTimingOut": "TimeoutReplayFactory",
+    "scheduleToCloseTimeout_failingActivity": "TimeoutReplayFactory",
+    "scheduleToCloseTimeout_timingOutActivity": "TimeoutReplayFactory",
+    "scheduleToCloseTimeout_failing_timingOutActivity": "TimeoutReplayFactory",
+    "scheduleToClose_heartbeatTimeoutDetails": "HeartbeatScheduleReplayFactory",
+    "maxRetries_heartbeatTimeoutDetails": "HeartbeatAttemptsReplayFactory"
+  },
+  "original_capture_source_revision": "0c8b2547c151d67fb38d6c8a6040816531243eb7"
+}

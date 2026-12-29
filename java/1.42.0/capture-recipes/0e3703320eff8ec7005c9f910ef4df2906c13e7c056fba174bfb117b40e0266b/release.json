@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.42.0",
+  "source_revision": "7a99b17551571ad025bc112d5cbf4b969d84f8b1",
+  "java_test_methods": {
+    "io.temporal.workflow.nexus.GenericHandlerSignalDeduplicationTest": [
+      "secondSignalRejected",
+      "signalDedupedAcrossHandlerRetry"
+    ],
+    "io.temporal.workflow.nexus.SignalOperationLinkingTest": [
+      "testSignalOperationLinks",
+      "testMultiSignalOperationLinks",
+      "testAsyncSignalOperationLinks"
+    ],
+    "io.temporal.workflow.nexus.ActivityOperationLinkingTest": [
+      "testTwoActivitiesBothLinkToOperation"
+    ],
+    "io.temporal.workflow.nexus.WorkflowOperationLinkingTest": [
+      "testWorkflowOperationLinks"
+    ],
+    "io.temporal.workflow.nexus.NexusSerializationContextPropagationTest": [
+      "workflowStartedByHandlerUsesNexusContextForResult",
+      "continuedAsNewRunKeepsNexusContext",
+      "updateSentByHandlerUsesNexusContextForResult",
+      "activityStartedByHandlerUsesNexusContextForResult",
+      "heartbeatTimeoutDetailsUseNexusContext",
+      "asyncCompletedActivityUsesForwardedNexusContext"
+    ]
+  },
+  "kotlin_test_methods": {},
+  "java_source_roots": [
+    "contrib/temporal-workflowstreams/src/test/java",
+    "temporal-sdk/src/test/java",
+    "temporal-test-server/src/test/java",
+    "temporal-testing/src/test/java"
+  ],
+  "junit_platform": false,
+  "additional_sdk_modules": [],
+  "capture_attempt_outcomes_must_be_read": "original-capture-receipt.json",
+  "case_selection": "all_raw_cases_dual_pass",
+  "excluded_case_results": null,
+  "source_audit": [
+    {
+      "owner": "io.temporal.workflow.nexus.GenericHandlerSignalDeduplicationTest",
+      "methods": [
+        "secondSignalRejected",
+        "signalDedupedAcrossHandlerRetry"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      return io.temporal.testing.internal.history.NexusReplaySessions.create(\n          endpoint, \"TestNexusService\", CallerWorkflowImpl.class, CountSignalsWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations/default converter/worker options and effective rule endpoint; BaseNexusTest endpoint derivation unchanged in original workflow. Handler retry/list observations are not workflow decision state. All caller/callee concrete runs observed from original starts, not inferred root ownership.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "13b2b84adb13de7701faf2089aaf3abe8616b458d2ac4f493c26679f9ede61f8"
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.SignalOperationLinkingTest",
+      "methods": [
+        "testSignalOperationLinks",
+        "testMultiSignalOperationLinks",
+        "testAsyncSignalOperationLinks"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      return io.temporal.testing.internal.history.NexusReplaySessions.create(\n          endpoint, \"TestNexusService1\", SignalCallerWorkflow.class, SignalCalleeWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original literal registrations/default converter/worker options and effective rule endpoint; BaseNexusTest endpoint derivation unchanged in original workflow. Handler retry/list observations are not workflow decision state. All caller/callee concrete runs observed from original starts, not inferred root ownership.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "0444d847af99df35782d349f65b5f033f713ce68fdf57301fb418b96c8f83c7e"
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.ActivityOperationLinkingTest",
+      "methods": [
+        "testTwoActivitiesBothLinkToOperation"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      return io.temporal.testing.internal.history.NexusReplaySessions.create(\n          endpoint, \"TestNexusService1\", TestNexus.class);\n    }\n  }",
+      "configuration": "Original literal registrations/default converter/worker options and effective rule endpoint; BaseNexusTest endpoint derivation unchanged in original workflow. Handler retry/list observations are not workflow decision state. All caller/callee concrete runs observed from original starts, not inferred root ownership.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "b8ce557cf12b5cb04f473caeb929fa9676711b5ab2a17cd33c3ec7ca93462fef"
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.WorkflowOperationLinkingTest",
+      "methods": [
+        "testWorkflowOperationLinks"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      return io.temporal.testing.internal.history.NexusReplaySessions.create(\n          endpoint, \"TestNexusService1\", TestNexus.class, TestOperationWorkflow.class);\n    }\n  }",
+      "configuration": "Original literal registrations/default converter/worker options and effective rule endpoint; BaseNexusTest endpoint derivation unchanged in original workflow. Handler retry/list observations are not workflow decision state. All caller/callee concrete runs observed from original starts, not inferred root ownership.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "f98709f26c6a694daa84b0d4a3d66884b734514be071ab041fa6916394934783"
+    },
+    {
+      "owner": "io.temporal.workflow.nexus.NexusSerializationContextPropagationTest",
+      "methods": [
+        "workflowStartedByHandlerUsesNexusContextForResult",
+        "continuedAsNewRunKeepsNexusContext",
+        "updateSentByHandlerUsesNexusContextForResult",
+        "activityStartedByHandlerUsesNexusContextForResult",
+        "heartbeatTimeoutDetailsUseNexusContext",
+        "asyncCompletedActivityUsesForwardedNexusContext"
+      ],
+      "factory": "\n  public static class HistoryReplayFactory\n      implements io.temporal.testing.internal.history.ReplayFactory.WithNexusEndpoint {\n    @Override public Session create(String endpoint) {\n      NexusServiceOptions nexus = NexusServiceOptions.newBuilder().setEndpoint(endpoint).build();\n      return io.temporal.testing.internal.history.ReplaySessions.withConfiguration(\n          WorkflowClientOptions.newBuilder().setNamespace(\"UnitTest\")\n              .setDataConverter(CODEC.dataConverter()).build(),\n          io.temporal.worker.WorkerFactoryOptions.getDefaultInstance(),\n          io.temporal.worker.WorkerOptions.getDefaultInstance(),\n          io.temporal.worker.WorkflowImplementationOptions.newBuilder()\n              .setDefaultNexusServiceOptions(nexus).setNexusServiceOptions(\n                  Collections.singletonMap(\"ContextService\", nexus)).build(),\n          CallerWorkflowImpl.class, BackingWorkflowImpl.class, UpdateTargetWorkflowImpl.class);\n    }\n  }",
+      "configuration": "Original ContextRecordingCodec data converter and ContextService endpoint map explicit. RUN_ID UUID only forms original driver inputs, all preserved in original history; workflow bodies do not read that static UUID. Latches/pending activity data are activity/driver-only and are not executed during replay. Memo, continued-run and Nexus-propagated contexts remain stock SDK behavior.",
+      "original_source_bytes_preserved": true,
+      "original_source_sha256": "79c1fba463b2f9c32e30546b0a607103f63acc3652888d88399cc3bdfe2f3998"
+    }
+  ],
+  "original_capture_source_revision": "1b75619d5ce3d5ce21ed9cda5f1ffd27d49c140a"
+}
